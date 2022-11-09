@@ -1,7 +1,4 @@
-- pathExpression: "#actorType.name + '/actorname'"
-  templateName: test1/actorname.hbs
-  actorTypeBased: true
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #self.name + '.java'"
+  templateName: dao/api/dao.java.hbs
+  factoryExpression: "#allMappedTransferObjectType(#model)"
 
-- pathExpression: "#actorType.name + '/actornameOverride1'"
-  templateName: test1/actornameOverride1.hbs
-  actorTypeBased: true

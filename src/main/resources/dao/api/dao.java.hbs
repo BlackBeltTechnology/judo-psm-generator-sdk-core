@@ -1,0 +1,326 @@
+{{ setPrefix sdkPrefix ~}}
+{{ setGenerateOptionalTypes generateOptionalTypes ~}}
+package {{ daoPackageName self }};
+
+{{# if classDocumentation self }}
+/**
+* {{ classDocumentation self }}
+*/
+{{/ if  }}
+
+interface {{ daoName self }} {
+
+    {{# unless self.isAbstract }}
+    /**
+     * Creates a new instance of a(n) {@link {{ dtoFqName self }} }.
+     *
+     * @param data   {@link {{ dtoFqName self }} } instance to create
+     * @return {{ dtoFqName self }}
+     */
+    {{ dtoFqName self }} create({{ dtoFqName self }} data);
+    {{/ unless }}
+
+    /**
+     * Deletes a(n) {@link {{ dtoFqName self }} } instance.
+     *
+     * @param subject the {@link {{ dtoFqName self }} } instance to delete
+     */
+    void delete({{ dtoFqName self }} subject);
+
+    /**
+     * Get all {@link {{ dtoFqName self }} } instances.
+     *
+     * @return immutable list of all {@link {{ dtoFqName self }} } instances
+     */
+    java.util.List<{{ dtoFqName self }}> getAll();
+
+    /**
+     * Count all {@link {{ dtoFqName self }} } instances.
+     *
+     * @return number of all {@link {{ dtoFqName self }} } instances
+     */
+    long countAll();
+
+     /**
+      * Get an instance of a(n) {@link {{ dtoFqName self }} } by the given identifier.
+      *
+      * @param id the uuid of a(n) {@link {{ dtoFqName self }} } instance
+      * @return java.util.Optional<{{ dtoFqName self }}>
+      */
+    java.util.Optional<{{ dtoFqName self }}> getById(java.util.UUID id);
+
+    /**
+     * Updates a(n) {@link {{ dtoFqName self }} } instance.
+     *
+     * @param data the {@link {{ dtoFqName self }} } instance to update
+     * @return {{ dtoFqName self }}
+     */
+    {{ dtoFqName self }} update({{ dtoFqName self }} data);
+
+
+    {{# each self.singleRelations as | relation | }}
+    /**
+     * Get a(n) {@link {{{ relationTargetType relation }}} } instance linked to a(n) {@link {{ dtoFqName self }} } instance by the reference [%= rel.name.firstToUpperCase() %].
+     *
+     * @param object the {@link {{ dtoFqName self }} } instance that the {@link  {{{ relationTargetType relation }}} } instance is linked to
+     * @return {@link  {{{ relationTargetType relation }}} } instance
+     */
+    {{{ relationTargetType relation }}} get[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object);
+
+			[% if (rel.isCreateAllowed()) { %]
+    /**
+     * Creates a(n) {@link  {{{ relationTargetType relation }}} } instance linked to a(n) {@link {{ dtoFqName self }} } instance by the reference [%= rel.name.firstToUpperCase() %].
+     *
+     * @param object the {@link {{ dtoFqName self }} } that the new instance will be linked to
+     * @param relatedObject the {@link {{{ relationTargetType relation }}} } instance to create
+     * @return created {@link  {{{ relationTargetType relation }}} } instance
+     */
+    {{{ relationTargetType relation }}} create[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObject);
+		    [% } %]
+
+			[% if (rel.isSetAllowed()) { %]
+    /**
+     * Sets [%= rel.name.firstToUpperCase() %] reference of a(n) {@link {{ dtoFqName self }} } instance.
+     *
+     * @param object  the {@link {{ dtoFqName self }} } instance
+     * @param relatedObject  {@link  {{{ relationTargetType relation }}} } instance to be linked to the {@link {{ dtoFqName self }} } instance
+     */
+    void set[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObject);
+		    [% } %]
+
+			[% if (rel.isUnsetAllowed()) { %]
+    /**
+     * Unsets [%= rel.name.firstToUpperCase() %] reference of a(n) {@link {{ dtoFqName self }} } inastance.
+     *
+     * @param object  the {@link {{ dtoFqName self }} } instance which has the reference [%= rel.name.firstToUpperCase() %] to be unset
+     */
+    void unset[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object);
+		    [% } %]
+
+    {{/ each }}
+
+    {{# each self.singleRelations as | relation | }}
+    /**
+     * Get all {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ dtoFqName self }} } instance by the reference [%= rel.name.firstToUpperCase() %].
+     *
+     * @param object  the {@link {{ dtoFqName self }} } instance that the  {@link {{ relationTargetBareType relation }} } instances are linked to
+     * @return immutable collection of {@link {{ relationTargetBareType relation }} } instances
+     */
+    {{{ relationTargetType relation }}} get[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object);
+
+    /**
+     * Count all {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ dtoFqName self }} } instance by the reference [%= rel.name.firstToUpperCase() %].
+     *
+     * @param object  the {@link {{ dtoFqName self }} } instance that the  {@link {{ relationTargetBareType relation }} } instances are linked to
+     * @return number of {@link {{ relationTargetBareType relation }} } instances
+     */
+    long count[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object);
+
+			[% if (rel.isCreateAllowed()) { %]
+    /**
+     * Creates  {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ dtoFqName self }} } instance by the reference [%= rel.name.firstToUpperCase() %].
+     *
+     * @param object the {@link {{ dtoFqName self }} } that the new instances will be linked to
+     * @param relatedObjects a collection of {@link {{ relationTargetBareType relation }} } instances to create
+     * @return immutable collection of created {@link {{ relationTargetBareType relation }} } instances
+     */
+    {{{ relationTargetType relation }}} create[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObjects);
+		    [% } %]
+
+			[% if (rel.isRemoveAllowed()) { %]
+    /**
+     * Removes the given {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ dtoFqName self }} } instance by the reference [%= rel.name.firstToUpperCase() %].
+     *
+     * @param object the {@link {{ dtoFqName self }} } that the {@link {{ relationTargetBareType relation }} } instances are linked to
+     * @param relatedObjects collection of {@link {{ relationTargetBareType relation }} } instances to remove
+     */
+    void remove[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObjects);
+		    [% } %]
+
+			[% if (rel.isAddAllowed()) { %]
+    /**
+     * Adds {@link {{ relationTargetBareType relation }} } instances to the [%= rel.name.firstToUpperCase() %] collection of a(n) {@link {{ dtoFqName self }} } instance.
+     *
+     * @param object the {@link {{ dtoFqName self }} } that has a collection of {@link {{ relationTargetBareType relation }} } instances
+     * @param relatedObjects collection of {@link {{ relationTargetBareType relation }} } instances to be added
+     */
+    void add[%= rel.name.firstToUpperCase() %]({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObjects);
+		    [% } %]
+
+    {{/ each }}
+
+    [% for (attr in dto.eAllAttributes.select(a | a.derived and asmUtils.annotatedAsTrue(a, "parameterized"))) {
+        var parameterType = asmUtils.resolve(asmUtils.getExtensionAnnotationCustomValue(attr, "parameterized", "type", false).get()).get(); %]
+    /**
+     * Get parameterized attribute: [%= attr.name %].
+     *
+     * @param id        instance ID
+     * @param parameter query parameter
+     * @return value of derived attribute
+     */
+    [%= attr.getTypeDefinition() %] query[%= attr.name.firstToUpperCase() %](java.util.UUID id, [%= getSdkPrefix() + parameterType.getClassifierPackageName() %].[%= parameterType.getClassName() %] parameter);
+    [% } %]
+
+    /**
+     * Query {@link [%= dto.getClassName() %]} instances by filter defined programmatically.
+     *
+     * @return filter builder for searching
+     */
+    QueryCustomizer query();
+
+    [% for (ref in dto.eAllReferences.select(r | (not r.isContainment or r.derived) and r.many)) { %]
+        [% if (asmUtils.annotatedAsTrue(ref, "parameterized")) {
+               var parameterType = asmUtils.resolve(asmUtils.getExtensionAnnotationCustomValue(ref, "parameterized", "type", false).get()).get(); %]
+    /**
+     * Query customizer for relation [%= ref.name %].
+     */
+    interface QueryCustomizerFor[%= ref.name.firstToUpperCase() %] extends [%= getSdkPrefix() + ref.eReferenceType.getClassifierPackageName() %].[%= ref.eReferenceType.getClassName() %].[%= ref.eReferenceType.getClassName() %]Dao.QueryCustomizer {
+
+[%
+    var t = TemplateFactory.load("dao/QueryCustomizerBuilder.java.egl");
+    var queryCustomizer = "QueryCustomizerFor" + ref.name.firstToUpperCase();
+    var queryCustomizerDto = ref.eReferenceType;
+    out.print(t.process);
+%]
+
+        /**
+         * Query instances defined by query customizer.
+         *
+         * @param parameter query parameter
+         * @return query result
+         */
+        java.util.List<[%= getSdkPrefix() + ref.eReferenceType.getClassifierPackageName() %].[%= ref.eReferenceType.getClassName() %]> execute([%= getSdkPrefix() + parameterType.getClassifierPackageName() %].[%= parameterType.getClassName() %] parameter);
+
+
+        /**
+         * Count instances defined by query customizer.
+         *
+         * @param parameter query parameter
+         * @return query result
+         */
+        long count([%= getSdkPrefix() + parameterType.getClassifierPackageName() %].[%= parameterType.getClassName() %] parameter);
+
+    }
+
+    /**
+     * Query derived referenced instances: [%= ref.name %].
+     *
+     * @param id of the {@link {{ dtoFqName self }} } instance where the {@link [%= ref.eReferenceType.getClassName() %]} over [%= ref.name %] relation
+     * @param parameter {@link [%= getSdkPrefix() + parameterType.getClassifierPackageName() %].[%= parameterType.getClassName() %]} query parameters
+     * @return query result of referenced instances of derived relation
+     */
+    [%= getSdkPrefix() + dto.getClassifierPackageName() %].[%= dto.getClassName() %].[%= daoName %].QueryCustomizerFor[%= ref.name.firstToUpperCase() %] query[%= ref.name.firstToUpperCase() %](java.util.UUID id, [%= getSdkPrefix() + parameterType.getClassifierPackageName() %].[%= parameterType.getClassName() %] parameter);
+
+    /**
+     * Query derived referenced instances: [%= ref.name %].
+     *
+     * @param object is instance of the {@link {{ dtoFqName self }} } where the {@link [%= ref.eReferenceType.getClassName() %]} over [%= ref.name %] relation
+     * @param parameter {@link [%= getSdkPrefix() + parameterType.getClassifierPackageName() %].[%= parameterType.getClassName() %]} query parameters
+     * @return query result of referenced instances of derived relation
+     */
+    [%= getSdkPrefix() + dto.getClassifierPackageName() %].[%= dto.getClassName() %].[%= daoName %].QueryCustomizerFor[%= ref.name.firstToUpperCase() %] query[%= ref.name.firstToUpperCase() %]({{ dtoFqName self }} object, [%= getSdkPrefix() + parameterType.getClassifierPackageName() %].[%= parameterType.getClassName() %] parameter);
+
+
+    /**
+     * Query derived referenced instances: [%= ref.name %].
+     *
+     * @param id of the {@link {{ dtoFqName self }} } instance where the {@link [%= ref.eReferenceType.getClassName() %]} over [%= ref.name %] relation
+     * @return query result of referenced instances of derived relation
+     */
+    [%= getSdkPrefix() + dto.getClassifierPackageName() %].[%= dto.getClassName() %].[%= daoName %].QueryCustomizerFor[%= ref.name.firstToUpperCase() %] query[%= ref.name.firstToUpperCase() %](java.util.UUID id);
+
+    /**
+     * Query derived referenced instances: [%= ref.name %].
+     *
+     * @param object is instance of the {@link {{ dtoFqName self }} } where the {@link [%= ref.eReferenceType.getClassName() %]} over [%= ref.name %] relation
+     * @return query result of referenced instances of derived relation
+     */
+    [%= getSdkPrefix() + dto.getClassifierPackageName() %].[%= dto.getClassName() %].[%= daoName %].QueryCustomizerFor[%= ref.name.firstToUpperCase() %] query[%= ref.name.firstToUpperCase() %]({{ dtoFqName self }} object);
+
+        [% } else { %]
+    /**
+     * Query {@link [%= ref.eReferenceType.getClassName() %]} instances by filter defined programmatically linked to a(n) {@link {{ dtoFqName self }} } instance by the reference [%= ref.name %].
+     *
+     * @param id of the {@link {{ dtoFqName self }} } instance where the {@link  [%= ref.eReferenceType.getClassName() %]} over [%= ref.name %] relation
+     * @result filter builder for searching
+     */
+    [%= getSdkPrefix() + ref.eReferenceType.getClassifierPackageName() %].[%= ref.eReferenceType.getClassName() %].[%= ref.eReferenceType.getClassName() %]Dao.QueryCustomizer query[%=ref.name.firstToUpperCase() %](java.util.UUID id);
+
+    /**
+     * Query {@link [%= ref.eReferenceType.getClassName() %]} instances by filter defined programmatically linked to a(n) {@link {{ dtoFqName self }} } instance by the reference [%= ref.name %].
+     *
+     * @param object is instance of the {@link {{ dtoFqName self }} } where the {@link  [%= ref.eReferenceType.getClassName() %]} over [%= ref.name %] relation
+     * @result filter builder for searching
+     */
+    [%= getSdkPrefix() + ref.eReferenceType.getClassifierPackageName() %].[%= ref.eReferenceType.getClassName() %].[%= ref.eReferenceType.getClassName() %]Dao.QueryCustomizer query[%=ref.name.firstToUpperCase() %]({{ dtoFqName self }} object);
+
+        [% } %]
+    [% } %]
+
+    /**
+     * Mask used by query customizer to return only a subset of features of {@link [%= dto.getClassName() %]} instances.
+     */
+    class Mask extends java.util.TreeMap<java.lang.String, java.lang.Object> {
+        private Mask() {
+        }
+        [% for (attr in dto.eAllAttributes) {
+            var literal = transformationUtils.camelCaseToSnakeCase(attr.name); %]
+        /**
+         * Include attribute '[%= attr.name %]'.
+         *
+         * @return mask (builder)
+         */
+        public Mask with[%=attr.name.firstToUpperCase() %]() {
+            put([%= dto.getClassName() %].Attribute.[%=literal %].name, true);
+            return this;
+        }
+        [% } %]
+        [% for (ref in dto.eAllReferences.select(r | asmUtils.isEmbedded(r) and asmUtils.isMappedTransferObjectType(r.eReferenceType))) {
+            var literal = transformationUtils.camelCaseToSnakeCase(ref.name); %]
+        /**
+         * Include (aggregated) relation '[%= ref.name %]'.
+         *
+         * @param mask mask of relation type
+         * @return mask (builder)
+         */
+        public Mask with[%=ref.name.firstToUpperCase() %]([%= getSdkPrefix() + ref.eReferenceType.getClassifierPackageName() %].[%= ref.eReferenceType.getClassName() %].[%= ref.eReferenceType.getClassName() %]Dao.Mask mask) {
+            put([%= dto.getClassName() %].Reference.[%=literal %].name, mask);
+            return this;
+        }
+        [% } %]
+
+        /**
+         * Get empty mask of [%= dto.getClassName() %] for query customizer.
+         */
+        public static Mask [%=dto.getClassName().firstToLowerCase() %]Mask() {
+            return new [%= dto.getClassName() %].[%= daoName %].Mask();
+        }
+    }
+
+    /**
+     * Query customizer for searching {@link {{ dtoFqName self }} } instances.
+     */
+    interface QueryCustomizer {
+[%
+    var t = TemplateFactory.load("dao/QueryCustomizerBuilder.java.egl");
+    var queryCustomizer = "QueryCustomizer";
+    var queryCustomizerDto = dto;
+    out.print(t.process);
+%]
+
+        /**
+         * Search instances defined by query customizer.
+         *
+         * @return search result
+         */
+        java.util.List<[%= dto.getClassName() %]> execute();
+
+        /**
+         * Count instances defined by query customizer.
+         *
+         * @return number of search result
+         */
+        long count();
+
+    }
+}

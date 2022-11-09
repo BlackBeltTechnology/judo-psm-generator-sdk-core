@@ -33,13 +33,14 @@
 
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
+        <!--suppress UnresolvedMavenProperty -->
         <logback-test-config>${maven.multiModuleProjectDirectory}/logback-test.xml</logback-test-config>
 
         <slf4j-version>1.7.36</slf4j-version>
         <log4j.configuration>log4j.properties</log4j.configuration>
         <surefire-version>3.0.0-M5</surefire-version>
 
-        <judo-psm-archetype-version>1.0.0.20221109_072940_0d751bfa_feature_JNG_4250_AddPsmArchetype</judo-psm-archetype-version>
+        <judo-psm-archetype-version>1.0.0-SNAPSHOT</judo-psm-archetype-version>
         <judo-meta-psm-version>1.2.3.20221027_014736_cf2e7459_develop</judo-meta-psm-version>
     </properties>
 
@@ -336,12 +337,18 @@
                                     <helpers>
                                         <helper>hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper</helper>
                                     </helpers>
+                                    <valueResolvers>
+                                        <valueResolver>hu.blackbelt.judo.psm.generator.sdk.core.PsmSdkValueResolver</valueResolver>
+                                    </valueResolvers>
+
                                     <type>psm-sdk-core</type>
                                     <psm>
                                         mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.psm.model.northwind:${judo-meta-psm-version}!northwind-psm.model
                                     </psm>
-                                    <destination>${basedir}/target/generated-test-classes/psm/sdk-core</destination>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core</destination>
                                     <templateParameters>
+                                        <sdkPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test</sdkPrefix>
+                                        <generateOptionalTypes>true</generateOptionalTypes>
                                     </templateParameters>
                                 </configuration>
                             </execution>
