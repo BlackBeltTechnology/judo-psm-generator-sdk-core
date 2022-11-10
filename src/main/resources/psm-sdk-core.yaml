@@ -1,4 +1,7 @@
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #self.name + '.java'"
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/dao/' + #safeFqPath(#self) + '/' + #daoName(#self) + '.java'"
   templateName: dao/api/dao.java.hbs
   factoryExpression: "#allMappedTransferObjectType(#model)"
 
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/dto/' + #safeFqPath(#self) + '/' + #dtoName(#self) + '.java'"
+  templateName: dao/api/dto.java.hbs
+  factoryExpression: "#allTransferObjectType(#model)"

@@ -1,6 +1,7 @@
 package hu.blackbelt.judo.psm.generator.sdk.core;
 
 import com.github.jknack.handlebars.ValueResolver;
+import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.MappedTransferObjectType;
@@ -773,6 +774,13 @@ operation ASM!EAttribute getFilterType() : String {
 public class PsmSdkValueResolver implements ValueResolver {
     @Override
     public Object resolve(Object context, String name) {
+        if (context instanceof String) {
+            if ("firstToUpperCase".equals(name)) {
+                return StringUtils.capitalize((String) context);
+            } else if ("firstToLowerCase".equals(name)) {
+                return StringUtils.uncapitalize((String) context);
+            }
+        }
         if (context instanceof Model) {
             Model model = (Model) context;
             if ("getAllMappedTransferObjectType".equals(name)) {
@@ -788,6 +796,12 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return transferObjectType.getRelations().stream().filter(r -> !r.isCollection()).collect(Collectors.toList());
             } else if ("multiRelations".equals(name)) {
                 return transferObjectType.getRelations().stream().filter(r -> r.isCollection()).collect(Collectors.toList());
+            } else if ("isMapped".equals(name)) {
+                return PsmModelHelper.isMapped(transferObjectType);
+            } else if ("embeddedRelations".equals(name)) {
+                return PsmModelHelper.allEmbeddedRelation(transferObjectType);
+            } else if ("attributes".equals(name)) {
+                return PsmModelHelper.allAttribute(transferObjectType);
             }
         } else if (context instanceof TransferObjectRelation) {
             TransferObjectRelation transferObjectRelation = (TransferObjectRelation) context;

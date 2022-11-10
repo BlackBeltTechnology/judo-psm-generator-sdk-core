@@ -1,0 +1,37 @@
+/**
+* Get a(n) {@link {{{ relationTargetType relation }}} } instance linked to a(n) {@link {{ dtoFqName self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+*
+* @param object the {@link {{ dtoFqName self }} } instance that the {@link  {{{ relationTargetType relation }}} } instance is linked to
+* @return {@link  {{{ relationTargetType relation }}} } instance
+*/
+{{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object);
+
+{{# if isCreateAllowed relation }}
+/**
+* Creates a(n) {@link  {{{ relationTargetType relation }}} } instance linked to a(n) {@link {{ dtoFqName self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+*
+* @param object the {@link {{ dtoFqName self }} } that the new instance will be linked to
+* @param relatedObject the {@link {{{ relationTargetType relation }}} } instance to create
+* @return created {@link  {{{ relationTargetType relation }}} } instance
+*/
+{{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObject);
+{{/if}}
+
+{{# if isSetAllowed relation }}
+/**
+* Sets {{ relation.name.firstToUpperCase }} reference of a(n) {@link {{ dtoFqName self }} } instance.
+*
+* @param object  the {@link {{ dtoFqName self }} } instance
+* @param relatedObject  {@link  {{{ relationTargetType relation }}} } instance to be linked to the {@link {{ dtoFqName self }} } instance
+*/
+void set{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObject);
+{{/if}}
+
+{{# if isUnsetAllowed relation }}
+/**
+* Unsets {{ relation.name.firstToUpperCase }} reference of a(n) {@link {{ dtoFqName self }} } inastance.
+*
+* @param object  the {@link {{ dtoFqName self }} } instance which has the reference {{ relation.name.firstToUpperCase }} to be unset
+*/
+void unset{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object);
+{{/if}}
