@@ -10,12 +10,13 @@ package {{ daoPackageName self }};
 
 interface {{ daoName self }} {
 
+{{# if isMapped self }}
     {{# unless self.isAbstract }}
     /**
      * Creates a new instance of a(n) {@link {{ dtoFqName self }} }.
      *
      * @param data   {@link {{ dtoFqName self }} } instance to create
-     * @return {{ dtoFqName self }}
+     * @return The created {@link {{ dtoFqName self }} }
      */
     {{ dtoFqName self }} create({{ dtoFqName self }} data);
     {{/ unless }}
@@ -26,6 +27,7 @@ interface {{ daoName self }} {
      * @param subject the {@link {{ dtoFqName self }} } instance to delete
      */
     void delete({{ dtoFqName self }} subject);
+{{/ if }}
 
     /**
      * Get all {@link {{ dtoFqName self }} } instances.
@@ -45,7 +47,7 @@ interface {{ daoName self }} {
       * Get an instance of a(n) {@link {{ dtoFqName self }} } by the given identifier.
       *
       * @param id the uuid of a(n) {@link {{ dtoFqName self }} } instance
-      * @return java.util.Optional<{{ dtoFqName self }}>
+      * @return optional value of {@link {{ dtoFqName self }} }
       */
     java.util.Optional<{{ dtoFqName self }}> getById(java.util.UUID id);
 
@@ -53,37 +55,30 @@ interface {{ daoName self }} {
      * Updates a(n) {@link {{ dtoFqName self }} } instance.
      *
      * @param data the {@link {{ dtoFqName self }} } instance to update
-     * @return {{ dtoFqName self }}
+     * @return {@link {{ dtoFqName self }} }
      */
     {{ dtoFqName self }} update({{ dtoFqName self }} data);
 
-
     {{# each self.singleRelations as | relation | }}
-        {{> dao/api/dao.single.relation.java.hbs self=self relation=relation }}
+    {{> dao/api/dao.single.relation.java.hbs self=self relation=relation }}
     {{/ each }}
 
     {{# each self.multiRelations as | relation | }}
-        {{> dao/api/dao.multi.relation.java.hbs self=self relation=relation }}
+    {{> dao/api/dao.multi.relation.java.hbs self=self relation=relation }}
     {{/ each }}
 
-    [% for (attr in dto.eAllAttributes.select(a | a.derived and asmUtils.annotatedAsTrue(a, "parameterized"))) {
-        var parameterType = asmUtils.resolve(asmUtils.getExtensionAnnotationCustomValue(attr, "parameterized", "type", false).get()).get(); %]
-    /**
-     * Get parameterized attribute: [%= attr.name %].
-     *
-     * @param id        instance ID
-     * @param parameter query parameter
-     * @return value of derived attribute
-     */
-    [%= attr.getTypeDefinition() %] query[%= attr.name.firstToUpperCase() %](java.util.UUID id, [%= getSdkPrefix() + parameterType.getClassifierPackageName() %].[%= parameterType.getClassName() %] parameter);
-    [% } %]
 
     /**
      * Query {@link [%= dto.getClassName() %]} instances by filter defined programmatically.
      *
      * @return filter builder for searching
      */
-    QueryCustomizer query();
+    {{ queryCustomizerName self }} query();
+
+    {{# each self.transferRelationsForQuery as | relation | }}
+    {{> dao/api/dao.query.relation.java.hbs self=self relation=relation }}
+    {{/ each }}
+
 
     /**
      * Mask used by query customizer to return only a subset of features of {@link [%= dto.getClassName() %]} instances.
@@ -125,30 +120,5 @@ interface {{ daoName self }} {
         }
     }
 
-    /**
-     * Query customizer for searching {@link {{ dtoFqName self }} } instances.
-     */
-    interface QueryCustomizer {
-[%
-    var t = TemplateFactory.load("dao/QueryCustomizerBuilder.java.egl");
-    var queryCustomizer = "QueryCustomizer";
-    var queryCustomizerDto = dto;
-    out.print(t.process);
-%]
 
-        /**
-         * Search instances defined by query customizer.
-         *
-         * @return search result
-         */
-        java.util.List<[%= dto.getClassName() %]> execute();
-
-        /**
-         * Count instances defined by query customizer.
-         *
-         * @return number of search result
-         */
-        long count();
-
-    }
 }

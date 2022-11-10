@@ -341,7 +341,7 @@
                                         <valueResolver>hu.blackbelt.judo.psm.generator.sdk.core.PsmSdkValueResolver</valueResolver>
                                     </valueResolvers>
 
-                                    <type>psm-sdk-core</type>
+                                    <type>psm-sdk-core-dao-api</type>
                                     <psm>
                                         mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.psm.model.northwind:${judo-meta-psm-version}!northwind-psm.model
                                     </psm>

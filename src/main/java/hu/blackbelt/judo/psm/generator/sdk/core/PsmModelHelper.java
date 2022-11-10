@@ -2,26 +2,25 @@ package hu.blackbelt.judo.psm.generator.sdk.core;
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
+import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
-import hu.blackbelt.judo.meta.psm.data.ReferenceTypedElement;
 import hu.blackbelt.judo.meta.psm.data.Relation;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
+import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
+import hu.blackbelt.judo.meta.psm.measure.MeasuredType;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.namespace.Package;
-import hu.blackbelt.judo.meta.psm.service.MappedTransferObjectType;
-import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
+import hu.blackbelt.judo.meta.psm.service.*;
 import hu.blackbelt.judo.meta.psm.support.PsmModelResourceSupport;
 import hu.blackbelt.judo.meta.psm.type.*;
 import lombok.extern.java.Log;
+import org.eclipse.emf.ecore.EObject;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static java.util.Arrays.stream;
 
 @Log
 public class PsmModelHelper {
@@ -39,6 +38,14 @@ public class PsmModelHelper {
         return "";
     }
 
+    public static String lowerCase(String string) {
+        return string.toLowerCase();
+    }
+
+    public static String upperCase(String string) {
+        return string.toUpperCase();
+    }
+
     public static PsmModelResourceSupport modelWrapper(Model model) {
         PsmModelResourceSupport modelWrapper = PsmModelResourceSupport.psmModelResourceSupportBuilder()
                 .resourceSet(model.eResource().getResourceSet()).uri(model.eResource().getURI())
@@ -50,6 +57,73 @@ public class PsmModelHelper {
         return modelWrapper(model).getStreamOfPsmServiceMappedTransferObjectType().collect(Collectors.toList());
     }
 
+    public static Boolean isActorType(TransferObjectType transferObjectType) {
+        return transferObjectType.getActorType() != null;
+    }
+
+    public static Boolean isOptional(TransferObjectType transferObjectType) {
+        return transferObjectType.isOptional();
+    }
+
+    public static Boolean isQueryCustomizer(TransferObjectType transferObjectType) {
+        return transferObjectType.isQueryCustomizer();
+    }
+
+
+    public static <T>  T getSpecifiedContainer(EObject object, Class<T> clazz) {
+        EObject root = object;
+        while (root.eContainer() != null) {
+            if (clazz.isAssignableFrom(root.getClass())) {
+                return (T) root;
+            }
+            root = root.eContainer();
+        }
+        if (clazz.isAssignableFrom(root.getClass())) {
+            return (T) root;
+        }
+        return null;
+    }
+
+    public static Boolean isMetadataType(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model)
+                .getStreamOfPsmServiceTransferOperation()
+                .anyMatch(o ->
+                        o.getBehaviour() != null
+                        && o.getBehaviour().getBehaviourType() == TransferOperationBehaviourType.GET_METADATA
+                        && o.getOutput() != null
+                        && (o.getOutput().getType().equals(transferObjectType)
+                                || o.getOutput().getType().getRelations().stream().anyMatch(r -> r.getTarget().equals(transferObjectType)))
+                );
+    }
+
+    public static Boolean isGetRangeInputType(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model)
+                .getStreamOfPsmServiceTransferOperation()
+                .anyMatch(o ->
+                        o.getBehaviour() != null
+                                && o.getBehaviour().getBehaviourType() == TransferOperationBehaviourType.GET_RANGE
+                                && o.getInput() != null
+                                && o.getInput().getType().equals(transferObjectType)
+                );
+    }
+
+    public static Boolean isDao(TransferObjectType transferObjectType) {
+        return !isOptional(transferObjectType)
+                //&& !isActorType(transferObjectType)
+                && !(transferObjectType instanceof AbstractActorType)
+                && !transferObjectType.isQueryCustomizer()
+                && !isMetadataType(transferObjectType)
+                && !isGetRangeInputType(transferObjectType);
+    }
+
+    public static List<TransferObjectType> allDaoTransferObjectType(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
+                .filter(PsmModelHelper::isDao)
+                .collect(Collectors.toList());
+    }
+
     public static List<TransferObjectType> allUnmappedTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceUnmappedTransferObjectType().collect(Collectors.toList());
     }
@@ -58,12 +132,33 @@ public class PsmModelHelper {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType().collect(Collectors.toList());
     }
 
+    public static List<TransferObjectRelation> allTransferRelationForQuery(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectRelation()
+                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
+                .filter(r -> isDao((TransferObjectType) r.eContainer()))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> transferRelationsForQuery(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
+                .collect(Collectors.toList());
+    }
+
     public static List<TransferObjectRelation> allEmbeddedRelation(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream().filter(r -> r.isEmbedded() && !isParametrizedRelation(r)).collect(Collectors.toList());
     }
 
+    public static List<TransferObjectRelation> allParametrizedRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream().filter(r -> isParametrizedRelation(r)).collect(Collectors.toList());
+    }
+
     public static List<TransferAttribute> allAttribute(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
+    }
+
+    public static List<TransferAttribute> allParametrizedAttribute(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().stream().filter(a -> isParametrizedAttribute(a)).collect(Collectors.toList());
     }
 
     public static String safeFqName(final Namespace namespace) {
@@ -110,16 +205,63 @@ public class PsmModelHelper {
         return StringUtils.capitalize(safeName(transferObjectType.getName()));
     }
 
+
+    public static String queryCustomizerName(TransferObjectType transferObjectType) {
+        return StringUtils.capitalize(safeName(transferObjectType.getName()) + "QueryCustomizer");
+    }
+
+    public static String relationQueryCustomizerName(TransferObjectRelation transferObjectRelation) {
+        return StringUtils.capitalize(safeName(transferObjectRelation.getName()) + "RelationQueryCustomizer");
+    }
+
+
     public static String dtoFqName(TransferObjectType transferObjectType) {
         return dtoPackageName(transferObjectType) + "." + safeName(transferObjectType.getName());
     }
 
+    public static String relationQueryCustomizerFqName(TransferObjectRelation transferObjectRelation) {
+        return relationQueryCustomizerPackageName(transferObjectRelation)
+                + "." + relationQueryCustomizerName(transferObjectRelation);
+    }
+
+    public static String queryCustomizerFqName(TransferObjectType transferObjectType) {
+        return queryCustomizerPackageName(transferObjectType)
+                + "." + queryCustomizerName(transferObjectType);
+    }
+
+    public static String enumFqName(EnumerationType enumerationType) {
+        return enumPackageName(enumerationType) + "." + safeName(enumerationType.getName());
+    }
+
+
     public static String daoPackageName(TransferObjectType transferObjectType) {
-        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") + "dao." + safeFqName((Namespace) transferObjectType.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".");
+        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
+                safeFqName((Namespace) transferObjectType.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
+                '.' + safeName(transferObjectType.getName().toLowerCase());
     }
 
     public static String dtoPackageName(TransferObjectType transferObjectType) {
-        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") + "dto." + safeFqName((Namespace) transferObjectType.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".");
+        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
+                safeFqName((Namespace) transferObjectType.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
+                '.' + safeName(transferObjectType.getName()).toLowerCase();
+    }
+
+    public static String enumPackageName(EnumerationType enumerationType) {
+        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
+                safeFqName((Namespace) enumerationType.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
+                '.' +  safeName(enumerationType.getName()).toLowerCase();
+    }
+
+    public static String queryCustomizerPackageName(TransferObjectType transferObjectType) {
+        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
+                safeFqName((Namespace) transferObjectType.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
+                '.' + safeName(transferObjectType.getName().toLowerCase());
+    }
+
+    public static String relationQueryCustomizerPackageName(TransferObjectRelation transferObjectRelation) {
+        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
+                safeFqName((Namespace) transferObjectRelation.eContainer().eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
+                '.' + safeName(((TransferObjectType) transferObjectRelation.eContainer()).getName().toLowerCase());
     }
 
     public static Boolean isMapped(TransferObjectType transferObjectType) {
@@ -174,45 +316,18 @@ public class PsmModelHelper {
     }
 
     public static String attributeTargetType(TransferAttribute transferAttribute) {
-        /*
-        String relatedType = relationTargetBareType(transferObjectRelation);
-        if (transferObjectRelation.isCollection()) {
-            relatedType = "java.util.List<" + relatedType + ">";
-        } else if (PsmModelHelper.GENERATE_OPTIONAL_TYPES &&  !transferObjectRelation.isRequired()) {
-            relatedType = "java.util.Optional<" + relatedType + ">";
-        }
-        return relatedType;
-         */
-
-        // EnumerationType
-        // StringType
-        // NumericType
-        /*
-                if (s.precision <= 9 and s.precision > 0) {
-            t.instanceClassName = "java.lang.Integer";
-        } else if (s.precision <= 19 and s.precision > 9) {
-            t.instanceClassName = "java.lang.Long";
-        } else {
-            t.instanceClassName = "java.math.BigDecimal";
-        }
-
-
-        if (s.precision <= 7 and s.precision > 0 and s.scale <= 4) {
-            t.instanceClassName = "java.lang.Float";
-        } else if (s.precision <= 15 and s.precision > 7 and s.scale <= 4) {
-            t.instanceClassName = "java.lang.Double";
-        } else {
-            t.instanceClassName = "java.math.BigDecimal";
-        }
-
-         */
-
-        if (transferAttribute.getDataType() instanceof DateType) {
-            return "java.time.LocalDate";
-        } else if (transferAttribute.getDataType() instanceof StringType) {
+        if (transferAttribute.getDataType() instanceof StringType) {
+            return "java.lang.String";
+        } else if (transferAttribute.getDataType() instanceof PasswordType) {
             return "java.lang.String";
         } else if (transferAttribute.getDataType() instanceof BooleanType) {
             return "java.lang.Boolean";
+        } else if (transferAttribute.getDataType() instanceof DateType) {
+                return "java.time.LocalDate";
+        } else if (transferAttribute.getDataType() instanceof TimestampType) {
+            return "java.time.OffsetDateTime";
+        } else if (transferAttribute.getDataType() instanceof TimeType) {
+            return "java.time.LocalTime";
         } else if (transferAttribute.getDataType() instanceof NumericType) {
             NumericType numericType = (NumericType) transferAttribute.getDataType();
             if (numericType.isInteger()) {
@@ -232,165 +347,23 @@ public class PsmModelHelper {
                     return "java.math.BigDecimal";
                 }
             }
-
-            return "java.time.LocalDate";
+        } else if (transferAttribute.getDataType() instanceof EnumerationType) {
+            return enumFqName((EnumerationType) transferAttribute.getDataType());
+        } else if (transferAttribute.getDataType() instanceof MeasuredType) {
+            if (transferAttribute.getDataType().isInteger()) {
+                return  "java.lang.Integer";
+            } else if (transferAttribute.getDataType().isInteger()) {
+                return "java.math.BigDecimal";
+            }
+        } else if (transferAttribute.getDataType() instanceof BinaryType) {
+            return "hu.blackbelt.judo.dispatcher.api.FileType";
         }
-        return "";
+        return "java.lang.Object";
     }
 
-        /*
-    @greedy
-    rule CreateEnumeration
-    transform s : JUDOPSM!EnumerationType
-    to t : ASM!EEnum {
-        t.setId("(psm/" + s.getId() + ")/Enumeration");
-        t.name = s.name;
-        s.eContainer.asmEquivalent().eClassifiers.add(t);
-        for (m in s.members) {
-            var l = new ASM!EEnumLiteral;
-            l.setId(t.getId() + "/Literal" + loopCount);
-            l.value = m.ordinal;
-            l.literal = m.name;
-            l.name = m.name;
-            t.eLiterals.add(l);
-        }
-    }
-
-    rule CreateMeasuredAnnotationOfIntegerType
-    transform s : JUDOPSM!MeasuredType
-    to t : ASM!EAnnotation {
-        t.setId("(psm/" + s.getId() + ")/MeasuredAnnotationOfIntegerType");
-        t.source = asmUtils.getAnnotationUri("measured");
-
-        var unit = new ASM!EStringToStringMapEntry;
-        unit.setId(t.getId() + "/Unit");
-        unit.key = "unit";
-        unit.value = s.storeUnit.name;
-        t.details.add(unit);
-
-        var measure = new ASM!EStringToStringMapEntry;
-        measure.setId(t.getId() + "/Measure");
-        measure.key = "measure";
-        measure.value = psmUtils.namespaceElementToString(s.storeUnit.eContainer).replace("::", ".");
-        t.details.add(measure);
-
-        if (s.isInteger()) {
-            s.equivalent("CreateIntegerType").eAnnotations.add(t);
-        } else if (s.isDecimal()) {
-            s.equivalent("CreateDecimalType").eAnnotations.add(t);
-        }
-    }
-
-    @greedy
-    rule CreatePasswordType
-    transform s : JUDOPSM!PasswordType
-    to t : ASM!EDataType {
-        // t.setId("(psm/" + s.getId() + ")/PasswordType");
-        throw "Password type is not supported yet.";
-    }
-
-    @greedy
-    rule CreateBinaryType
-    transform s : JUDOPSM!BinaryType
-    to t : ASM!EDataType {
-        t.setId("(psm/" + s.getId() + ")/BinaryType");
-        t.name = s.name;
-        t.instanceClassName = "byte[]";
-
-        var a = new ASM!EAnnotation();
-        a.setId("(psm/" + s.getId() + ")/Constraints");
-        a.source = asmUtils.getAnnotationUri("constraints");
-
-        if (s.mimeTypes.isDefined() and not s.mimeTypes.isEmpty()) {
-            var mimeTypes = new ASM!EStringToStringMapEntry;
-            mimeTypes.setId(t.getId() + "/BinaryTypeMimeTypesValue");
-            mimeTypes.key = "mimeTypes";
-            mimeTypes.value = s.mimeTypes.concat(",");
-            a.details.add(mimeTypes);
-        }
-
-        if (s.maxFileSize.isDefined() and s.maxFileSize > 0) {
-            var mimeTypes = new ASM!EStringToStringMapEntry;
-            mimeTypes.setId(t.getId() + "/MaxFileSizeValue");
-            mimeTypes.key = "maxFileSize";
-            mimeTypes.value = s.maxFileSize.asString();
-            a.details.add(mimeTypes);
-        }
-
-        t.eAnnotations.add(a);
-        s.eContainer.asmEquivalent().eClassifiers.add(t);
-    }
-
-
-    rule CreateDateType
-    transform s : JUDOPSM!DateType
-    to t : ASM!EDataType {
-        t.setId("(psm/" + s.getId() + ")/DateType");
-        t.name = s.name;
-        t.instanceClassName = "java.time.LocalDate";
-
-        s.eContainer.asmEquivalent().eClassifiers.add(t);
-    }
-
-    @greedy
-    rule CreateTimestampType
-    transform s : JUDOPSM!TimestampType
-    to t : ASM!EDataType {
-        t.setId("(psm/" + s.getId() + ")/TimestampType");
-        t.name = s.name;
-        t.instanceClassName = "java.time.OffsetDateTime";
-
-        s.eContainer.asmEquivalent().eClassifiers.add(t);
-    }
-
-    @greedy
-    rule CreateTimeType
-    transform s : JUDOPSM!TimeType
-    to t : ASM!EDataType {
-        t.setId("(psm/" + s.getId() + ")/TimeType");
-        t.name = s.name;
-        t.instanceClassName = "java.time.LocalTime";
-
-        s.eContainer.asmEquivalent().eClassifiers.add(t);
-    }
-
-    @greedy
-    rule CreateCustomType
-    transform s : JUDOPSM!CustomType
-    to t : ASM!EDataType {
-        guard: not s.isNumeric() and not s.isBoolean() and not s.isEnumeration() and not s.isString() and not s.isDate() and not s.isTimestamp() and not s.isTime() and not s.isKindOf(JUDOPSM!PasswordType) and not s.isKindOf(JUDOPSM!XMLType)
-        t.setId("(psm/" + s.getId() + ")/CustomType");
-        t.name = s.name;
-        t.instanceClassName = "java.lang.Object";
-
-        s.eContainer.asmEquivalent().eClassifiers.add(t);
-    }
-
-     */
-
-
-    /*
-    public static String attributeTargetBareType(TransferAttribute transferAttribute) {
-
-        var typeName;
-        if (asmUtils.isByteArray(self.eType)) {
-            typeName = "hu.blackbelt.judo.dispatcher.api.FileType";
-        } else if (self.eType.instanceClass.isDefined()) {
-            typeName = asmUtils.safeName(self.eType.instanceClass.name);
-        } else if (self.eType.isKindOf(EEnum)) {
-            typeName = self.eType.getBareTypeDefinition();
-        } else {
-            throw "Unsupported attribute type: " + self.eType;
-        }
-        return typeName;
-    }
-
-
-     */
     public static Optional<AssociationEnd> associationEnd(TransferObjectRelation transferObjectRelation) {
-        ReferenceTypedElement referenceTypedElement = transferObjectRelation.getBinding();
         if (transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof AssociationEnd) {
-            return Optional.<AssociationEnd>of((AssociationEnd) transferObjectRelation.getBinding());
+            return Optional.of((AssociationEnd) transferObjectRelation.getBinding());
         }
         return Optional.empty();
     }
@@ -407,6 +380,9 @@ public class PsmModelHelper {
         if (PsmModelHelper.isDerived(transferObjectRelation)) {
             return false;
         }
+        if (PsmModelHelper.isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+            return false;
+        }
         Optional<Relation> opposite = opposite(transferObjectRelation);
         if (opposite.isPresent() && opposite.get().getCardinality().getLower() == 1) {
             return false;
@@ -417,6 +393,9 @@ public class PsmModelHelper {
 
     public static Boolean isSetAllowed(TransferObjectRelation transferObjectRelation) {
         if (PsmModelHelper.isDerived(transferObjectRelation)) {
+            return false;
+        }
+        if (PsmModelHelper.isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
@@ -435,6 +414,9 @@ public class PsmModelHelper {
         if (PsmModelHelper.isDerived(transferObjectRelation)) {
             return false;
         }
+        if (PsmModelHelper.isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+            return false;
+        }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
             Optional<Relation> opposite = opposite(transferObjectRelation);
             if (opposite.isPresent() && opposite.get().getCardinality().getLower() == 1) {
@@ -451,6 +433,9 @@ public class PsmModelHelper {
         if (PsmModelHelper.isDerived(transferObjectRelation)) {
             return false;
         }
+        if (PsmModelHelper.isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+            return false;
+        }
         if (transferObjectRelation.getCardinality().getUpper() == -1) {
             return true;
         }
@@ -461,15 +446,17 @@ public class PsmModelHelper {
         if (PsmModelHelper.isDerived(transferObjectRelation)) {
             return false;
         }
+        if (PsmModelHelper.isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+            return false;
+        }
         if (transferObjectRelation.getCardinality().getUpper() == -1) {
             return true;
         }
         return false;
     }
 
-
     public static Boolean isDerived(TransferObjectRelation transferObjectRelation) {
-        return transferObjectRelation.getBinding() != null && !(transferObjectRelation.getBinding() instanceof Relation);
+        return transferObjectRelation.getBinding() != null && !(transferObjectRelation.getBinding() instanceof ReferenceAccessor);
     }
 
     public static Boolean isParametrizedAttribute(TransferAttribute transferAttribute) {
@@ -480,168 +467,32 @@ public class PsmModelHelper {
 
     public static Boolean isParametrizedRelation(TransferObjectRelation transferObjectRelation) {
         return transferObjectRelation.getBinding() != null
-                && (transferObjectRelation.getBinding() instanceof PrimitiveAccessor)
-                && ((PrimitiveAccessor) transferObjectRelation.getBinding()).getGetterExpression().getParameterType() != null;
+                && (transferObjectRelation.getBinding() instanceof ReferenceAccessor)
+                && ((ReferenceAccessor) transferObjectRelation.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
-    /*
-    @cached
-operation ASM!EReference isSetAllowed() : Boolean {
-    if (self.derived) {
-       return false;
-    }
-    if (self.eOpposite <> null and  self.eOpposite.lowerBound == 1) {
-        return false;
-    } else {
-        return true;
-    }
-}
-
-@cached
-operation ASM!EReference isCreateAllowed() : Boolean {
-    if (self.derived) {
-       return false;
-    }
-    if (self.eOpposite <> null and  self.eOpposite.lowerBound == 1) {
-        return false;
-    } else {
-        return true;
-    }
-}
-
-@cached
-operation ASM!EReference isUnsetAllowed() : Boolean {
-    if (self.derived) {
-       return false;
-    }
-    if (self.lowerBound == 0) {
-        if (self.eOpposite <> null and  self.eOpposite.lowerBound == 1) {
-            return false;
+    public static String getRelationParameterType(TransferObjectRelation transferObjectRelation) {
+        if (isParametrizedRelation(transferObjectRelation)) {
+            TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
+                    .getGetterExpression().getParameterType();
+            return dtoFqName(parameterType);
         } else {
-            return true;
+            throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
+                    + safeFqName(((TransferObjectType) transferObjectRelation.eContainer()).getNamespace())
+                    + "." + transferObjectRelation.getName());
         }
-    } else {
-        return false;
-    }
-}
-
-@cached
-operation ASM!EReference isAddAllowed() : Boolean {
-    if (self.derived) {
-       return false;
-    }
-    if (self.upperBound == -1) {
-        return true;
-    }
-    return false;
-}
-
-@cached
-operation ASM!EReference isRemoveAllowed() : Boolean {
-    if (self.derived) {
-       return false;
-    }
-    if (self.upperBound == -1) {
-        return true;
-    }
-    return false;
-}
-     */
-
-
-
-    /*
-
-    public static String plainName(String input) {
-        return input
-//                .replaceAll("[^\\\\u(\\p{XDigit}{4})]", "_")
-                .replaceAll("[^\\.A-Za-z0-9_]", "_").toLowerCase();
     }
 
-    public static String cleanup(String string) {
-        return string.replaceAll("[\\n\\t ]", "");
-    }
-
-    public static String pathName(String fqName) {
-        return fqName
-                .replaceAll("\\.", "__")
-                .replaceAll("::", "__")
-                .replaceAll("#", "__")
-                .replaceAll("/", "__")
-                .replaceAll("([a-z])([A-Z]+)", "$1_$2")
-                .toLowerCase();
-    }
-
-    public static String path(String fqName) {
-        String fq = pathName(fqName);
-        if (fq.lastIndexOf("__") > -1) {
-            return fq.substring(fq.lastIndexOf("__") + 2);
+    public static String getAttributeParameterType(TransferAttribute transferAttribute) {
+        if (isParametrizedAttribute(transferAttribute)) {
+            TransferObjectType parameterType = ((PrimitiveAccessor) transferAttribute.getBinding())
+                    .getGetterExpression().getParameterType();
+            return dtoFqName(parameterType);
         } else {
-            return fq;
+            throw new IllegalArgumentException("PARAMETER TYPE - "
+                    + safeFqName(((TransferObjectType) transferAttribute.eContainer()).getNamespace())
+                    + "." + transferAttribute.getName());
         }
     }
 
-    public static String packageName(String packageName) {
-        List<String> nameTokens = stream(packageName
-                .split("::"))
-                .collect(Collectors.toList());
-        if (nameTokens.size() > 2) {
-            nameTokens.remove(0);
-            nameTokens.remove(nameTokens.size() - 1);
-            return nameTokens.stream()
-                    .map(s -> StringUtils.capitalize(
-                            stream(s.replaceAll("#", "::")
-                                    .replaceAll("\\.", "::")
-                                    .replaceAll("/", "::")
-                                    .replaceAll("_", "::")
-                                    .split("::"))
-                                    .map(t -> StringUtils.capitalize(t))
-                                    .collect(Collectors.joining())
-                    ))
-                    .collect(Collectors.joining());
-        }
-        return null;
-    }
-
-    public static String modelName(String fqName) {
-        String[] splitted = fqName.split("::");
-        return fqClass(stream(splitted)
-                .map(s -> StringUtils.capitalize(s))
-                .findFirst().get());
-    }
-
-    @Deprecated
-    public static String fqClass(String fqName) {
-        return stream(fqName.replaceAll("#", "::")
-                .replaceAll("\\.", "::")
-                .replaceAll("/", "::")
-                .replaceAll("_", "::")
-                .split("::"))
-                .map(s -> StringUtils.capitalize(s))
-                .collect(Collectors.joining());
-    }
-
-    public static String fqClassWithoutModel(String fqName) {
-        return stream(fqName.replaceAll("#", "::")
-                .replaceAll("\\.", "::")
-                .replaceAll("/", "::")
-                .split("::"))
-                .skip(1)
-                .map(s -> StringUtils.capitalize(s))
-                .collect(Collectors.joining());
-    }
-
-
-    public static String capitalizeEL(String str) {
-        if (str == null) {
-            return null;
-        }
-        String retStr = str;
-        try { // We can face index out of bound exception if the string is null
-            retStr = str.substring(0, 1).toUpperCase() + str.substring(1);
-        }catch (Exception e){}
-        return retStr;
-    }
-
-     */
 }

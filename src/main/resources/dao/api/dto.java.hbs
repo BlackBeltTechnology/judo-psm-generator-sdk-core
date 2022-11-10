@@ -11,16 +11,18 @@ interface {{ dtoName self }} {
     /**
      * Creates an [%= dto.getTypeDocumentation() %].
      *
-     * @return [%= dto.getTypeDocumentation() %]
+     * @return Created {@link {{ dtoName self }} }
      */
     static {{ dtoName self }} create() {
-        return hu.blackbelt.structured.map.proxy.MapProxy.builder({{ dtoName self }}.class).withEnumMappingMethod("getOrdinal").newInstance();
+        return hu.blackbelt.structured.map.proxy.MapProxy.builder({{ dtoName self }}.class)
+                .withEnumMappingMethod("getOrdinal")
+                .newInstance();
     }
 
     /**
      * Creates a builder for {{ dtoName self }}.
      *
-     * @return {{ dtoName self }}Builder
+     * @return A new {@link {{ dtoName self }}Builder }
      */
     static {{ dtoName self }}Builder builder() {
         return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ dtoName self }}Builder.class, {{ dtoName self }}.class)
@@ -33,10 +35,13 @@ interface {{ dtoName self }} {
      * Creates a builder from a(n) {{ dtoName self }} instance.
      *
      * @param instance the {{ dtoName self }} instance from which the builder is created
-     * @return {{ dtoName self }}Builder
+     * @return A crated {@link {{ dtoName self }}Builder }
      */
     static {{ dtoName self }}Builder builderFrom({{ dtoName self }} instance) {
-            return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ dtoName self }}Builder.class, instance).withEnumMappingMethod("getOrdinal").withBuilderMethodPrefix("with").newInstance();
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ dtoName self }}Builder.class, instance)
+                .withEnumMappingMethod("getOrdinal")
+                .withBuilderMethodPrefix("with")
+                .newInstance();
     }
 
     {{# if self.isMapped }}
@@ -45,16 +50,16 @@ interface {{ dtoName self }} {
 
     {{# each self.embeddedRelations as | relation | }}
     /**
-     * Get the [%= field.name %] of a(n) {{ dtoName self }} instance.
+     * Get the {{{ relation.name }}} of a(n) {{ dtoName self }} instance.
      *
-     * @return [%= field.getTypeDocumentation() %]
+     * @return {@link {{{ relationTargetType relation }}} }
      */
     {{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}();
         {{# unless relation.isDerived }}
     /**
-     * Sets the [%= field.name %] of a(n) {{ dtoName self }} instance.
+     * Sets the {{{ relation.name }}} of a(n) {{ dtoName self }} instance.
      *
-     * @param [%= asmUtils.safeName(field.name.firstToLowerCase()) %] [%= field.name %] to be set
+     * @param {{ relation.name.firstToLowerCase }} The relation {{{ relation.name }}} to be set
      */
     void set{{ relation.name.firstToUpperCase }}({{{ relationTargetType relation }}} {{ relation.name.firstToLowerCase }});
         {{/ unless }}
@@ -62,16 +67,16 @@ interface {{ dtoName self }} {
 
     {{# each self.attributes as | attribute | }}
     /**
-     * Get the [%= field.name %] of a(n) {{ dtoName self }} instance.
+     * Get the {{{ attribute.name }}} of a(n) {{ dtoName self }} instance.
      *
-     * @return [%= field.getTypeDocumentation() %]
+     * @return The value of {{{ attribute.name }}} attribute
      */
     {{{ attributeTargetType attribute }}} get{{ attribute.name.firstToUpperCase }}();
 
     /**
-     * Sets the [%= field.name %] of a(n) {{ dtoName self }} instance.
+     * Sets the {{{ attribute.name }}} of a(n) {{ dtoName self }} instance.
      *
-     * @param [%= asmUtils.safeName(field.name.firstToLowerCase()) %] [%= field.name %] to be set
+     * @param The attribute {{ attribute.name.firstToLowerCase }} to be set
      */
     void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetType attribute }}} {{ attribute.name.firstToLowerCase }});
 

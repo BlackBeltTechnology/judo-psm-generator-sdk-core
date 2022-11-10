@@ -1,0 +1,15 @@
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #daoName(#self) + '.java'"
+  templateName: dao/api/dao.java.hbs
+  factoryExpression: "#allDaoTransferObjectType(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #dtoName(#self) + '.java'"
+  templateName: dao/api/dto.java.hbs
+  factoryExpression: "#allDaoTransferObjectType(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #queryCustomizerName(#self) + '.java'"
+  templateName: dao/api/querycustomizer.java.hbs
+  factoryExpression: "#allDaoTransferObjectType(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self.eContainer()) + '/' + #safeName(#lowerCase(#self.eContainer().name)) + '/' + #relationQueryCustomizerName(#self) + '.java'"
+  templateName: dao/api/querycustomizer.relation.java.hbs
+  factoryExpression: "#allTransferRelationForQuery(#model)"

@@ -1,0 +1,24 @@
+{{ setPrefix sdkPrefix ~}}
+{{ setGenerateOptionalTypes generateOptionalTypes ~}}
+package {{ queryCustomizerPackageName self }};
+
+
+/**
+ * Query customizer for searching {@link {{ queryCustomizerFqName self }} } instances.
+ */
+interface {{ queryCustomizerName self }} {
+
+    /**
+     * Search instances defined by query customizer.
+     *
+     * @return search result
+     */
+    java.util.List<{{ dtoName self }}> execute();
+
+    /**
+     * Count instances defined by query customizer.
+     *
+     * @return number of search result
+     */
+    long count();
+}
