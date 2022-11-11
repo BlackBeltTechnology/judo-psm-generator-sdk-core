@@ -4,10 +4,7 @@ import com.github.jknack.handlebars.ValueResolver;
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
-import hu.blackbelt.judo.meta.psm.service.MappedTransferObjectType;
-import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
+import hu.blackbelt.judo.meta.psm.service.*;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -53,6 +50,8 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return PsmModelHelper.allAttribute(transferObjectType);
             } else if ("transferRelationsForQuery".equals(name)) {
                 return PsmModelHelper.transferRelationsForQuery(transferObjectType);
+            } else if ("sdkOperations".equals(name)) {
+                return PsmModelHelper.sdkOperations(transferObjectType);
             }
         } else if (context instanceof TransferObjectRelation) {
             TransferObjectRelation transferObjectRelation = (TransferObjectRelation) context;
@@ -78,6 +77,18 @@ public class PsmSdkValueResolver implements ValueResolver {
             // isDerived
         } else if (context instanceof TransferAttribute) {
             // attributeTargetType
+        } else if (context instanceof TransferOperation) {
+            TransferOperation transferOperation = (TransferOperation) context;
+            if ("isCreateAllowed".equals(name)) {
+                return PsmModelHelper.hasReuturn(transferOperation);
+            } else if ("isBound".equals(name)) {
+                return PsmModelHelper.isBoundOperation(transferOperation);
+            } else if ("hasParam".equals(name)) {
+                return PsmModelHelper.hasParam(transferOperation);
+            } else if ("hasReturn".equals(name)) {
+                return PsmModelHelper.hasReuturn(transferOperation);
+            }
+
         }
         return UNRESOLVED;
     }

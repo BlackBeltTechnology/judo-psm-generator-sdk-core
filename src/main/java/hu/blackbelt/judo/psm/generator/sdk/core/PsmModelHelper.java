@@ -124,6 +124,25 @@ public class PsmModelHelper {
                 .collect(Collectors.toList());
     }
 
+    public static List<TransferObjectType> allOperationTransferObjectType(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
+                .filter(PsmModelHelper::isDao)
+                .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() != null).count() > 0)
+                .collect(Collectors.toList());
+    }
+
+    public static Boolean hasReuturn(TransferOperation transferOperation) {
+        return transferOperation.getOutput() != null;
+    }
+
+    public static Boolean isBoundOperation(TransferOperation transferOperation) {
+        return transferOperation instanceof BoundTransferOperation;
+    }
+
+    public static Boolean hasParam(TransferOperation transferOperation) {
+        return transferOperation.getInput() != null;
+    }
+
     public static List<TransferObjectType> allUnmappedTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceUnmappedTransferObjectType().collect(Collectors.toList());
     }
@@ -159,6 +178,10 @@ public class PsmModelHelper {
 
     public static List<TransferAttribute> allParametrizedAttribute(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream().filter(a -> isParametrizedAttribute(a)).collect(Collectors.toList());
+    }
+
+    public static List<TransferOperation> sdkOperations(TransferObjectType transferObjectType) {
+        return transferObjectType.getOperations().stream().filter(o -> o.getBehaviour() != null).collect(Collectors.toList());
     }
 
     public static String safeFqName(final Namespace namespace) {

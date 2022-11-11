@@ -1,3 +1,5 @@
+{{ setPrefix sdkPrefix ~}}
+{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ dtoPackageName self }};
 
 {{# if self.documentation }}
@@ -9,7 +11,7 @@ package {{ dtoPackageName self }};
 interface {{ dtoName self }} {
 
     /**
-     * Creates an [%= dto.getTypeDocumentation() %].
+     * Creates an {{ self.documentation }}.
      *
      * @return Created {@link {{ dtoName self }} }
      */
@@ -32,9 +34,9 @@ interface {{ dtoName self }} {
     }
 
     /**
-     * Creates a builder from a(n) {{ dtoName self }} instance.
+     * Creates a builder from a(n) {@link {{ dtoFqName self }} } instance.
      *
-     * @param instance the {{ dtoName self }} instance from which the builder is created
+     * @param instance the {@link {{ dtoFqName self }} } instance from which the builder is created
      * @return A crated {@link {{ dtoName self }}Builder }
      */
     static {{ dtoName self }}Builder builderFrom({{ dtoName self }} instance) {
@@ -50,14 +52,14 @@ interface {{ dtoName self }} {
 
     {{# each self.embeddedRelations as | relation | }}
     /**
-     * Get the {{{ relation.name }}} of a(n) {{ dtoName self }} instance.
+     * Get the {{{ relation.name }}} of a(n) {@link {{ dtoFqName self }} } instance.
      *
      * @return {@link {{{ relationTargetType relation }}} }
      */
     {{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}();
         {{# unless relation.isDerived }}
     /**
-     * Sets the {{{ relation.name }}} of a(n) {{ dtoName self }} instance.
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ dtoFqName self }} } instance.
      *
      * @param {{ relation.name.firstToLowerCase }} The relation {{{ relation.name }}} to be set
      */
@@ -67,14 +69,14 @@ interface {{ dtoName self }} {
 
     {{# each self.attributes as | attribute | }}
     /**
-     * Get the {{{ attribute.name }}} of a(n) {{ dtoName self }} instance.
+     * Get the {{{ attribute.name }}} of a(n) {@link {{ dtoFqName self }} } instance.
      *
      * @return The value of {{{ attribute.name }}} attribute
      */
     {{{ attributeTargetType attribute }}} get{{ attribute.name.firstToUpperCase }}();
 
     /**
-     * Sets the {{{ attribute.name }}} of a(n) {{ dtoName self }} instance.
+     * Sets the {{{ attribute.name }}} of a(n) {@link {{ dtoFqName self }} } instance.
      *
      * @param The attribute {{ attribute.name.firstToLowerCase }} to be set
      */

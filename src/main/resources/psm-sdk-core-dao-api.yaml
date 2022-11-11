@@ -6,6 +6,14 @@
   templateName: dao/api/dto.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #dtoName(#self) + 'Builder.java'"
+  templateName: dao/api/dto.builder.java.hbs
+  factoryExpression: "#allDaoTransferObjectType(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #dtoName(#self) + 'Operation.java'"
+  templateName: dao/api/dto.operation.java.hbs
+  factoryExpression: "#allOperationTransferObjectType(#model)"
+
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #queryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"

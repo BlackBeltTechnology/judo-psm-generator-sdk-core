@@ -1,0 +1,74 @@
+{{ setPrefix sdkPrefix ~}}
+{{ setGenerateOptionalTypes generateOptionalTypes ~}}
+package {{ dtoPackageName self }};
+
+interface {{ dtoName self }}Operations {
+
+{{# each self.sdkOperations as | operation | }}
+    {{# if operation.isBound }}
+        {{# if operation.hasParam }}
+            {{# if operation.hasReturn }}
+{ReturnType} {{ operation.name }}({ThisType} _this, {InputType} {InputName});
+            {{ else }}
+void {{ operation.name }}({ThisType} _this, {InputType} {InputName});
+            {{/ if }}
+        {{ else }}
+            {{# if operation.hasReturn }}
+{ReturnType} {{ operation.name }}({ThisType} _this);
+            {{ else }}
+void {{ operation.name }}({ThisType} _this);
+            {{/ if }}
+        {{/ if }}
+    {{ else }}
+        {{# if operation.hasParam }}
+            {{# if operation.hasReturn }}
+{ReturnType} {{ operation.name }}({ThisType} _this, {InputType} {InputName})
+            {{ else }}
+void {{ operation.name }}({ThisType} _this, {InputType} {InputName});
+            {{/ if }}
+        {{ else }}
+            {{# if operation.hasReturn }}
+{ReturnType} {{ operation.name }}();
+            {{ else }}
+void {{ operation.name }}();
+            {{/ if }}
+        {{/ if }}
+    {{/ if }}
+
+/**
+ * {{ operation.documentation }}
+ *
+ [% for (param in op.eParameters) {
+ var paramDoc = param.getDocumentation();%]
+ * @param [%= asmUtils.safeName(param.name)%]
+[% if (paramDoc <> "") { %]
+    [%= paramDoc %]
+[% } else {
+var paramName = getSdkPrefix() + param.eType.getDtoTypeName();
+%]
+[%= paramName%]
+    [% } %]
+[% } %]
+
+[% if (op.eType.isDefined()) {
+var paramDoc = op.getOutputDocumentation(2);%]
+ * @return
+[% if (paramDoc <> "") {%]
+[%= paramDoc %]
+[% } else {
+var returnName = getSdkPrefix() + op.eType.getDtoTypeName();
+%]
+[%= returnName%]
+[% } %]
+[% } %]
+ */
+[% } %]
+
+[%= map.get("operationMethod") %][%
+if (not op.eExceptions.isEmpty()) {
+%] throws [%= op.eExceptions.collect(ex | ex.getBareTypeDefinition() + ".Exception").concat(",") %][%
+} %];
+
+{{/ each}}
+
+}
