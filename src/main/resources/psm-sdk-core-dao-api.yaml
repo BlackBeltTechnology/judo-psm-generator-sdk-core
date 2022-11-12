@@ -2,15 +2,23 @@
   templateName: dao/api/dao.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #dtoName(#self) + '.java'"
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Mask.java'"
+  templateName: dao/api/dao.mask.java.hbs
+  factoryExpression: "#allDaoTransferObjectType(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + '.java'"
   templateName: dao/api/dto.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #dtoName(#self) + 'Builder.java'"
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Builder.java'"
   templateName: dao/api/dto.builder.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #dtoName(#self) + 'Operation.java'"
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Attribute.java'"
+  templateName: dao/api/dto.attribute.java.hbs
+  factoryExpression: "#allDaoTransferObjectType(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Operation.java'"
   templateName: dao/api/dto.operation.java.hbs
   factoryExpression: "#allOperationTransferObjectType(#model)"
 
@@ -21,3 +29,4 @@
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self.eContainer()) + '/' + #safeName(#lowerCase(#self.eContainer().name)) + '/' + #relationQueryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.relation.java.hbs
   factoryExpression: "#allTransferRelationForQuery(#model)"
+

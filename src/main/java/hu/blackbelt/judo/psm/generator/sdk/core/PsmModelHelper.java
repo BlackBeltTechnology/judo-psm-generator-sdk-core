@@ -1,6 +1,7 @@
 package hu.blackbelt.judo.psm.generator.sdk.core;
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import com.google.common.base.CaseFormat;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
@@ -16,9 +17,7 @@ import hu.blackbelt.judo.meta.psm.type.*;
 import lombok.extern.java.Log;
 import org.eclipse.emf.ecore.EObject;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -44,6 +43,10 @@ public class PsmModelHelper {
 
     public static String upperCase(String string) {
         return string.toUpperCase();
+    }
+
+    public static String camelCaseToSnakeCase(String text) {
+        return text != null ? CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_UNDERSCORE, text) : null;
     }
 
     public static PsmModelResourceSupport modelWrapper(Model model) {
@@ -155,6 +158,7 @@ public class PsmModelHelper {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectRelation()
                 .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
                 .filter(r -> isDao((TransferObjectType) r.eContainer()))
+                .filter(r -> isParametrizedRelation(r))
                 .collect(Collectors.toList());
     }
 
@@ -165,11 +169,24 @@ public class PsmModelHelper {
     }
 
     public static List<TransferObjectRelation> allEmbeddedRelation(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream().filter(r -> r.isEmbedded() && !isParametrizedRelation(r)).collect(Collectors.toList());
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isEmbedded()
+                        && !isParametrizedRelation(r))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allEmbeddedMappedRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isEmbedded()
+                && !isParametrizedRelation(r)
+                && isMapped(r.getTarget()))
+                .collect(Collectors.toList());
     }
 
     public static List<TransferObjectRelation> allParametrizedRelation(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream().filter(r -> isParametrizedRelation(r)).collect(Collectors.toList());
+        return transferObjectType.getRelations().stream()
+                .filter(r -> isParametrizedRelation(r))
+                .collect(Collectors.toList());
     }
 
     public static List<TransferAttribute> allAttribute(TransferObjectType transferObjectType) {
@@ -177,11 +194,15 @@ public class PsmModelHelper {
     }
 
     public static List<TransferAttribute> allParametrizedAttribute(TransferObjectType transferObjectType) {
-        return transferObjectType.getAttributes().stream().filter(a -> isParametrizedAttribute(a)).collect(Collectors.toList());
+        return transferObjectType.getAttributes().stream()
+                .filter(a -> isParametrizedAttribute(a))
+                .collect(Collectors.toList());
     }
 
     public static List<TransferOperation> sdkOperations(TransferObjectType transferObjectType) {
-        return transferObjectType.getOperations().stream().filter(o -> o.getBehaviour() != null).collect(Collectors.toList());
+        return transferObjectType.getOperations().stream()
+                .filter(o -> o.getBehaviour() != null)
+                .collect(Collectors.toList());
     }
 
     public static String safeFqName(final Namespace namespace) {
@@ -224,7 +245,7 @@ public class PsmModelHelper {
         return daoPackageName(transferObjectType) + "." + safeName(transferObjectType.getName() + "Dao");
     }
 
-    public static String dtoName(TransferObjectType transferObjectType) {
+    public static String className(TransferObjectType transferObjectType) {
         return StringUtils.capitalize(safeName(transferObjectType.getName()));
     }
 
@@ -234,9 +255,9 @@ public class PsmModelHelper {
     }
 
     public static String relationQueryCustomizerName(TransferObjectRelation transferObjectRelation) {
-        return StringUtils.capitalize(safeName(transferObjectRelation.getName()) + "RelationQueryCustomizer");
+        return StringUtils.capitalize(((TransferObjectType) transferObjectRelation.eContainer()).getName())
+                + "Relation" + StringUtils.capitalize(safeName(transferObjectRelation.getName()) + "QueryCustomizer");
     }
-
 
     public static String dtoFqName(TransferObjectType transferObjectType) {
         return dtoPackageName(transferObjectType) + "." + safeName(transferObjectType.getName());
@@ -494,7 +515,7 @@ public class PsmModelHelper {
                 && ((ReferenceAccessor) transferObjectRelation.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
-    public static String getRelationParameterType(TransferObjectRelation transferObjectRelation) {
+    public static String relationParameterType(TransferObjectRelation transferObjectRelation) {
         if (isParametrizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
                     .getGetterExpression().getParameterType();
@@ -518,4 +539,184 @@ public class PsmModelHelper {
         }
     }
 
+    public static Map<String, String> operationInfo(TransferOperation transferOperation) {
+        Map<String, String> map = new HashMap<>();
+        boolean opHasParam = transferOperation.getInput() != null;
+        boolean opHasParamMany = opHasParam && (transferOperation.getInput().getCardinality().getUpper() == -1
+                || transferOperation.getInput().getCardinality().getUpper() > 1);
+        String extendedInterface = "";
+        String extendedMethod = "";
+        String operationMethod = "";
+        String wrapperImpl = "";
+        String exchangeFunctionImpl = "";
+        boolean opHasReturn = transferOperation.getOutput() != null;
+        var opIsBound = isBoundOperation(transferOperation);
+        boolean opIsMany = transferOperation.getOutput().getCardinality().getUpper() == -1
+                || transferOperation.getOutput().getCardinality().getUpper() > 1;
+
+        if (opHasParam) {
+            var inputType = dtoFqName(transferOperation.getInput().getType());
+            map.put("InputTypeSingle", inputType);
+            if (opHasParamMany) {
+                inputType = "java.util.Collection<" + inputType + ">";
+            }
+            map.put("InputType", inputType);
+            map.put("InputName", safeName(transferOperation.getInput().getName()));
+        }
+        if (opHasReturn) {
+            var returnTypeName = dtoFqName(transferOperation.getOutput().getType());
+            map.put("ReturnTypeSingle", returnTypeName);
+            if (opIsMany) {
+                returnTypeName = "java.util.Collection<" + returnTypeName + ">";
+            }
+            map.put("ReturnType", returnTypeName);
+            map.put("ReturnName", safeName(transferOperation.getOutput().getName()));
+        }
+        map.put("ThisType", className((TransferObjectType) transferOperation.eContainer()));
+
+        String opReturnTemplate = "";
+        if (opIsMany) {
+            opReturnTemplate =
+                    "java.util.Map<String, Object> result = {Call}\n"+
+                            "        java.util.Collection<java.util.Map<String, Object>> outputPayloads = (java.util.Collection<java.util.Map<String, Object>>) result.get(\"{ReturnName}\");\n" +
+                            "        return outputPayloads.stream().map(payload -> fromPayload({ReturnTypeSingle}.class, payload)).collect(java.util.stream.Collectors.toList());";
+        } else {
+            opReturnTemplate =
+                    "java.util.Map<String, Object> result = {Call}\n" +
+                            "        java.util.Map<String, Object> outputPayload = (java.util.Map<String, Object>) result.get(\"{ReturnName}\");\n" +
+                            "        return fromPayload({ReturnTypeSingle}.class, outputPayload);";
+        }
+        String exchangeReturn;
+        String exchangeVariable;
+        if (opHasReturn) {
+            exchangeVariable = "        {ReturnType} result = ";
+            exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.map(\"{ReturnName}\", asMap(result));";
+        } else {
+            exchangeVariable = "";
+            exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.empty();";
+        }
+        String exchangeInput;
+        if (opHasParam) {
+            if (opHasParamMany) {
+                exchangeInput = "exchange.getAsCollectionPayload(\"{InputName}\").stream().map(payload -> fromPayload({InputTypeSingle}.class, payload)).collect(java.util.stream.Collectors.toList())";
+            } else {
+                exchangeInput = "fromPayload({InputTypeSingle}.class, (java.util.Map<String, Object>) exchange.get(\"{InputName}\"))";
+            }
+        } else {
+            exchangeInput = "";
+        }
+
+        String exchangeThis = "";
+        if (opIsBound) {
+            exchangeThis = "java.util.Map<String, Object> thisPayload = (java.util.Map<String, Object>) exchange.get(\"__this\");\n" +
+                    "        {ThisType} _this = fromPayload({ThisType}.class, thisPayload);\n";
+        }
+        if (opIsBound && opHasParam) {
+            var call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.get__identifier(), \"__this\", asMap(_this), \"__entityType\", _this.get__entityType(), \"{InputName}\", asMap({InputName})));";
+            if (!opHasReturn) {
+                extendedInterface = "java.util.function.BiConsumer<{ThisType}, {InputType}>";
+                extendedMethod = "void accept({ThisType} _this, {InputType} {InputName})";
+                operationMethod = "void {OpName}({ThisType} _this, {InputType} {InputName})";
+                wrapperImpl = call;
+                exchangeFunctionImpl =
+                        exchangeThis +
+                                "        operation.accept(_this,' + exchangeInput + ');\n" +
+                                exchangeReturn;
+            } else {
+                extendedInterface = "java.util.function.BiFunction<{ThisType}, {InputType}, {ReturnType}>";
+                extendedMethod = "{ReturnType} apply({ThisType} _this, {InputType} {InputName})";
+                operationMethod = "{ReturnType} {OpName}({ThisType} _this, {InputType} {InputName})";
+                wrapperImpl =  opReturnTemplate.replaceAll("\\{Call\\}", call);
+                exchangeFunctionImpl =
+                        exchangeThis +
+                                exchangeVariable + "operation.apply(_this,' + exchangeInput + ');\n" +
+                                exchangeReturn;
+            }
+
+        } else if (opIsBound && !opHasParam) {
+            var call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.get__identifier(), \"__this\", asMap(_this), \"__entityType\", _this.get__entityType()));";
+            if (!opHasReturn) {
+                extendedInterface = "java.util.function.Consumer<{ThisType}>";
+                extendedMethod = "void accept({ThisType} _this)";
+                operationMethod = "void {OpName}({ThisType} _this)";
+                wrapperImpl = call;
+                exchangeFunctionImpl =
+                        exchangeThis +
+                                "        operation.accept(_this);\n" +
+                                exchangeReturn;
+            } else {
+                extendedInterface = "java.util.function.Function<{ThisType}, {ReturnType}>";
+                extendedMethod = "{ReturnType} apply({ThisType} _this)";
+                operationMethod = "{ReturnType} {OpName}({ThisType} _this)";
+                wrapperImpl =  opReturnTemplate.replaceAll("\\{Call\\}", call);
+                exchangeFunctionImpl =
+                        exchangeThis +
+                                exchangeVariable + "operation.apply(_this);\n" +
+                                exchangeReturn;
+            }
+
+        } else if (!opIsBound && opHasParam) {
+            var call = "dispatcher.callOperation(fqName, asMap(\"{InputName}\", asMap({InputName})));";
+            if (!opHasReturn) {
+                extendedInterface = "java.util.function.Consumer<{InputType}>";
+                extendedMethod = "void accept({InputType} {InputName})";
+                operationMethod = "void {OpName}({InputType} {InputName})";
+                wrapperImpl =  call;
+                exchangeFunctionImpl =
+                        exchangeThis +
+                                exchangeVariable + "operation.accept(' + exchangeInput + ');\n" +
+                                exchangeReturn;
+            } else {
+                extendedInterface = "java.util.function.Function<{InputType}, {ReturnType}>";
+                extendedMethod = "{ReturnType} apply({InputType} {InputName})";
+                operationMethod = "{ReturnType} {OpName}({InputType} {InputName})";
+                wrapperImpl =  opReturnTemplate.replaceAll("\\{Call\\}", call);
+                exchangeFunctionImpl =
+                        exchangeThis +
+                                exchangeVariable + "operation.apply(' + exchangeInput + ');\n" +
+                                exchangeReturn;
+            }
+        } else if (!opIsBound && !opHasParam) {
+            var call = "dispatcher.callOperation(fqName, hu.blackbelt.judo.dao.api.Payload.empty());";
+            if (!opHasReturn) {
+                extendedInterface = "Runnable";
+                extendedMethod = "void run()";
+                operationMethod = "void {OpName}()";
+                wrapperImpl = call;
+                exchangeFunctionImpl = "operation.run();" +
+                        exchangeReturn;
+            } else {
+                extendedInterface = "java.util.function.Supplier<{ReturnType}>";
+                extendedMethod = "{ReturnType} get()";
+                operationMethod = "{ReturnType} {OpName}()";
+                wrapperImpl = opReturnTemplate.replaceAll("\\{Call\\}", call);
+                exchangeFunctionImpl =
+                        exchangeVariable + "operation.get();\n" +
+                                exchangeReturn;
+            }
+        }
+        map.put("operation", transferOperation.getName());
+        map.put("packageName", dtoPackageName((TransferObjectType) transferOperation.eContainer()));
+
+        map.put("extendedInterface", replacePlaceholders(extendedInterface, map));
+        map.put("extendedMethod", replacePlaceholders(extendedMethod, map));
+        map.put("wrapperImpl", replacePlaceholders(wrapperImpl, map));
+        map.put("exchangeFunctionImpl", replacePlaceholders(exchangeFunctionImpl, map));
+        map.put("operationMethod", replacePlaceholders(operationMethod, map));
+
+        return map;
+    }
+
+    public static String replacePlaceholders(String input, Map<String, String> map) {
+        String result = input;
+        result = result.replaceAll("\\{InputName\\}", map.get("InputName"));
+        result = result.replaceAll("\\{ReturnType\\}", map.get("ReturnType"));
+        result = result.replaceAll("\\{ReturnTypeSingle\\}", map.get("ReturnTypeSingle"));
+        result = result.replaceAll("\\{ReturnName\\}", map.get("ReturnName"));
+        result = result.replaceAll("\\{ThisType\\}", map.get("ThisType"));
+        result = result.replaceAll("\\{InputType\\}", map.get("InputType"));
+        result = result.replaceAll("\\{InputTypeSingle\\}", map.get("InputTypeSingle"));
+        result = result.replaceAll("\\{OpName\\}", map.get("operation"));
+        return result;
+    }
 }

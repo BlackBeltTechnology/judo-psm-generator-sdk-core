@@ -1,0 +1,26 @@
+{{ setPrefix sdkPrefix ~}}
+{{ setGenerateOptionalTypes generateOptionalTypes ~}}
+package {{ dtoPackageName self }};
+
+/**
+ * Attributes of [%= dto.getClassName() %]
+ */
+enum {{ className self }}Attribute implements hu.blackbelt.judo.sdk.NamedElement {
+    {{# each self.attributes as | attribute | }}
+    {{ attribute.name.camelCaseToSnakeCase }}("attribute.name"),
+    {{/ each }}
+    ;
+    private java.lang.String name;
+
+    Attribute(java.lang.String name) {
+        this.name = name;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    @Override
+    public java.lang.String getName() {
+        return name;
+    }
+}

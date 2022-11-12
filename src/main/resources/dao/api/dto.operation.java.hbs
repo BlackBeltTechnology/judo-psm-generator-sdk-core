@@ -2,7 +2,7 @@
 {{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ dtoPackageName self }};
 
-interface {{ dtoName self }}Operations {
+interface {{ className self }}Operation {
 
 {{# each self.sdkOperations as | operation | }}
     {{# if operation.isBound }}

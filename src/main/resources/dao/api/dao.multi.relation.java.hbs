@@ -1,47 +1,47 @@
 /**
-* Get all {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ dtoFqName self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+* Get all {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
-* @param object  the {@link {{ dtoFqName self }} } instance that the  {@link {{ relationTargetBareType relation }} } instances are linked to
+* @param object  the {@link {{ className self }} } instance that the  {@link {{ relationTargetBareType relation }} } instances are linked to
 * @return immutable collection of {@link {{ relationTargetBareType relation }} } instances
 */
-{{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object);
+{{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}({{ className self }} object);
 
 /**
-* Count all {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ dtoFqName self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+* Count all {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
-* @param object  the {@link {{ dtoFqName self }} } instance that the  {@link {{ relationTargetBareType relation }} } instances are linked to
+* @param object  the {@link {{ className self }} } instance that the  {@link {{ relationTargetBareType relation }} } instances are linked to
 * @return number of {@link {{ relationTargetBareType relation }} } instances
 */
-long count{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object);
+long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
 
 {{# if isCreateAllowed relation }}
 /**
-* Creates  {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ dtoFqName self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+* Creates  {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
-* @param object the {@link {{ dtoFqName self }} } that the new instances will be linked to
+* @param object the {@link {{ className self }} } that the new instances will be linked to
 * @param relatedObjects a collection of {@link {{ relationTargetBareType relation }} } instances to create
 * @return immutable collection of created {@link {{ relationTargetBareType relation }} } instances
 */
-{{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObjects);
+{{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObjects);
 {{/ if }}
 
 {{# if isRemoveAllowed relation }}
 /**
-* Removes the given {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ dtoFqName self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+* Removes the given {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
-* @param object the {@link {{ dtoFqName self }} } that the {@link {{ relationTargetBareType relation }} } instances are linked to
+* @param object the {@link {{ className self }} } that the {@link {{ relationTargetBareType relation }} } instances are linked to
 * @param relatedObjects collection of {@link {{ relationTargetBareType relation }} } instances to remove
 */
-void remove{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObjects);
+void remove{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObjects);
 {{/ if }}
 
 {{# if isAddAllowed relation }}
 /**
-* Adds {@link {{ relationTargetBareType relation }} } instances to the {{ relation.name.firstToUpperCase }} collection of a(n) {@link {{ dtoFqName self }} } instance.
+* Adds {@link {{ relationTargetBareType relation }} } instances to the {{ relation.name.firstToUpperCase }} collection of a(n) {@link {{ className self }} } instance.
 *
-* @param object the {@link {{ dtoFqName self }} } that has a collection of {@link {{ relationTargetBareType relation }} } instances
+* @param object the {@link {{ className self }} } that has a collection of {@link {{ relationTargetBareType relation }} } instances
 * @param relatedObjects collection of {@link {{ relationTargetBareType relation }} } instances to be added
 */
-void add{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObjects);
+void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObjects);
 {{/ if }}
 

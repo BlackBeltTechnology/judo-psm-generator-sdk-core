@@ -1,0 +1,37 @@
+/**
+ * Mask used by query customizer to return only a subset of features of {@link {{ className self }} } instances.
+ */
+class {{ className self }}Mask extends java.util.TreeMap<java.lang.String, java.lang.Object> {
+    private {{ className self }}Mask() {
+    }
+{{# each self.attributes as | attribute | }}
+    /**
+     * Include attribute '{{ attribute.name }}'.
+     *
+     * @return mask (builder)
+     */
+    public {{ className self }}Mask with{{ attribute.name.firstToUpperCase }}() {
+        put({{ className self }}Attribute.{{ attribute.name.camelCaseToSnakeCase }}.name, true);
+        return this;
+    }
+{{/ each }}
+{{# each self.allEmbeddedMappedRelation as | relation | }}
+    /**
+     * Include (aggregated) relation '{{ relation.name }}'.
+     *
+     * @param mask mask of relation type
+     * @return mask (builder)
+     */
+    public {{ className self }}Mask with{{ relation.name.firstToUpperCase }}({{ relation.target.dtoPackageName }}.{{ className relation.target }}Mask mask) {
+        put({{ className self }}Reference.{{ relation.name.camelCaseToSnakeCase }}.name, mask);
+        return this;
+    }
+{{/ each }}
+
+    /**
+     * Get empty mask of {{ className self }} for query customizer.
+     */
+    public static {{ className self }}Mask {{ self.className.firstToLowerCase }}Mask() {
+        return new {{ className self }}Mask();
+    }
+}

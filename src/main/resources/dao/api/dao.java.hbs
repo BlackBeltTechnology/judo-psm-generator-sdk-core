@@ -13,51 +13,51 @@ interface {{ daoName self }} {
 {{# if isMapped self }}
     {{# unless self.isAbstract }}
     /**
-     * Creates a new instance of a(n) {@link {{ dtoFqName self }} }.
+     * Creates a new instance of a(n) {@link {{ className self }} }.
      *
-     * @param data   {@link {{ dtoFqName self }} } instance to create
-     * @return The created {@link {{ dtoFqName self }} }
+     * @param data   {@link {{ className self }} } instance to create
+     * @return The created {@link {{ className self }} }
      */
-    {{ dtoFqName self }} create({{ dtoFqName self }} data);
+    {{ className self }} create({{ className self }} data);
     {{/ unless }}
 
     /**
-     * Deletes a(n) {@link {{ dtoFqName self }} } instance.
+     * Deletes a(n) {@link {{ className self }} } instance.
      *
-     * @param subject the {@link {{ dtoFqName self }} } instance to delete
+     * @param subject the {@link {{ className self }} } instance to delete
      */
-    void delete({{ dtoFqName self }} subject);
+    void delete({{ className self }} subject);
 {{/ if }}
 
     /**
-     * Get all {@link {{ dtoFqName self }} } instances.
+     * Get all {@link {{ className self }} } instances.
      *
-     * @return immutable list of all {@link {{ dtoFqName self }} } instances
+     * @return immutable list of all {@link {{ className self }} } instances
      */
-    java.util.List<{{ dtoFqName self }}> getAll();
+    java.util.List<{{ className self }}> getAll();
 
     /**
-     * Count all {@link {{ dtoFqName self }} } instances.
+     * Count all {@link {{ className self }} } instances.
      *
-     * @return number of all {@link {{ dtoFqName self }} } instances
+     * @return number of all {@link {{ className self }} } instances
      */
     long countAll();
 
      /**
-      * Get an instance of a(n) {@link {{ dtoFqName self }} } by the given identifier.
+      * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
       *
-      * @param id the uuid of a(n) {@link {{ dtoFqName self }} } instance
-      * @return optional value of {@link {{ dtoFqName self }} }
+      * @param id the uuid of a(n) {@link {{ className self }} } instance
+      * @return optional value of {@link {{ className self }} }
       */
-    java.util.Optional<{{ dtoFqName self }}> getById(java.util.UUID id);
+    java.util.Optional<{{ className self }}> getById(java.util.UUID id);
 
     /**
-     * Updates a(n) {@link {{ dtoFqName self }} } instance.
+     * Updates a(n) {@link {{ className self }} } instance.
      *
-     * @param data the {@link {{ dtoFqName self }} } instance to update
-     * @return {@link {{ dtoFqName self }} }
+     * @param data the {@link {{ className self }} } instance to update
+     * @return {@link {{ className self }} }
      */
-    {{ dtoFqName self }} update({{ dtoFqName self }} data);
+    {{ className self }} update({{ className self }} data);
 
     {{# each self.singleRelations as | relation | }}
     {{> dao/api/dao.single.relation.java.hbs self=self relation=relation }}
@@ -69,7 +69,7 @@ interface {{ daoName self }} {
 
 
     /**
-     * Query {@link [%= dto.getClassName() %]} instances by filter defined programmatically.
+     * Query {@link {{ className self }} } instances by filter defined programmatically.
      *
      * @return filter builder for searching
      */
@@ -78,47 +78,4 @@ interface {{ daoName self }} {
     {{# each self.transferRelationsForQuery as | relation | }}
     {{> dao/api/dao.query.relation.java.hbs self=self relation=relation }}
     {{/ each }}
-
-
-    /**
-     * Mask used by query customizer to return only a subset of features of {@link [%= dto.getClassName() %]} instances.
-     */
-    class Mask extends java.util.TreeMap<java.lang.String, java.lang.Object> {
-        private Mask() {
-        }
-        [% for (attr in dto.eAllAttributes) {
-            var literal = transformationUtils.camelCaseToSnakeCase(attr.name); %]
-        /**
-         * Include attribute '[%= attr.name %]'.
-         *
-         * @return mask (builder)
-         */
-        public Mask with[%=attr.name.firstToUpperCase() %]() {
-            put([%= dto.getClassName() %].Attribute.[%=literal %].name, true);
-            return this;
-        }
-        [% } %]
-        [% for (ref in dto.eAllReferences.select(r | asmUtils.isEmbedded(r) and asmUtils.isMappedTransferObjectType(r.eReferenceType))) {
-            var literal = transformationUtils.camelCaseToSnakeCase(ref.name); %]
-        /**
-         * Include (aggregated) relation '[%= ref.name %]'.
-         *
-         * @param mask mask of relation type
-         * @return mask (builder)
-         */
-        public Mask with[%=ref.name.firstToUpperCase() %]([%= getSdkPrefix() + ref.eReferenceType.getClassifierPackageName() %].[%= ref.eReferenceType.getClassName() %].[%= ref.eReferenceType.getClassName() %]Dao.Mask mask) {
-            put([%= dto.getClassName() %].Reference.[%=literal %].name, mask);
-            return this;
-        }
-        [% } %]
-
-        /**
-         * Get empty mask of [%= dto.getClassName() %] for query customizer.
-         */
-        public static Mask [%=dto.getClassName().firstToLowerCase() %]Mask() {
-            return new [%= dto.getClassName() %].[%= daoName %].Mask();
-        }
-    }
-
-
 }

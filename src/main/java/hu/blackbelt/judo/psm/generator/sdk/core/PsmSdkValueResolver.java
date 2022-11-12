@@ -23,6 +23,8 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return StringUtils.lowerCase((String) context);
             } else if ("upper".equals(name)) {
                 return StringUtils.upperCase((String) context);
+            } else if ("camelCaseToSnakeCase".equals(name)) {
+                return PsmModelHelper.camelCaseToSnakeCase((String) context);
             }
         }
         if (context instanceof Model) {
@@ -46,12 +48,18 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return PsmModelHelper.isMapped(transferObjectType);
             } else if ("embeddedRelations".equals(name)) {
                 return PsmModelHelper.allEmbeddedRelation(transferObjectType);
+            } else if ("allEmbeddedMappedRelation".equals(name)) {
+                return PsmModelHelper.allEmbeddedMappedRelation(transferObjectType);
             } else if ("attributes".equals(name)) {
                 return PsmModelHelper.allAttribute(transferObjectType);
             } else if ("transferRelationsForQuery".equals(name)) {
                 return PsmModelHelper.transferRelationsForQuery(transferObjectType);
             } else if ("sdkOperations".equals(name)) {
                 return PsmModelHelper.sdkOperations(transferObjectType);
+            } else if ("className".equals(name)) {
+                return PsmModelHelper.className(transferObjectType);
+            } else if ("dtoPackageName".equals(name)) {
+                return PsmModelHelper.dtoPackageName(transferObjectType);
             }
         } else if (context instanceof TransferObjectRelation) {
             TransferObjectRelation transferObjectRelation = (TransferObjectRelation) context;
@@ -77,6 +85,10 @@ public class PsmSdkValueResolver implements ValueResolver {
             // isDerived
         } else if (context instanceof TransferAttribute) {
             // attributeTargetType
+            TransferAttribute transferAttribute = (TransferAttribute) context;
+            if ("container".equals(name)) {
+                return transferAttribute.eContainer();
+            }
         } else if (context instanceof TransferOperation) {
             TransferOperation transferOperation = (TransferOperation) context;
             if ("isCreateAllowed".equals(name)) {
@@ -87,8 +99,9 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return PsmModelHelper.hasParam(transferOperation);
             } else if ("hasReturn".equals(name)) {
                 return PsmModelHelper.hasReuturn(transferOperation);
+            } else if ("operationInfo".equals(name)) {
+                return PsmModelHelper.operationInfo(transferOperation);
             }
-
         }
         return UNRESOLVED;
     }
