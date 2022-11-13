@@ -2,6 +2,9 @@ package hu.blackbelt.judo.psm.generator.sdk.core;
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import com.google.common.base.CaseFormat;
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
@@ -18,6 +21,7 @@ import lombok.extern.java.Log;
 import org.eclipse.emf.ecore.EObject;
 
 import java.util.*;
+import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 
@@ -47,6 +51,18 @@ public class PsmModelHelper {
 
     public static String camelCaseToSnakeCase(String text) {
         return text != null ? CaseFormat.LOWER_CAMEL.to(CaseFormat.UPPER_UNDERSCORE, text) : null;
+    }
+
+    public static String decorateWithAsterisks(String text) {
+        return text.replace("\n", "\n* ");
+    }
+
+    public static Boolean notEmpty(String text) {
+        return text != null && text.trim().length() > 0;
+    }
+
+    public static Boolean empty(String text) {
+        return text == null || text.trim().length() == 0;
     }
 
     public static PsmModelResourceSupport modelWrapper(Model model) {
@@ -146,6 +162,10 @@ public class PsmModelHelper {
         return transferOperation.getInput() != null;
     }
 
+    public static Boolean hasOperation(TransferObjectType transferObjectType) {
+        return transferObjectType.getOperations().size() > 0;
+    }
+
     public static List<TransferObjectType> allUnmappedTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceUnmappedTransferObjectType().collect(Collectors.toList());
     }
@@ -161,7 +181,7 @@ public class PsmModelHelper {
                 .filter(r -> isParametrizedRelation(r))
                 .collect(Collectors.toList());
     }
-
+    
     public static List<TransferObjectRelation> transferRelationsForQuery(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
                 .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
@@ -539,7 +559,16 @@ public class PsmModelHelper {
         }
     }
 
-    public static Map<String, String> operationInfo(TransferOperation transferOperation) {
+    private static CacheLoader<TransferOperation, Map<String, String>> operationInfoCacheLoader = new CacheLoader<TransferOperation, Map<String, String>>() {
+        @Override
+        public Map<String, String> load(TransferOperation key) {
+            return calculateOperationInfo(key);
+        }
+    };
+
+    private static LoadingCache<TransferOperation, Map<String, String>> operationInfoCache = CacheBuilder.newBuilder().build(operationInfoCacheLoader);
+
+    private static Map<String, String> calculateOperationInfo(TransferOperation transferOperation) {
         Map<String, String> map = new HashMap<>();
         boolean opHasParam = transferOperation.getInput() != null;
         boolean opHasParamMany = opHasParam && (transferOperation.getInput().getCardinality().getUpper() == -1
@@ -551,8 +580,8 @@ public class PsmModelHelper {
         String exchangeFunctionImpl = "";
         boolean opHasReturn = transferOperation.getOutput() != null;
         var opIsBound = isBoundOperation(transferOperation);
-        boolean opIsMany = transferOperation.getOutput().getCardinality().getUpper() == -1
-                || transferOperation.getOutput().getCardinality().getUpper() > 1;
+        boolean opIsMany = opHasReturn && (transferOperation.getOutput().getCardinality().getUpper() == -1
+                || transferOperation.getOutput().getCardinality().getUpper() > 1);
 
         if (opHasParam) {
             var inputType = dtoFqName(transferOperation.getInput().getType());
@@ -707,7 +736,7 @@ public class PsmModelHelper {
         return map;
     }
 
-    public static String replacePlaceholders(String input, Map<String, String> map) {
+    private static String replacePlaceholders(String input, Map<String, String> map) {
         String result = input;
         result = result.replaceAll("\\{InputName\\}", map.get("InputName"));
         result = result.replaceAll("\\{ReturnType\\}", map.get("ReturnType"));
@@ -718,5 +747,13 @@ public class PsmModelHelper {
         result = result.replaceAll("\\{InputTypeSingle\\}", map.get("InputTypeSingle"));
         result = result.replaceAll("\\{OpName\\}", map.get("operation"));
         return result;
+    }
+
+    public static Map<String, String> operationInfo(TransferOperation transferOperation) {
+        try {
+            return operationInfoCache.get(transferOperation);
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

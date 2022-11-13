@@ -2,9 +2,9 @@
 {{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ daoPackageName self }};
 
-{{# if self.documentation }}
+{{# if notEmpty self.documentation }}
 /**
-* {{ self.documentation }}
+* {{ self.documentation.decorateWithAsterisks }}
 */
 {{/ if  }}
 

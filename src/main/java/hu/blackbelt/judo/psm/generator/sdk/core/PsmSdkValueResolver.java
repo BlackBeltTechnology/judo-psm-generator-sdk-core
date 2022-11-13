@@ -25,6 +25,8 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return StringUtils.upperCase((String) context);
             } else if ("camelCaseToSnakeCase".equals(name)) {
                 return PsmModelHelper.camelCaseToSnakeCase((String) context);
+            } else if ("decorateWithAsterisks".equals(name)) {
+                return PsmModelHelper.decorateWithAsterisks((String) context);
             }
         }
         if (context instanceof Model) {
@@ -60,6 +62,8 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return PsmModelHelper.className(transferObjectType);
             } else if ("dtoPackageName".equals(name)) {
                 return PsmModelHelper.dtoPackageName(transferObjectType);
+            } else if ("hasOperation".equals(name)) {
+                return PsmModelHelper.hasOperation(transferObjectType);
             }
         } else if (context instanceof TransferObjectRelation) {
             TransferObjectRelation transferObjectRelation = (TransferObjectRelation) context;
