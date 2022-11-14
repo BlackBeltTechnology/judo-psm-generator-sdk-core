@@ -3,16 +3,16 @@
 package {{ dtoPackageName self }};
 
 /**
- * Attributes of [%= dto.getClassName() %]
+ * Attributes of {{ className self }}
  */
 enum {{ className self }}Attribute implements hu.blackbelt.judo.sdk.NamedElement {
     {{# each self.attributes as | attribute | }}
-    {{ attribute.name.camelCaseToSnakeCase }}("attribute.name"),
-    {{/ each }}
-    ;
+    {{ attribute.name.camelCaseToSnakeCase }}("{{ attribute.name }}"){{#unless isLastItem}}, {{/unless}}
+    {{/ each }};
+
     private java.lang.String name;
 
-    Attribute(java.lang.String name) {
+    {{ className self }}Attribute(java.lang.String name) {
         this.name = name;
     }
 

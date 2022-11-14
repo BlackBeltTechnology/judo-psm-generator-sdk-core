@@ -2,7 +2,7 @@
 {{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ dtoPackageName self }};
 
-{{# if notEmpty self.documentation }}
+{{# if hasDocumentation self }}
 /**
  * {{ self.documentation.decorateWithAsterisks }}
  */

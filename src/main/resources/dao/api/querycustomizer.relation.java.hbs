@@ -5,24 +5,25 @@ package {{ relationQueryCustomizerPackageName self }};
 /**
  * Query customizer for relation {{ relation.name }}.
  */
-interface {{ relationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.container }} {
+interface {{ relationQueryCustomizerName self }} extends {{ className self.container }} {
 
-        /**
-         * Query instances defined by query customizer.
-         *
-         * @param parameter query parameter
-         * @return query result
-         */
-        {{{ relationTargetType relation }}} execute({{ relationParameterType relation }} parameter);
+    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self }}
+
+    /**
+     * Query instances defined by query customizer.
+     *
+     * @param parameter query parameter
+     * @return query result
+     */
+    {{{ relationTargetType relation }}} execute({{ relationParameterType relation }} parameter);
 
 
-        /**
-         * Count instances defined by query customizer.
-         *
-         * @param parameter query parameter
-         * @return query result
-         */
-        long count({{ relationParameterType relation }} parameter);
+    /**
+     * Count instances defined by query customizer.
+     *
+     * @param parameter query parameter
+     * @return query result
+     */
+    long count({{ relationParameterType relation }} parameter);
 
-    }
 }

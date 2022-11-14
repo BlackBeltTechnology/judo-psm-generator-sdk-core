@@ -4,9 +4,11 @@ package {{ queryCustomizerPackageName self }};
 
 
 /**
- * Query customizer for searching {@link {{ queryCustomizerFqName self }} } instances.
+ * Query customizer for searching {@link {{ className self }} } instances.
  */
 interface {{ queryCustomizerName self }} {
+
+    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self }}
 
     /**
      * Search instances defined by query customizer.
@@ -21,4 +23,5 @@ interface {{ queryCustomizerName self }} {
      * @return number of search result
      */
     long count();
+
 }

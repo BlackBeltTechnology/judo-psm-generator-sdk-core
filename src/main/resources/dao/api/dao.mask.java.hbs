@@ -1,3 +1,7 @@
+{{ setPrefix sdkPrefix ~}}
+{{ setGenerateOptionalTypes generateOptionalTypes ~}}
+package {{ daoPackageName self }};
+
 /**
  * Mask used by query customizer to return only a subset of features of {@link {{ className self }} } instances.
  */
@@ -11,7 +15,7 @@ class {{ className self }}Mask extends java.util.TreeMap<java.lang.String, java.
      * @return mask (builder)
      */
     public {{ className self }}Mask with{{ attribute.name.firstToUpperCase }}() {
-        put({{ className self }}Attribute.{{ attribute.name.camelCaseToSnakeCase }}.name, true);
+        put({{ className self }}Attribute.{{ attribute.name.camelCaseToSnakeCase }}.getName(), true);
         return this;
     }
 {{/ each }}
@@ -23,7 +27,7 @@ class {{ className self }}Mask extends java.util.TreeMap<java.lang.String, java.
      * @return mask (builder)
      */
     public {{ className self }}Mask with{{ relation.name.firstToUpperCase }}({{ relation.target.dtoPackageName }}.{{ className relation.target }}Mask mask) {
-        put({{ className self }}Reference.{{ relation.name.camelCaseToSnakeCase }}.name, mask);
+        put({{ className self }}Reference.{{ relation.name.camelCaseToSnakeCase }}.getName(), mask);
         return this;
     }
 {{/ each }}

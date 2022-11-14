@@ -1,0 +1,62 @@
+{{# each queryCustomizer.attributes as | attribute | }}
+    {{# if attribute.hasFilterType }}
+/**
+ * Filter by attribute '{{ attribute.name }}'.
+ *
+ * @param filter filter criteria
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerName queryCustomizer }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterType attribute }} filter);
+    {{/if}}
+{{/ each }}
+
+/**
+ * Filter by custom filter.
+ *
+ * @param customFilter custom filter criteria
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerName queryCustomizer }} filterBy(java.lang.String customFilter);
+
+{{# if hasAttribute queryCustomizer }}
+/**
+ * Order results.
+ *
+ * @param attribute order by attribute (ascending)
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerName queryCustomizer }} orderBy({{ className queryCustomizer }}Attribute attribute);
+
+/**
+ * Order results.
+ *
+ * @param attribute order by attribute (descending)
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerName queryCustomizer }} orderByDescending({{ className queryCustomizer }}Attribute attribute);
+
+{{/ if }}
+
+/**
+ * Mask result.
+ *
+ * @param mask used to define which features are returned by query.
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerName queryCustomizer }} maskedBy({{ className queryCustomizer }}Mask mask);
+
+/**
+ * Limit result set.
+ *
+ * @param limit maximum number of result data
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerName queryCustomizer }} limit(int limit);
+
+/**
+ * Offset result set.
+ *
+ * @param offset of result data
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerName queryCustomizer }} offset(int offset);

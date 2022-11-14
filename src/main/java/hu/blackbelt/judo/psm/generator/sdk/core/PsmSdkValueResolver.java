@@ -92,6 +92,8 @@ public class PsmSdkValueResolver implements ValueResolver {
             TransferAttribute transferAttribute = (TransferAttribute) context;
             if ("container".equals(name)) {
                 return transferAttribute.eContainer();
+            } else if ("hasFilterType".equals(name)) {
+                return PsmModelHelper.hasFilterType(transferAttribute);
             }
         } else if (context instanceof TransferOperation) {
             TransferOperation transferOperation = (TransferOperation) context;

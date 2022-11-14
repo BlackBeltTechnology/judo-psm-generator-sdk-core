@@ -2,7 +2,7 @@
 {{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ daoPackageName self }};
 
-{{# if notEmpty self.documentation }}
+{{# if hasDocumentation self }}
 /**
 * {{ self.documentation.decorateWithAsterisks }}
 */

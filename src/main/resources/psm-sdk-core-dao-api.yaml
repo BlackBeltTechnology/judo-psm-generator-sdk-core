@@ -6,9 +6,17 @@
   templateName: dao/api/dao.mask.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Exception.java'"
+  templateName: dao/api/dao.fault.java.hbs
+  factoryExpression: "#allFaultTransferObjectType(#model)"
+
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + '.java'"
   templateName: dao/api/dto.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #enumName(#self) + '.java'"
+  templateName: dao/api/enum.java.hbs
+  factoryExpression: "#allEnumType(#model)"
 
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Builder.java'"
   templateName: dao/api/dto.builder.java.hbs
@@ -16,7 +24,11 @@
 
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Attribute.java'"
   templateName: dao/api/dto.attribute.java.hbs
-  factoryExpression: "#allDaoTransferObjectType(#model)"
+  factoryExpression: "#allAttributeTransferObjectType(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Reference.java'"
+  templateName: dao/api/dto.reference.java.hbs
+  factoryExpression: "#allRelationTransferObjectType(#model)"
 
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Operation.java'"
   templateName: dao/api/dto.operation.java.hbs

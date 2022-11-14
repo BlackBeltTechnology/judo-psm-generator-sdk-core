@@ -25,13 +25,7 @@ interface {{ className self }}Operation {
         {{/ if }}
     {{/ if }}
      */
-    {{{ operation.operationInfo.operationMethod }}};
+    {{{ operation.operationInfo.operationMethod }}}{{ operationThrows operation }};
 
-    [%= map.get("operationMethod") %][%
-    if (not op.eExceptions.isEmpty()) {
-    %] throws [%= op.eExceptions.collect(ex | ex.getBareTypeDefinition() + ".Exception").concat(",") %][%
-    } %];
-
-    [% } %]
 {{/ each }}
 }

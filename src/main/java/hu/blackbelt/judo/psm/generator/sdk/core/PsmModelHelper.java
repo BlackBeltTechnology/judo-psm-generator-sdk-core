@@ -137,16 +137,51 @@ public class PsmModelHelper {
                 && !isGetRangeInputType(transferObjectType);
     }
 
+    public static Boolean isFaultType(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model)
+                .getStreamOfPsmServiceTransferOperation()
+                .anyMatch(o ->
+                        o.getFaults().stream().map(f -> f.getType()).filter(t -> t == transferObjectType).findAny().isPresent()
+                );
+    }
+
     public static List<TransferObjectType> allDaoTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .filter(PsmModelHelper::isDao)
                 .collect(Collectors.toList());
     }
 
+    public static List<TransferObjectType> allAttributeTransferObjectType(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
+                .filter(PsmModelHelper::isDao)
+                .filter(t -> t.getAttributes().size() > 0)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectType> allRelationTransferObjectType(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
+                .filter(PsmModelHelper::isDao)
+                .filter(t -> t.getRelations().size() > 0)
+                .collect(Collectors.toList());
+    }
+
+    public static List<EnumerationType> allEnumType(Model model) {
+        return modelWrapper(model).getStreamOfPsmTypeEnumerationType()
+                .collect(Collectors.toList());
+    }
+
     public static List<TransferObjectType> allOperationTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .filter(PsmModelHelper::isDao)
-                .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() != null).count() > 0)
+                .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() == null).count() > 0)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectType> allFaultTransferObjectType(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
+                .filter(PsmModelHelper::isDao)
+                .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() == null).count() > 0)
                 .collect(Collectors.toList());
     }
 
@@ -162,8 +197,24 @@ public class PsmModelHelper {
         return transferOperation.getInput() != null;
     }
 
+    public static Boolean hasFaults(TransferOperation transferOperation) {
+        return transferOperation.getFaults().size() > 0;
+    }
+
+    public static String operationThrows(TransferOperation transferOperation) {
+        if (hasFaults(transferOperation)) {
+            return "throws " + transferOperation.getFaults().stream().map(f ->  dtoFqName(f.getType()) + "Exception").collect(Collectors.joining(", "));
+        } else {
+            return "";
+        }
+    }
+
     public static Boolean hasOperation(TransferObjectType transferObjectType) {
         return transferObjectType.getOperations().size() > 0;
+    }
+
+    public static Boolean hasAttribute(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().size() > 0;
     }
 
     public static List<TransferObjectType> allUnmappedTransferObjectType(Model model) {
@@ -181,7 +232,7 @@ public class PsmModelHelper {
                 .filter(r -> isParametrizedRelation(r))
                 .collect(Collectors.toList());
     }
-    
+
     public static List<TransferObjectRelation> transferRelationsForQuery(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
                 .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
@@ -221,7 +272,7 @@ public class PsmModelHelper {
 
     public static List<TransferOperation> sdkOperations(TransferObjectType transferObjectType) {
         return transferObjectType.getOperations().stream()
-                .filter(o -> o.getBehaviour() != null)
+                .filter(o -> o.getBehaviour() == null)
                 .collect(Collectors.toList());
     }
 
@@ -297,6 +348,9 @@ public class PsmModelHelper {
         return enumPackageName(enumerationType) + "." + safeName(enumerationType.getName());
     }
 
+    public static String enumName(EnumerationType enumerationType) {
+        return safeName(enumerationType.getName());
+    }
 
     public static String daoPackageName(TransferObjectType transferObjectType) {
         return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
@@ -342,6 +396,11 @@ public class PsmModelHelper {
 
     public static String namespaceElementFqName(NamespaceElement namespaceElement) {
         return PsmUtils.namespaceToString(namespaceElement.getNamespace());
+    }
+
+    public static Boolean hasDocumentation(NamespaceElement namespaceElement) {
+        return namespaceElement.getDocumentation() != null &&
+                namespaceElement.getDocumentation().trim().length() > 0;
     }
 
     public static String fqName(Namespace namespace) {
@@ -756,4 +815,28 @@ public class PsmModelHelper {
             throw new RuntimeException(e);
         }
     }
+    public static String attributeFilterType(TransferAttribute transferAttribute) {
+        if (transferAttribute.getDataType() instanceof NumericType ) {
+            return "hu.blackbelt.judo.sdk.query.NumberFilter";
+        } else if (transferAttribute.getDataType() instanceof StringType ) {
+            return "hu.blackbelt.judo.sdk.query.StringFilter";
+        } else if (transferAttribute.getDataType() instanceof BooleanType ) {
+            return "hu.blackbelt.judo.sdk.query.BooleanFilter";
+        } else if (transferAttribute.getDataType() instanceof DateType ) {
+            return "hu.blackbelt.judo.sdk.query.DateFilter";
+        } else if (transferAttribute.getDataType() instanceof TimestampType ) {
+            return "hu.blackbelt.judo.sdk.query.TimestampFilter";
+        } else if (transferAttribute.getDataType() instanceof TimeType ) {
+            return "hu.blackbelt.judo.sdk.query.TimeFilter";
+        } else if (transferAttribute.getDataType() instanceof EnumerationType ) {
+            return "hu.blackbelt.judo.sdk.query.EnumerationFilter";
+        } else {
+            return null;
+        }
+    }
+
+    public static Boolean hasFilterType(TransferAttribute transferAttribute) {
+        return attributeFilterType(transferAttribute) != null;
+    }
+
 }
