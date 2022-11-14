@@ -6,7 +6,7 @@
 */
 {{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}({{ className self }} object);
 
-{{# if isCreateAllowed relation }}
+{{# if relation.isCreateAllowed }}
 /**
 * Creates a(n) {@link  {{{ relationTargetType relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
@@ -17,7 +17,7 @@
 {{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObject);
 {{/if}}
 
-{{# if isSetAllowed relation }}
+{{# if relation.isSetAllowed }}
 /**
 * Sets {{ relation.name.firstToUpperCase }} reference of a(n) {@link {{ className self }} } instance.
 *
@@ -27,7 +27,7 @@
 void set{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObject);
 {{/if}}
 
-{{# if isUnsetAllowed relation }}
+{{# if relation.isUnsetAllowed }}
 /**
 * Unsets {{ relation.name.firstToUpperCase }} reference of a(n) {@link {{ className self }} } instance.
 *

@@ -7,7 +7,7 @@ package {{ relationQueryCustomizerPackageName self }};
  */
 interface {{ relationQueryCustomizerName self }} extends {{ className self.container }} {
 
-    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self }}
+    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self.container }}
 
     /**
      * Query instances defined by query customizer.
@@ -15,7 +15,7 @@ interface {{ relationQueryCustomizerName self }} extends {{ className self.conta
      * @param parameter query parameter
      * @return query result
      */
-    {{{ relationTargetType relation }}} execute({{ relationParameterType relation }} parameter);
+    {{{ relationTargetType self }}} execute({{ relationParameterType self }} parameter);
 
 
     /**
@@ -24,6 +24,6 @@ interface {{ relationQueryCustomizerName self }} extends {{ className self.conta
      * @param parameter query parameter
      * @return query result
      */
-    long count({{ relationParameterType relation }} parameter);
+    long count({{ relationParameterType self }} parameter);
 
 }

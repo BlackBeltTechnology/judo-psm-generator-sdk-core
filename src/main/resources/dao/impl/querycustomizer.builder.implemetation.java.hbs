@@ -1,0 +1,72 @@
+{{# each queryCustomizer.attributes as | attribute | }}
+    {{# if attribute.hasFilterType }}
+/**
+* {@inheritdoc}
+*/
+{{ queryCustomizerName queryCustomizer }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterType attribute }} filter) {
+    java.util.Objects.requireNonNull(filter, "Filter must not be null");
+    filters.add(filter.toString(hu.blackbelt.judo.sdk.query.Filter.THIS_NAME + ".[%= attr.name %]"));
+    return this;
+}
+    {{/if}}
+{{/ each }}
+
+/**
+* {@inheritdoc}
+*/
+{{ queryCustomizerName queryCustomizer }} filterBy(java.lang.String customFilter) {
+    java.util.Objects.requireNonNull(customFilter, "Custom filter must not be null");
+    filters.add(customFilter);
+    return this;
+}
+
+{{# if queryCustomizer.hasAttribute }}
+/**
+* {@inheritdoc}
+*/
+{{ queryCustomizerName queryCustomizer }} orderBy({{ className queryCustomizer }}Attribute attribute) {
+    java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
+    orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
+        .attribute(asmUtils.resolveAttribute("[%= asmUtils.getClassifierFQName(queryCustomizerDto) %]#" + attribute.getName()).get())
+        .descending(false)
+        .build());
+    return this;
+}
+
+/**
+* {@inheritdoc}
+*/
+{{ queryCustomizerName queryCustomizer }} orderByDescending({{ className queryCustomizer }}Attribute attribute) {
+    java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
+    orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
+        .attribute(asmUtils.resolveAttribute("[%= asmUtils.getClassifierFQName(queryCustomizerDto) %]#" + attribute.getName()).get())
+        .descending(true)
+        .build());
+    return this;
+}
+
+{{/ if }}
+/**
+* {@inheritdoc}
+*/
+{{ queryCustomizerName queryCustomizer }} maskedBy({{ className queryCustomizer }}Mask mask) {
+    this.mask = mask;
+    return this;
+}
+
+/**
+* {@inheritdoc}
+*/
+{{ queryCustomizerName queryCustomizer }} limit(int limit) {
+    this.limit = limit;
+    return this;
+}
+
+/**
+* {@inheritdoc}
+*/
+{{ queryCustomizerName queryCustomizer }} offset(int offset) {
+    this.offset = offset;
+    return this;
+}
+

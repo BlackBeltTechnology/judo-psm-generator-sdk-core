@@ -2,14 +2,14 @@
 {{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ enumPackageName self }};
 
-{{# if hasDocumentation self }}
+{{# if self.hasDocumentation }}
 /**
  * {{ self.documentation.decorateWithAsterisks }}
  */
 {{/ if }}
 public enum {{ enumName self }} implements hu.blackbelt.judo.sdk.Enumeration {
     {{# each self.members as | member | }}
-        {{# if hasDocumentation self }}
+        {{# if self.hasDocumentation }}
     /**
      * {{ member.documentation.decorateWithAsterisks }}
      */

@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
 import hu.blackbelt.judo.meta.psm.data.Relation;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
+import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.measure.MeasuredType;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.namespace.Package;
@@ -132,6 +133,7 @@ public class PsmModelHelper {
         return !isOptional(transferObjectType)
                 //&& !isActorType(transferObjectType)
                 && !(transferObjectType instanceof AbstractActorType)
+                && (!(transferObjectType instanceof UnmappedTransferObjectType) || transferRelationsForQuery(transferObjectType).size() > 0)
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
@@ -149,6 +151,11 @@ public class PsmModelHelper {
     public static List<TransferObjectType> allDaoTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .filter(PsmModelHelper::isDao)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectType> allDtoTransferObjectType(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .collect(Collectors.toList());
     }
 
@@ -312,8 +319,16 @@ public class PsmModelHelper {
         return StringUtils.capitalize(safeName(transferObjectType.getName() + "Dao"));
     }
 
+    public static String staticQueryNavigationName(StaticNavigation transferObjectType) {
+        return StringUtils.capitalize(safeName(transferObjectType.getName() + "Query"));
+    }
+
     public static String daoFqName(TransferObjectType transferObjectType) {
         return daoPackageName(transferObjectType) + "." + safeName(transferObjectType.getName() + "Dao");
+    }
+
+    public static String staticQueryNavigationFqName(StaticNavigation staticNavigation) {
+        return staticQueryNavigationPackageName(staticNavigation) + "." + safeName(staticNavigation.getName() + "Query");
     }
 
     public static String className(TransferObjectType transferObjectType) {
@@ -356,6 +371,12 @@ public class PsmModelHelper {
         return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
                 safeFqName((Namespace) transferObjectType.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
                 '.' + safeName(transferObjectType.getName().toLowerCase());
+    }
+
+    public static String staticQueryNavigationPackageName(StaticNavigation staticNavigation) {
+        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
+                safeFqName((Namespace) staticNavigation.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
+                '.' + safeName(staticNavigation.getName().toLowerCase());
     }
 
     public static String dtoPackageName(TransferObjectType transferObjectType) {
@@ -437,6 +458,13 @@ public class PsmModelHelper {
         }
         return relatedType;
     }
+
+    public static String staticNavigationTargetType(StaticNavigation staticNavigation) {
+        String relatedType = dtoFqName((staticNavigation.getGetterExpression().getParameterType()));
+        relatedType = "java.util.List<" + relatedType + ">";
+        return relatedType;
+    }
+
 
     public static String attributeTargetType(TransferAttribute transferAttribute) {
         if (transferAttribute.getDataType() instanceof StringType) {
@@ -594,6 +622,10 @@ public class PsmModelHelper {
                 && ((ReferenceAccessor) transferObjectRelation.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
+    public static Boolean isParametrizedStaticNavigation(StaticNavigation staticNavigation) {
+        return staticNavigation.getGetterExpression().getParameterType() != null;
+    }
+
     public static String relationParameterType(TransferObjectRelation transferObjectRelation) {
         if (isParametrizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
@@ -603,6 +635,17 @@ public class PsmModelHelper {
             throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
                     + safeFqName(((TransferObjectType) transferObjectRelation.eContainer()).getNamespace())
                     + "." + transferObjectRelation.getName());
+        }
+    }
+
+    public static String staticNavigationParameterType(StaticNavigation staticNavigation) {
+        if (isParametrizedStaticNavigation(staticNavigation)) {
+            TransferObjectType parameterType = staticNavigation.getGetterExpression().getParameterType();
+            return dtoFqName(parameterType);
+        } else {
+            throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
+                    + safeFqName(((TransferObjectType) staticNavigation.eContainer()).getNamespace())
+                    + "." + staticNavigation.getName());
         }
     }
 

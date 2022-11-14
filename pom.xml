@@ -324,50 +324,298 @@
             </activation>
 
             <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>hu.blackbelt.judo.archetype</groupId>
+                            <artifactId>judo-psm-archetype-maven-plugin</artifactId>
+                            <version>${judo-psm-archetype-version}</version>
+                            <configuration>
+                                <uris>
+                                    <uri>${basedir}/src/main/resources</uri>
+                                </uris>
+                                <helpers>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper</helper>
+                                </helpers>
+                                <valueResolvers>
+                                    <valueResolver>hu.blackbelt.judo.psm.generator.sdk.core.PsmSdkValueResolver</valueResolver>
+                                </valueResolvers>
+
+                                <type>psm-sdk-core-dao-api</type>
+                                <templateParameters>
+                                    <sdkPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test</sdkPrefix>
+                                    <generateOptionalTypes>true</generateOptionalTypes>
+                                </templateParameters>
+                            </configuration>
+                            <dependencies>
+                                <dependency>
+                                    <groupId>hu.blackbelt.judo.meta</groupId>
+                                    <artifactId>hu.blackbelt.judo.meta.psm.model.northwind</artifactId>
+                                    <version>${judo-meta-psm-version}</version>
+                                </dependency>
+                            </dependencies>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
                 <plugins>
                     <plugin>
                         <groupId>hu.blackbelt.judo.archetype</groupId>
                         <artifactId>judo-psm-archetype-maven-plugin</artifactId>
-                        <version>${judo-psm-archetype-version}</version>
                         <executions>
                             <execution>
-                                <id>execute-psm-test-model-from-artifact</id>
+                                <id>execute-psm-test-model-from-artifact-northwind</id>
                                 <phase>test</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
                                 <configuration>
-                                    <uris>
-                                        <uri>${basedir}/src/main/resources</uri>
-                                    </uris>
-                                    <helpers>
-                                        <helper>hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper</helper>
-                                    </helpers>
-                                    <valueResolvers>
-                                        <valueResolver>hu.blackbelt.judo.psm.generator.sdk.core.PsmSdkValueResolver</valueResolver>
-                                    </valueResolvers>
-
-                                    <type>psm-sdk-core-dao-api</type>
                                     <psm>
                                         mvn:hu.blackbelt.judo.meta:hu.blackbelt.judo.meta.psm.model.northwind:${judo-meta-psm-version}!northwind-psm.model
                                     </psm>
-                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core</destination>
-                                    <templateParameters>
-                                        <sdkPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test</sdkPrefix>
-                                        <generateOptionalTypes>true</generateOptionalTypes>
-                                    </templateParameters>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/northwind</destination>
                                 </configuration>
                             </execution>
-                        </executions>
 
-                        <dependencies>
-                            <dependency>
-                                <groupId>hu.blackbelt.judo.meta</groupId>
-                                <artifactId>hu.blackbelt.judo.meta.psm.model.northwind</artifactId>
-                                <version>${judo-meta-psm-version}</version>
-                            </dependency>
-                        </dependencies>
-                    </plugin>
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-AbstractModel</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/AbstractModel-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/AbstractModel</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-AssociationRelationships</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/AssociationRelationships-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/AssociationRelationships</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-CompositionRelationships</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/CompositionRelationships-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/CompositionRelationships</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-ContainerDerived</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/ContainerDerived-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/ContainerDerived</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-ContainsModel</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/ContainsModel-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/ContainsModel</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-Functions</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/Functions-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/Functions</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-FunctionsExternals</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/FunctionsExternals-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/FunctionsExternals</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-NavigationTest</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/NavigationTest-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/NavigationTest</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-Operators</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/Operators-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/Operators</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-Primitives</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/Primitives-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/Primitives</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-QueryModel</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/QueryModel-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/QueryModel</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-SalesModel</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/SalesModel-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModel</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-SalesModel2</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/SalesModel2-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModel2</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-SalesModel3</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/SalesModel3-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModel3</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-SalesModelContract</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/SalesModelContract-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModelContract</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-TaskModel</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/TaskModel-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/TaskModel</destination>
+                                </configuration>
+                            </execution>
+
+                            <execution>
+                                <id>execute-psm-test-model-from-artifact-TernaryTest</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>generate</goal>
+                                </goals>
+                                <configuration>
+                                    <psm>
+                                        ${basedir}/src/test/resources/model/TernaryTest-psm.model
+                                    </psm>
+                                    <destination>${basedir}/target/generated-test-sources/psm/sdk-core/TernaryTest</destination>
+                                </configuration>
+                            </execution>
+
+                        </executions>
+                   </plugin>
 
 <!--
                     <plugin>

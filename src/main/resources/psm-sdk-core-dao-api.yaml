@@ -12,7 +12,7 @@
 
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + '.java'"
   templateName: dao/api/dto.java.hbs
-  factoryExpression: "#allDaoTransferObjectType(#model)"
+  factoryExpression: "#allDtoTransferObjectType(#model)"
 
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #enumName(#self) + '.java'"
   templateName: dao/api/enum.java.hbs
@@ -20,7 +20,7 @@
 
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Builder.java'"
   templateName: dao/api/dto.builder.java.hbs
-  factoryExpression: "#allDaoTransferObjectType(#model)"
+  factoryExpression: "#allDtoTransferObjectType(#model)"
 
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Attribute.java'"
   templateName: dao/api/dto.attribute.java.hbs

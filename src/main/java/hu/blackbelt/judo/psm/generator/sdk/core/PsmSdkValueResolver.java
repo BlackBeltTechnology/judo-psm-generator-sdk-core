@@ -3,6 +3,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core;
 import com.github.jknack.handlebars.ValueResolver;
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
+import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.*;
 
@@ -107,6 +108,15 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return PsmModelHelper.hasReuturn(transferOperation);
             } else if ("operationInfo".equals(name)) {
                 return PsmModelHelper.operationInfo(transferOperation);
+            }
+        } else if (context instanceof StaticNavigation) {
+            StaticNavigation staticNavigation = (StaticNavigation) context;
+            if ("targetType".equals(name)) {
+                return PsmModelHelper.staticNavigationTargetType(staticNavigation);
+            } else if ("parameterType".equals(name)) {
+                return PsmModelHelper.staticNavigationParameterType(staticNavigation);
+            } else if ("hasParam".equals(name)) {
+                return PsmModelHelper.isParametrizedStaticNavigation(staticNavigation);
             }
         }
         return UNRESOLVED;

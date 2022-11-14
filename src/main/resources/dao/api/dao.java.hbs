@@ -2,7 +2,7 @@
 {{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ daoPackageName self }};
 
-{{# if hasDocumentation self }}
+{{# if self.hasDocumentation }}
 /**
 * {{ self.documentation.decorateWithAsterisks }}
 */
@@ -10,7 +10,7 @@ package {{ daoPackageName self }};
 
 interface {{ daoName self }} {
 
-{{# if isMapped self }}
+{{# if self.isMapped }}
     {{# unless self.isAbstract }}
     /**
      * Creates a new instance of a(n) {@link {{ className self }} }.
@@ -27,7 +27,6 @@ interface {{ daoName self }} {
      * @param subject the {@link {{ className self }} } instance to delete
      */
     void delete({{ className self }} subject);
-{{/ if }}
 
     /**
      * Get all {@link {{ className self }} } instances.
@@ -59,14 +58,13 @@ interface {{ daoName self }} {
      */
     {{ className self }} update({{ className self }} data);
 
-    {{# each self.singleRelations as | relation | }}
+{{# each self.singleRelations as | relation | }}
     {{> dao/api/dao.single.relation.java.hbs self=self relation=relation }}
-    {{/ each }}
+{{/ each }}
 
-    {{# each self.multiRelations as | relation | }}
+{{# each self.multiRelations as | relation | }}
     {{> dao/api/dao.multi.relation.java.hbs self=self relation=relation }}
-    {{/ each }}
-
+{{/ each }}
 
     /**
      * Query {@link {{ className self }} } instances by filter defined programmatically.
@@ -74,8 +72,9 @@ interface {{ daoName self }} {
      * @return filter builder for searching
      */
     {{ queryCustomizerName self }} query();
+{{/ if }}
 
-    {{# each self.transferRelationsForQuery as | relation | }}
+{{# each self.transferRelationsForQuery as | relation | }}
     {{> dao/api/dao.query.relation.java.hbs self=self relation=relation }}
-    {{/ each }}
+{{/ each }}
 }

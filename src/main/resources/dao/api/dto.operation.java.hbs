@@ -10,7 +10,7 @@ interface {{ className self }}Operation {
      *
     {{# if operation.hasParam }}
      * @param {{ operation.input.name ~}}
-        {{# if notEmpty operation.input.documentation }}
+        {{# if operation.input.hasDocumentation }}
             {{ operation.input.documentation }}
         {{ else }}
             {{ dtoFqName operation.input.type }}
@@ -18,7 +18,7 @@ interface {{ className self }}Operation {
     {{/ if }}
     {{# if operation.hasReturn }}
      * @return
-        {{~# if notEmpty operation.output.documentation }}
+        {{~# if operation.output.hasDocumentation }}
             {{ operation.output.documentation }}
         {{ else }}
             {{ dtoFqName operation.output.type }}

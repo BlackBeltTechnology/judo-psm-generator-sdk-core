@@ -14,7 +14,7 @@
 */
 long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
 
-{{# if isCreateAllowed relation }}
+{{# if relation.isCreateAllowed }}
 /**
 * Creates  {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
@@ -25,7 +25,7 @@ long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
 {{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObjects);
 {{/ if }}
 
-{{# if isRemoveAllowed relation }}
+{{# if relation.isRemoveAllowed }}
 /**
 * Removes the given {@link {{ relationTargetBareType relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
@@ -35,7 +35,7 @@ long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
 void remove{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObjects);
 {{/ if }}
 
-{{# if isAddAllowed relation }}
+{{# if relation.isAddAllowed }}
 /**
 * Adds {@link {{ relationTargetBareType relation }} } instances to the {{ relation.name.firstToUpperCase }} collection of a(n) {@link {{ className self }} } instance.
 *
