@@ -283,6 +283,12 @@ public class PsmModelHelper {
                 .collect(Collectors.toList());
     }
 
+    public static List<StaticNavigation> allStaticNavigation(Model model) {
+        return modelWrapper(model).getStreamOfPsmDerivedStaticNavigation()
+                .collect(Collectors.toList());
+    }
+
+
     public static String safeFqName(final Namespace namespace) {
         if (namespace instanceof Model) {
             return namespace.getName();
@@ -371,6 +377,14 @@ public class PsmModelHelper {
         return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
                 safeFqName((Namespace) transferObjectType.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
                 '.' + safeName(transferObjectType.getName().toLowerCase());
+    }
+
+    public static synchronized TransferObjectType staticNavigationTransferObjectType(StaticNavigation staticNavigation) {
+        Model model = getSpecifiedContainer(staticNavigation, Model.class);
+        return modelWrapper(model)
+                .getStreamOfPsmServiceMappedTransferObjectType()
+                .filter(o -> o.getEntityType() == staticNavigation.getTarget())
+                .findAny().orElseThrow(() -> new IllegalArgumentException("Could not find TransferObjectType for " + staticNavigation.getName()));
     }
 
     public static String staticQueryNavigationPackageName(StaticNavigation staticNavigation) {
@@ -626,11 +640,12 @@ public class PsmModelHelper {
         return staticNavigation.getGetterExpression().getParameterType() != null;
     }
 
-    public static String relationParameterType(TransferObjectRelation transferObjectRelation) {
+
+    public static Boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {
         if (isParametrizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
                     .getGetterExpression().getParameterType();
-            return dtoFqName(parameterType);
+            return parameterType.getAttributes().size() == 0;
         } else {
             throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
                     + safeFqName(((TransferObjectType) transferObjectRelation.eContainer()).getNamespace())
@@ -638,10 +653,22 @@ public class PsmModelHelper {
         }
     }
 
-    public static String staticNavigationParameterType(StaticNavigation staticNavigation) {
+    public static TransferObjectType relationParameterType(TransferObjectRelation transferObjectRelation) {
+        if (isParametrizedRelation(transferObjectRelation)) {
+            TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
+                    .getGetterExpression().getParameterType();
+            return parameterType;
+        } else {
+            throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
+                    + safeFqName(((TransferObjectType) transferObjectRelation.eContainer()).getNamespace())
+                    + "." + transferObjectRelation.getName());
+        }
+    }
+
+    public static TransferObjectType staticNavigationParameterType(StaticNavigation staticNavigation) {
         if (isParametrizedStaticNavigation(staticNavigation)) {
             TransferObjectType parameterType = staticNavigation.getGetterExpression().getParameterType();
-            return dtoFqName(parameterType);
+            return parameterType;
         } else {
             throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
                     + safeFqName(((TransferObjectType) staticNavigation.eContainer()).getNamespace())

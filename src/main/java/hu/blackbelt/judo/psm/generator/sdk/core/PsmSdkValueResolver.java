@@ -84,6 +84,10 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return PsmModelHelper.isParametrizedRelation(transferObjectRelation);
             } else if ("container".equals(name)) {
                 return transferObjectRelation.eContainer();
+            } else if ("isParameterTypeEmpty".equals(name)) {
+                return PsmModelHelper.isParameterTypeEmpty(transferObjectRelation);
+            } else if ("relationParameterType".equals(name)) {
+                return PsmModelHelper.relationParameterType(transferObjectRelation);
             }
             // relationTargetBareType
             // relationTargetType
@@ -117,6 +121,10 @@ public class PsmSdkValueResolver implements ValueResolver {
                 return PsmModelHelper.staticNavigationParameterType(staticNavigation);
             } else if ("hasParam".equals(name)) {
                 return PsmModelHelper.isParametrizedStaticNavigation(staticNavigation);
+            } else if ("staticNavigationTransferObjectType".equals(name)) {
+                return PsmModelHelper.staticNavigationTransferObjectType(staticNavigation);
+            } else if ("staticNavigationParameterType".equals(name)) {
+                return PsmModelHelper.staticNavigationParameterType(staticNavigation);
             }
         }
         return UNRESOLVED;

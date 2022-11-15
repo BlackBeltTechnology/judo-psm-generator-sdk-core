@@ -5,25 +5,42 @@ package {{ relationQueryCustomizerPackageName self }};
 /**
  * Query customizer for relation {{ relation.name }}.
  */
-interface {{ relationQueryCustomizerName self }} extends {{ className self.container }} {
+interface {{ relationQueryCustomizerName self }} extends {{ queryCustomizerName self.container }} {
 
     {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self.container }}
 
+{{# unless self.isParameterTypeEmpty }}
     /**
      * Query instances defined by query customizer.
      *
      * @param parameter query parameter
      * @return query result
      */
-    {{{ relationTargetType self }}} execute({{ relationParameterType self }} parameter);
-
+    {{{ relationTargetType self }}} execute({{ dtoFqName self.relationParameterType }} parameter);
 
     /**
-     * Count instances defined by query customizer.
-     *
-     * @param parameter query parameter
-     * @return query result
-     */
-    long count({{ relationParameterType self }} parameter);
+    * Count instances defined by query customizer.
+    *
+    * @param parameter query parameter
+    * @return query result
+    */
+    long count({{ dtoFqName self.relationParameterType }} parameter);
+{{ else }}
+    /**
+    * Query instances defined by query customizer.
+    *
+    * @return query result
+    */
+    {{{ relationTargetType self }}} execute();
+
+    /**
+    * Count instances defined by query customizer.
+    *
+    * @return query result
+    */
+    long count();
+
+{{/ unless }}
+
 
 }

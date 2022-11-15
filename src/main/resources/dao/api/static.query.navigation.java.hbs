@@ -8,9 +8,9 @@ package {{ staticQueryNavigationPackageName self }};
 */
 {{/ if  }}
 
-interface {{ relationQueryCustomizerName self }} extends {{ className self.container }} {
+interface {{ staticQueryNavigationName self }} extends {{ queryCustomizerName self.staticNavigationTransferObjectType }} {
 
-    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self.dataType }}
+    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self.staticNavigationTransferObjectType }}
 
 {{# if self.hasParam }}
     /**
@@ -19,15 +19,7 @@ interface {{ relationQueryCustomizerName self }} extends {{ className self.conta
     * @param parameter query parameter
     * @return query result
     */
-    {{{ staticNavigationTargetType self }}} execute({{ staticNavigationParameterType self }} parameter);
-{{ else }}
-    /**
-    * Query instances defined by query customizer.
-    *
-    * @return query result
-    */
-    {{{ staticNavigationTargetType self }}} execute();
-{{/ if }}
+    {{{ className self.staticNavigationTransferObjectType }}} execute({{ className self.staticNavigationParameterType }} parameter);
 
     /**
     * Count instances defined by query customizer.
@@ -35,7 +27,22 @@ interface {{ relationQueryCustomizerName self }} extends {{ className self.conta
     * @param parameter query parameter
     * @return query result
     */
-    long count({{ relationParameterType self }} parameter);
+    long count({{ className self.staticNavigationParameterType }} parameter);
+{{ else }}
+    /**
+    * Query instances defined by query customizer.
+    *
+    * @return query result
+    */
+    {{{  className self.staticNavigationTransferObjectType }}} execute();
+
+    /**
+    * Count instances defined by query customizer.
+    *
+    * @return query result
+    */
+    long count();
+{{/ if }}
 }
 
 /*

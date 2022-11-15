@@ -6,16 +6,16 @@
  * @param parameter {@link {{ relationParameterType relation }} } query parameters
  * @return query result of referenced instances of derived relation
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterType relation }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ className relation.relationParameterType }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
  *
  * @param instances of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
- * @param parameter {@link {{ relationParameterType relation }} } query parameters
+ * @param parameter {@link {{ className relation.relationParameterType }} } query parameters
  * @return query result of referenced instances of derived relation
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object, {{ relationParameterType relation }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object, {{ dtoFqName relation.relationParameterType }} parameter);
 
 
 /**
