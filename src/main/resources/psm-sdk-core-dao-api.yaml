@@ -45,3 +45,7 @@
 - pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #staticQueryNavigationName(#self) + '.java'"
   templateName: dao/api/static.query.navigation.java.hbs
   factoryExpression: "#allStaticNavigation(#model)"
+
+- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #staticQueryDataName(#self) + '.java'"
+  templateName: dao/api/static.query.data.java.hbs
+  factoryExpression: "#allStaticData(#model)"

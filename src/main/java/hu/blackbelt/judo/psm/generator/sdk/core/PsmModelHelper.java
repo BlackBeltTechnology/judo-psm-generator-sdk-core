@@ -11,6 +11,7 @@ import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
 import hu.blackbelt.judo.meta.psm.data.Relation;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
+import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.measure.MeasuredType;
 import hu.blackbelt.judo.meta.psm.namespace.*;
@@ -18,6 +19,7 @@ import hu.blackbelt.judo.meta.psm.namespace.Package;
 import hu.blackbelt.judo.meta.psm.service.*;
 import hu.blackbelt.judo.meta.psm.support.PsmModelResourceSupport;
 import hu.blackbelt.judo.meta.psm.type.*;
+import lombok.Data;
 import lombok.extern.java.Log;
 import org.eclipse.emf.ecore.EObject;
 
@@ -288,6 +290,11 @@ public class PsmModelHelper {
                 .collect(Collectors.toList());
     }
 
+    public static List<StaticData> allStaticData(Model model) {
+        return modelWrapper(model).getStreamOfPsmDerivedStaticData()
+                .collect(Collectors.toList());
+    }
+
 
     public static String safeFqName(final Namespace namespace) {
         if (namespace instanceof Model) {
@@ -329,12 +336,21 @@ public class PsmModelHelper {
         return StringUtils.capitalize(safeName(transferObjectType.getName() + "Query"));
     }
 
+
+    public static String staticQueryDataName(StaticData transferObjectType) {
+        return StringUtils.capitalize(safeName(transferObjectType.getName() + "Query"));
+    }
+
     public static String daoFqName(TransferObjectType transferObjectType) {
         return daoPackageName(transferObjectType) + "." + safeName(transferObjectType.getName() + "Dao");
     }
 
     public static String staticQueryNavigationFqName(StaticNavigation staticNavigation) {
         return staticQueryNavigationPackageName(staticNavigation) + "." + safeName(staticNavigation.getName() + "Query");
+    }
+
+    public static String staticQueryDataFqName(StaticData staticData) {
+        return staticQueryDataPackageName(staticData) + "." + safeName(staticData.getName() + "Query");
     }
 
     public static String className(TransferObjectType transferObjectType) {
@@ -387,10 +403,20 @@ public class PsmModelHelper {
                 .findAny().orElseThrow(() -> new IllegalArgumentException("Could not find TransferObjectType for " + staticNavigation.getName()));
     }
 
+    public static synchronized DataType staticDataType(StaticData staticData) {
+        return staticData.getDataType();
+    }
+
     public static String staticQueryNavigationPackageName(StaticNavigation staticNavigation) {
         return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
                 safeFqName((Namespace) staticNavigation.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
                 '.' + safeName(staticNavigation.getName().toLowerCase());
+    }
+
+    public static String staticQueryDataPackageName(StaticData staticData) {
+        return (SDK_PREFIX.equals("") ? "" : SDK_PREFIX + ".") +
+                safeFqName((Namespace) staticData.eContainer()).replaceAll(PsmUtils.NAMESPACE_SEPARATOR, ".") +
+                '.' + safeName(staticData.getName().toLowerCase());
     }
 
     public static String dtoPackageName(TransferObjectType transferObjectType) {
@@ -481,20 +507,24 @@ public class PsmModelHelper {
 
 
     public static String attributeTargetType(TransferAttribute transferAttribute) {
-        if (transferAttribute.getDataType() instanceof StringType) {
+        return primitiveDataType(transferAttribute.getDataType());
+    }
+
+    public static String primitiveDataType(Primitive dataType) {
+        if (dataType instanceof StringType) {
             return "java.lang.String";
-        } else if (transferAttribute.getDataType() instanceof PasswordType) {
+        } else if (dataType instanceof PasswordType) {
             return "java.lang.String";
-        } else if (transferAttribute.getDataType() instanceof BooleanType) {
+        } else if (dataType instanceof BooleanType) {
             return "java.lang.Boolean";
-        } else if (transferAttribute.getDataType() instanceof DateType) {
-                return "java.time.LocalDate";
-        } else if (transferAttribute.getDataType() instanceof TimestampType) {
+        } else if (dataType instanceof DateType) {
+            return "java.time.LocalDate";
+        } else if (dataType instanceof TimestampType) {
             return "java.time.OffsetDateTime";
-        } else if (transferAttribute.getDataType() instanceof TimeType) {
+        } else if (dataType instanceof TimeType) {
             return "java.time.LocalTime";
-        } else if (transferAttribute.getDataType() instanceof NumericType) {
-            NumericType numericType = (NumericType) transferAttribute.getDataType();
+        } else if (dataType instanceof NumericType) {
+            NumericType numericType = (NumericType) dataType;
             if (numericType.isInteger()) {
                 if (numericType.getPrecision() <= 9 && numericType.getPrecision() > 0) {
                     return  "java.lang.Integer";
@@ -512,15 +542,15 @@ public class PsmModelHelper {
                     return "java.math.BigDecimal";
                 }
             }
-        } else if (transferAttribute.getDataType() instanceof EnumerationType) {
-            return enumFqName((EnumerationType) transferAttribute.getDataType());
-        } else if (transferAttribute.getDataType() instanceof MeasuredType) {
-            if (transferAttribute.getDataType().isInteger()) {
+        } else if (dataType instanceof EnumerationType) {
+            return enumFqName((EnumerationType) dataType);
+        } else if (dataType instanceof MeasuredType) {
+            if (dataType.isInteger()) {
                 return  "java.lang.Integer";
-            } else if (transferAttribute.getDataType().isInteger()) {
+            } else if (dataType.isInteger()) {
                 return "java.math.BigDecimal";
             }
-        } else if (transferAttribute.getDataType() instanceof BinaryType) {
+        } else if (dataType instanceof BinaryType) {
             return "hu.blackbelt.judo.dispatcher.api.FileType";
         }
         return "java.lang.Object";
@@ -640,6 +670,9 @@ public class PsmModelHelper {
         return staticNavigation.getGetterExpression().getParameterType() != null;
     }
 
+    public static Boolean isParametrizedStaticData(StaticData staticData) {
+        return staticData.getGetterExpression().getParameterType() != null;
+    }
 
     public static Boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {
         if (isParametrizedRelation(transferObjectRelation)) {
@@ -673,6 +706,17 @@ public class PsmModelHelper {
             throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
                     + safeFqName(((TransferObjectType) staticNavigation.eContainer()).getNamespace())
                     + "." + staticNavigation.getName());
+        }
+    }
+
+    public static TransferObjectType staticDataParameterType(StaticData staticData) {
+        if (isParametrizedStaticData(staticData)) {
+            TransferObjectType parameterType = staticData.getGetterExpression().getParameterType();
+            return parameterType;
+        } else {
+            throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
+                    + safeFqName(((TransferObjectType) staticData.eContainer()).getNamespace())
+                    + "." + staticData.getName());
         }
     }
 

@@ -8,104 +8,24 @@ package {{ staticQueryNavigationPackageName self }};
 */
 {{/ if  }}
 
-interface {{ staticQueryNavigationName self }} extends {{ queryCustomizerName self.staticNavigationTransferObjectType }} {
-
-    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self.staticNavigationTransferObjectType }}
+interface {{ staticQueryNavigationName self }} {
 
 {{# if self.hasParam }}
     /**
-    * Query instances defined by query customizer.
+    * Create query customizer instance for query.
     *
     * @param parameter query parameter
-    * @return query result
+    * @return query customizer result
     */
-    {{{ className self.staticNavigationTransferObjectType }}} execute({{ className self.staticNavigationParameterType }} parameter);
+    {{{ queryCustomizerFqName self.staticNavigationTransferObjectType }}} query({{ className self.staticNavigationParameterType }} parameter);
 
-    /**
-    * Count instances defined by query customizer.
-    *
-    * @param parameter query parameter
-    * @return query result
-    */
-    long count({{ className self.staticNavigationParameterType }} parameter);
 {{ else }}
     /**
     * Query instances defined by query customizer.
     *
     * @return query result
     */
-    {{{  className self.staticNavigationTransferObjectType }}} execute();
+    {{{  queryCustomizerFqName self.staticNavigationTransferObjectType }}} query();
 
-    /**
-    * Count instances defined by query customizer.
-    *
-    * @return query result
-    */
-    long count();
 {{/ if }}
 }
-
-/*
-
-<elements xsi:type="derived:StaticData" xmi:id="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateStaticDataForStaticQuery" name="rootCountAllLeadsBetween" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType">
-    <getterExpression xmi:id="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateGetterExpressionForStaticQueryParametrizedDataType" expression="QueryModel::QueryModel::_Lead!filter(l | l.value > (input.min!isDefined() ? input.min : 0) and l.value &lt; (input.max!isDefined() ? input.max : 100))!count()" parameterType="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateUnmappedTransferObjectForStaticQuery"/>
-</elements>
-<elements xsi:type="derived:StaticData" xmi:id="(jsl/QueryModel/QueryModel/totalNumberOfLeads)/CreateStaticDataForStaticQuery" name="totalNumberOfLeads" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType">
-    <getterExpression xmi:id="(jsl/QueryModel/QueryModel/totalNumberOfLeads)/CreateGetterExpressionForStaticQueryParametrizedDataType" expression="QueryModel::QueryModel::_Lead!count()"/>
-</elements>
-<elements xsi:type="derived:StaticNavigation" xmi:id="(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery" name="rootAllLeadsBetween" target="(jsl/QueryModel/QueryModel/Lead)/CreateEntityType">
-    <cardinality xmi:id="(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery/cardinality" upper="-1"/>
-    <getterExpression xmi:id="(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateGetterExpressionForStaticQueryParametrizedReferenceType" expression="QueryModel::QueryModel::_Lead!filter(l | l.value > (input.min!isDefined() ? input.min : 0) and l.value &lt; (input.max!isDefined() ? input.max : 100))" parameterType="(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateUnmappedTransferObjectForStaticQuery"/>
-</elements>
-<elements xsi:type="derived:StaticNavigation" xmi:id="(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery" name="rootAllLeads" target="(jsl/QueryModel/QueryModel/Lead)/CreateEntityType">
-    <cardinality xmi:id="(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery/cardinality" upper="-1"/>
-    <getterExpression xmi:id="(jsl/QueryModel/QueryModel/rootAllLeads)/CreateGetterExpressionForStaticQueryParametrizedReferenceType" expression="QueryModel::QueryModel::_Lead"/>
-</elements>
-<elements xsi:type="derived:StaticNavigation" xmi:id="(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery" name="rootOneLead" target="(jsl/QueryModel/QueryModel/Lead)/CreateEntityType">
-    <cardinality xmi:id="(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery/cardinality"/>
-    <getterExpression xmi:id="(jsl/QueryModel/QueryModel/rootOneLead)/CreateGetterExpressionForStaticQueryParametrizedReferenceType" expression="QueryModel::QueryModel::_Lead!any()"/>
-</elements>
-
-
-<eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/UnmappedTransferObjectForStaticNavigation" name="RootAllLeadsBetween">
-    <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/StaticNavigationQueryAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/staticQuery"/>
-    <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/TransferObjectTypeAnnotationClassForStaticNavigation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/TransferObjectTypeAnnotationClassForStaticNavigation/TransferObject" key="value" value="true"/>
-    </eAnnotations>
-    <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/StaticQueryNavigation" name="rootAllLeadsBetween" upperBound="-1" eType="(psm/(jsl/QueryModel/QueryModel/Lead)/CreateEntityDefaultTransferObjectType)/MappedTransferObject" changeable="false" derived="true">
-        <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/expression">
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation/Getter" key="getter" value="QueryModel::QueryModel::_Lead!filter(l | l.value > (input.min!isDefined() ? input.min : 0) and l.value &lt; (input.max!isDefined() ? input.max : 100))"/>
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation/GetterDialect" key="getter.dialect" value="JQL"/>
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation/GetterParameterType" key="getter.parameter" value="QueryModel.QueryModel._QueryModel_rootAllLeadsBetween_Parameters"/>
-        </eAnnotations>
-        <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/TransferObjectRelationParameterizedAnnotationForStaticNavigation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/parameterized">
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/TransferObjectRelationParameterizedAnnotationForStaticNavigation/parameterized" key="value" value="true"/>
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateStaticNavigationForStaticQuery)/TransferObjectRelationParameterizedAnnotationForStaticNavigation/parameterizedType" key="type" value="QueryModel.QueryModel._QueryModel_rootAllLeadsBetween_Parameters"/>
-        </eAnnotations>
-    </eStructuralFeatures>
-</eClassifiers>
-<eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery)/UnmappedTransferObjectForStaticNavigation" name="RootAllLeads">
-    <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery)/StaticNavigationQueryAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/staticQuery"/>
-    <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery)/TransferObjectTypeAnnotationClassForStaticNavigation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery)/TransferObjectTypeAnnotationClassForStaticNavigation/TransferObject" key="value" value="true"/>
-    </eAnnotations>
-    <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery)/StaticQueryNavigation" name="rootAllLeads" upperBound="-1" eType="(psm/(jsl/QueryModel/QueryModel/Lead)/CreateEntityDefaultTransferObjectType)/MappedTransferObject" changeable="false" derived="true">
-        <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/expression">
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation/Getter" key="getter" value="QueryModel::QueryModel::_Lead"/>
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootAllLeads)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation/GetterDialect" key="getter.dialect" value="JQL"/>
-        </eAnnotations>
-    </eStructuralFeatures>
-</eClassifiers>
-<eClassifiers xsi:type="ecore:EClass" xmi:id="(psm/(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery)/UnmappedTransferObjectForStaticNavigation" name="RootOneLead">
-    <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery)/StaticNavigationQueryAnnotation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/staticQuery"/>
-    <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery)/TransferObjectTypeAnnotationClassForStaticNavigation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/transferObjectType">
-        <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery)/TransferObjectTypeAnnotationClassForStaticNavigation/TransferObject" key="value" value="true"/>
-    </eAnnotations>
-    <eStructuralFeatures xsi:type="ecore:EReference" xmi:id="(psm/(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery)/StaticQueryNavigation" name="rootOneLead" eType="(psm/(jsl/QueryModel/QueryModel/Lead)/CreateEntityDefaultTransferObjectType)/MappedTransferObject" changeable="false" derived="true">
-        <eAnnotations xmi:id="(psm/(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation" source="http://blackbelt.hu/judo/meta/ExtendedMetadata/expression">
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation/Getter" key="getter" value="QueryModel::QueryModel::_Lead!any()"/>
-            <details xmi:id="(psm/(jsl/QueryModel/QueryModel/rootOneLead)/CreateStaticNavigationForStaticQuery)/NavigationReferenceBindingForStaticNavigation/GetterDialect" key="getter.dialect" value="JQL"/>
-        </eAnnotations>
-    </eStructuralFeatures>
-</eClassifier
-*/

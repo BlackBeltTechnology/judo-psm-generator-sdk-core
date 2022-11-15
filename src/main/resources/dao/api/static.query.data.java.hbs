@@ -1,0 +1,31 @@
+{{ setPrefix sdkPrefix ~}}
+{{ setGenerateOptionalTypes generateOptionalTypes ~}}
+package {{ staticQueryDataPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+* {{ self.documentation.decorateWithAsterisks }}
+*/
+{{/ if  }}
+
+interface {{ staticQueryDataName self }} {
+
+{{# if self.hasParam }}
+    /**
+    * Create query customizer instance for query.
+    *
+    * @param parameter query parameter
+    * @return query customizer result
+    */
+    {{{ primitiveDataType self.staticDataPrimitiveType }}} query({{ className self.staticDataParameterType }} parameter);
+
+{{ else }}
+    /**
+    * Query instances defined by query customizer.
+    *
+    * @return query result
+    */
+    {{{ primitiveDataType self.staticDataType }}} query();
+
+{{/ if }}
+}

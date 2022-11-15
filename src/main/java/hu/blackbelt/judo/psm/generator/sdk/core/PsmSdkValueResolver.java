@@ -3,6 +3,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core;
 import com.github.jknack.handlebars.ValueResolver;
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
+import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.*;
@@ -115,16 +116,21 @@ public class PsmSdkValueResolver implements ValueResolver {
             }
         } else if (context instanceof StaticNavigation) {
             StaticNavigation staticNavigation = (StaticNavigation) context;
-            if ("targetType".equals(name)) {
-                return PsmModelHelper.staticNavigationTargetType(staticNavigation);
-            } else if ("parameterType".equals(name)) {
-                return PsmModelHelper.staticNavigationParameterType(staticNavigation);
-            } else if ("hasParam".equals(name)) {
+            if ("hasParam".equals(name)) {
                 return PsmModelHelper.isParametrizedStaticNavigation(staticNavigation);
             } else if ("staticNavigationTransferObjectType".equals(name)) {
                 return PsmModelHelper.staticNavigationTransferObjectType(staticNavigation);
             } else if ("staticNavigationParameterType".equals(name)) {
                 return PsmModelHelper.staticNavigationParameterType(staticNavigation);
+            }
+        } else if (context instanceof StaticData) {
+            StaticData staticData = (StaticData) context;
+            if ("hasParam".equals(name)) {
+                return PsmModelHelper.isParametrizedStaticData(staticData);
+            } else if ("staticDataPrimitiveType".equals(name)) {
+                return PsmModelHelper.staticDataType(staticData);
+            } else if ("staticDataParameterType".equals(name)) {
+                return PsmModelHelper.staticDataParameterType(staticData);
             }
         }
         return UNRESOLVED;
