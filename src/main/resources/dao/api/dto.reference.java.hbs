@@ -1,13 +1,11 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ dtoPackageName self }};
 
 /**
  * References of {{ className self }}
  */
-enum {{ className self }}Reference implements hu.blackbelt.judo.sdk.NamedElement {
+public enum {{ className self }}Reference implements hu.blackbelt.judo.sdk.NamedElement {
     {{# each self.relations as | relation | }}
-    {{ relation.name.camelCaseToSnakeCase }}("{{ relation.name }}"){{#unless isLastItem}}, {{/unless}}
+    {{ relation.name.camelCaseToSnakeCase }}("{{ relation.name }}"){{#unless @last}}, {{/unless}}
     {{/ each }};
 
     private java.lang.String name;

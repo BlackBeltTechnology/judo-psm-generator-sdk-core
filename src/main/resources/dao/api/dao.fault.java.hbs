@@ -1,11 +1,9 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ dtoPackageName self }};
 
 /**
 * Business fault with details represented as {{ className self }}.
 */
-class {{ className self }}Exception extends java.lang.Exception {
+public class {{ className self }}Exception extends java.lang.Exception {
     private {{ className self }} details;
 
     public {{ className self }}Exception({{ className self }} details) {

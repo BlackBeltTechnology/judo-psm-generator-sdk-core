@@ -1,0 +1,102 @@
+package {{ namedElementImplPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+* {{ self.documentation.decorateWithAsterisks }}
+*/
+{{/ if  }}
+
+public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ daoFqName self }} {
+    private final static String FQ_NAME = "{{ namedElementAsmName self }}";
+
+{{# if self.isMapped }}
+    {{# unless self.isAbstract }}
+    /**
+     * {@inheritdoc}
+     */
+    public {{ dtoFqName self }} create({{ dtoFqName self }} data) {
+        org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
+        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
+        {{# if generatePayloadValidator }}
+        final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
+        validationContext.put("location", "");
+        validationContext.put("validateForCreateOrUpdate", true);
+        payloadValidator.validatePayload(eClass, payload, validationContext, true);
+        {{/if}}
+        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, null);
+        return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, resultPayload);
+    }
+
+
+    {{/ unless }}
+
+    /**
+     * {@inheritdoc}
+     */
+    public void delete({{ dtoFqName self }} subject) {
+        dao.delete(getEClass(FQ_NAME), subject.get__identifier());
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public java.util.List<{{ dtoFqName self }}> getAll() {
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = dao.getAllOf(getEClass(FQ_NAME));
+        return java.util.Collections.unmodifiableList(payloads.stream().map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, payload)).collect(java.util.stream.Collectors.toList()));
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public long countAll() {
+        return dao.countAllOf(getEClass(FQ_NAME));
+    }
+
+     /**
+      * {@inheritdoc}
+      */
+    public java.util.Optional<{{ dtoFqName self }}> getById(java.util.UUID id) {
+        java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.getByIdentifier(getEClass(FQ_NAME), id);
+        if (payload.isPresent()) {
+            return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, payload.get()));
+        } else {
+            return java.util.Optional.empty();
+        }
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public {{ dtoFqName self }} update({{ dtoFqName self }} data) {
+        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
+        org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
+        {{# if isTrue generatePayloadValidator }}
+        final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
+        validationContext.put("location", "");
+        validationContext.put("validateForCreateOrUpdate", true);
+        payloadValidator.validatePayload(eClass, payload, validationContext, true);
+        {{/if}}
+        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.update(eClass, payload, null);
+        return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, resultPayload);
+    }
+
+{{# each self.singleRelations as | relation | }}
+    {{> dao/impl/fragment.dao.single.relation.implementation.java.hbs self=self relation=relation }}
+{{/ each }}
+
+{{# each self.multiRelations as | relation | }}
+    {{> dao/impl/fragment.dao.multi.relation.implementation.java.hbs self=self relation=relation }}
+{{/ each }}
+
+    /**
+     * {@inheritdoc}
+     */
+    public {{ queryCustomizerFqName self }} query() {
+        return null;
+    }
+{{/ if }}
+
+{{# each self.transferRelationsForQuery as | relation | }}
+    {{> dao/impl/fragment.dao.query.relation.implementation.java.hbs self=self relation=relation }}
+{{/ each }}
+}

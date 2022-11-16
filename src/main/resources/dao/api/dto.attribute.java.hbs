@@ -1,13 +1,11 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ dtoPackageName self }};
 
 /**
  * Attributes of {{ className self }}
  */
-enum {{ className self }}Attribute implements hu.blackbelt.judo.sdk.NamedElement {
+public enum {{ className self }}Attribute implements hu.blackbelt.judo.sdk.NamedElement {
     {{# each self.attributes as | attribute | }}
-    {{ attribute.name.camelCaseToSnakeCase }}("{{ attribute.name }}"){{#unless isLastItem}}, {{/unless}}
+    {{ attribute.name.camelCaseToSnakeCase }}("{{ attribute.name }}"){{#unless @last}}, {{/unless}}
     {{/ each }};
 
     private java.lang.String name;

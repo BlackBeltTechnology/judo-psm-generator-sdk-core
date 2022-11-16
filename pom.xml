@@ -103,6 +103,32 @@
             <artifactId>guava</artifactId>
             <version>27.1-jre</version>
         </dependency>
+        <dependency>
+            <groupId>hu.blackbelt</groupId>
+            <artifactId>structured-map-proxy</artifactId>
+            <version>1.2.0</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo</groupId>
+            <artifactId>judo-sdk-common</artifactId>
+            <version>1.0.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo</groupId>
+            <artifactId>judo-dao-api</artifactId>
+            <version>1.0.3.20221107_125042_022117fe_develop</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo</groupId>
+            <artifactId>judo-dispatcher-api</artifactId>
+            <version>1.0.2</version>
+            <scope>test</scope>
+        </dependency>
+
     </dependencies>
 
     <build>
@@ -336,6 +362,21 @@
                                 </uris>
                                 <helpers>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.StoredVariableHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.StringHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.NamespaceHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.ApiHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.ImplHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.AttributeHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.DaoHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.DtoHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.EnumHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.FaultHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.InitializerHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.QueryCustomizerHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.TransferObjectTypeHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.OperationHelper</helper>
                                 </helpers>
                                 <valueResolvers>
                                     <valueResolver>hu.blackbelt.judo.psm.generator.sdk.core.PsmSdkValueResolver</valueResolver>
@@ -343,8 +384,10 @@
 
                                 <type>psm-sdk-core-dao-api</type>
                                 <templateParameters>
-                                    <sdkPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test</sdkPrefix>
+                                    <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
+                                    <implPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.impl</implPrefix>
                                     <generateOptionalTypes>true</generateOptionalTypes>
+                                    <generatePayloadValidator>true</generatePayloadValidator>
                                 </templateParameters>
                             </configuration>
                             <dependencies>
@@ -364,7 +407,7 @@
                         <executions>
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-northwind</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -378,7 +421,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-AbstractModel</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -392,7 +435,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-AssociationRelationships</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -406,7 +449,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-CompositionRelationships</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -420,7 +463,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-ContainerDerived</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -434,7 +477,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-ContainsModel</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -448,7 +491,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-Functions</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -462,7 +505,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-FunctionsExternals</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -476,7 +519,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-NavigationTest</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -490,7 +533,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-Operators</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -504,7 +547,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-Primitives</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -518,7 +561,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-QueryModel</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -532,7 +575,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-SalesModel</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -546,7 +589,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-SalesModel2</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -560,7 +603,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-SalesModel3</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -574,7 +617,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-SalesModelContract</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -588,7 +631,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-TaskModel</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -602,7 +645,7 @@
 
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-TernaryTest</id>
-                                <phase>test</phase>
+                                <phase>generate-test-sources</phase>
                                 <goals>
                                     <goal>generate</goal>
                                 </goals>
@@ -636,6 +679,43 @@
                         </executions>
                     </plugin>
 -->
+
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>build-helper-maven-plugin</artifactId>
+                        <version>3.3.0</version>
+                        <executions>
+                            <execution>
+                                <id>add-test-source</id>
+                                <phase>generate-test-sources</phase>
+                                <goals>
+                                    <goal>add-test-source</goal>
+                                </goals>
+                                <configuration>
+                                    <sources>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/AbstractModel</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/AssociationRelationships</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/CompositionRelationships</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/ContainerDerived</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/ContainsModel</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/Functions</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/FunctionsExternals</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/NavigationTest</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/northwind</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/Operators</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/Primitives</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/QueryModel</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModel</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModel2</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModel3</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModelContract</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/TaskModel</source>
+                                        <source>${basedir}/target/generated-test-sources/psm/sdk-core/TernaryTest</source>
+                                    </sources>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
                 </plugins>
             </build>
         </profile>

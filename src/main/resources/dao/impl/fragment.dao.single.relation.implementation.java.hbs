@@ -1,0 +1,31 @@
+/**
+ * {@inheritdoc}
+ */
+public {{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+    return null;
+}
+
+{{# if relation.isCreateAllowed }}
+/**
+ * {@inheritdoc}
+ */
+public {{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObject) {
+    return null;
+}
+{{/if}}
+
+{{# if relation.isSetAllowed }}
+/**
+ * {@inheritdoc}
+ */
+public void set{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObject) {
+}
+{{/if}}
+
+{{# if relation.isUnsetAllowed }}
+/**
+ * {@inheritdoc}
+ */
+public void unset{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+}
+{{/if}}

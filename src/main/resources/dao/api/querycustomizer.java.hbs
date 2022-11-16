@@ -1,14 +1,11 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ queryCustomizerPackageName self }};
-
 
 /**
  * Query customizer for searching {@link {{ className self }} } instances.
  */
-interface {{ queryCustomizerName self }} {
+public interface {{ queryCustomizerName self }} {
 
-    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self }}
+    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizer=self }}
 
     /**
      * Search instances defined by query customizer.

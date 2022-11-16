@@ -1,13 +1,11 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ relationQueryCustomizerPackageName self }};
 
 /**
  * Query customizer for relation {{ relation.name }}.
  */
-interface {{ relationQueryCustomizerName self }} extends {{ queryCustomizerName self.container }} {
+public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomizerName self.container }} {
 
-    {{> dao/api/querycustomizer.builder.java.hbs queryCustomizer=self.container }}
+    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizer=self.container }}
 
 {{# unless self.isParameterTypeEmpty }}
     /**

@@ -1,5 +1,3 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ staticQueryNavigationPackageName self }};
 
 {{# if self.hasDocumentation }}
@@ -8,7 +6,7 @@ package {{ staticQueryNavigationPackageName self }};
 */
 {{/ if  }}
 
-interface {{ staticQueryNavigationName self }} {
+public interface {{ staticQueryNavigationName self }} {
 
 {{# if self.hasParam }}
     /**

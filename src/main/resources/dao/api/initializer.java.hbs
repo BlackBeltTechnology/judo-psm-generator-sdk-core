@@ -1,0 +1,11 @@
+package {{ namedElementApiPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+public interface {{ className self }}Initializer {
+    {{ className self }}Builder initBuilder();
+}
+

@@ -1,51 +1,60 @@
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #daoName(#self) + '.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #daoName(#self) + '.java'"
   templateName: dao/api/dao.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Mask.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Mask.java'"
   templateName: dao/api/dao.mask.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Exception.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Exception.java'"
   templateName: dao/api/dao.fault.java.hbs
   factoryExpression: "#allFaultTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + '.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + '.java'"
   templateName: dao/api/dto.java.hbs
   factoryExpression: "#allDtoTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #enumName(#self) + '.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #enumName(#self) + '.java'"
   templateName: dao/api/enum.java.hbs
   factoryExpression: "#allEnumType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Builder.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Builder.java'"
   templateName: dao/api/dto.builder.java.hbs
   factoryExpression: "#allDtoTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Attribute.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Attribute.java'"
   templateName: dao/api/dto.attribute.java.hbs
   factoryExpression: "#allAttributeTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Reference.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Reference.java'"
   templateName: dao/api/dto.reference.java.hbs
   factoryExpression: "#allRelationTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #className(#self) + 'Operation.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Operation.java'"
   templateName: dao/api/dto.operation.java.hbs
   factoryExpression: "#allOperationTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #queryCustomizerName(#self) + '.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #queryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self.eContainer()) + '/' + #safeName(#lowerCase(#self.eContainer().name)) + '/' + #relationQueryCustomizerName(#self) + '.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self.eContainer()) + '/' + #relationQueryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.relation.java.hbs
   factoryExpression: "#allTransferRelationForQuery(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #staticQueryNavigationName(#self) + '.java'"
-  templateName: dao/api/static.query.navigation.java.hbs
-  factoryExpression: "#allStaticNavigation(#model)"
+#- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #staticQueryNavigationName(#self) + '.java'"
+#  templateName: dao/api/static.query.navigation.java.hbs
+#  factoryExpression: "#allStaticNavigation(#model)"
 
-- pathExpression: "#packageNameToPath(#sdkPrefix) + '/' + #safeFqPath(#self) + '/' + #safeName(#lowerCase(#self.name)) + '/' + #staticQueryDataName(#self) + '.java'"
-  templateName: dao/api/static.query.data.java.hbs
-  factoryExpression: "#allStaticData(#model)"
+#- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #staticQueryDataName(#self) + '.java'"
+#  templateName: dao/api/static.query.data.java.hbs
+#  factoryExpression: "#allStaticData(#model)"
+
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Initializer.java'"
+  templateName: dao/api/initializer.java.hbs
+  factoryExpression: "#allInitializerTransferObjectType(#model)"
+
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setImplPrefix(#implPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementImplParentPath(#self) + '/' + #daoName(#self) + 'Impl.java'"
+  templateName: dao/impl/dao.implementation.java.hbs
+  factoryExpression: "#allDaoTransferObjectType(#model)"
+

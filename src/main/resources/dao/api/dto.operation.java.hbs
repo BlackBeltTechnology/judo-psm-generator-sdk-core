@@ -1,10 +1,8 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ dtoPackageName self }};
 
-interface {{ className self }}Operation {
+public interface {{ className self }}Operation {
 
-{{# each self.sdkOperations as | operation | }}
+{{# each self.allOperations as | operation | }}
     /**
      * {{ operation.documentation.decorateWithAsterisks }}
      *

@@ -1,5 +1,3 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ staticQueryDataPackageName self }};
 
 {{# if self.hasDocumentation }}
@@ -8,7 +6,7 @@ package {{ staticQueryDataPackageName self }};
 */
 {{/ if  }}
 
-interface {{ staticQueryDataName self }} {
+public interface {{ staticQueryDataName self }} {
 
 {{# if self.hasParam }}
     /**
@@ -17,7 +15,7 @@ interface {{ staticQueryDataName self }} {
     * @param parameter query parameter
     * @return query customizer result
     */
-    {{{ primitiveDataType self.staticDataPrimitiveType }}} query({{ className self.staticDataParameterType }} parameter);
+    {{{ primitiveDataType self.staticDataPrimitiveType }}} execute({{ className self.staticDataParameterType }} parameter);
 
 {{ else }}
     /**
@@ -25,7 +23,7 @@ interface {{ staticQueryDataName self }} {
     *
     * @return query result
     */
-    {{{ primitiveDataType self.staticDataType }}} query();
+    {{{ primitiveDataType self.staticDataPrimitiveType }}} execute();
 
 {{/ if }}
 }

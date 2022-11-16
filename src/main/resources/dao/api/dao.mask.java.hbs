@@ -1,11 +1,9 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
-package {{ daoPackageName self }};
+package {{ namedElementApiPackageName self }};
 
 /**
  * Mask used by query customizer to return only a subset of features of {@link {{ className self }} } instances.
  */
-class {{ className self }}Mask extends java.util.TreeMap<java.lang.String, java.lang.Object> {
+public class {{ className self }}Mask extends java.util.TreeMap<java.lang.String, java.lang.Object> {
     private {{ className self }}Mask() {
     }
 {{# each self.attributes as | attribute | }}
@@ -35,7 +33,7 @@ class {{ className self }}Mask extends java.util.TreeMap<java.lang.String, java.
     /**
      * Get empty mask of {{ className self }} for query customizer.
      */
-    public static {{ className self }}Mask {{ self.className.firstToLowerCase }}Mask() {
+    public static {{ className self }}Mask {{ namedElementVariableName self }}Mask() {
         return new {{ className self }}Mask();
     }
 }

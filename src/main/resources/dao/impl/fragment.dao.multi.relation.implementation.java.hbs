@@ -1,0 +1,39 @@
+/**
+ * {@inheritdoc}
+ */
+public {{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+    return null;
+}
+
+/**
+ * {@inheritdoc}
+ */
+public long count{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+    return -1L;
+}
+
+{{# if relation.isCreateAllowed }}
+/**
+ * {@inheritdoc}
+ */
+public {{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ dtoFqName relation.relationTargetType }}} relatedObjects) {
+    return null;
+}
+{{/ if }}
+
+{{# if relation.isRemoveAllowed }}
+/**
+ * {@inheritdoc}
+ */
+public void remove{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ dtoFqName relation.relationTargetType }}} relatedObjects) {
+}
+{{/ if }}
+
+{{# if relation.isAddAllowed }}
+/**
+ * {@inheritdoc}
+ */
+public void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ dtoFqName relation.relationTargetType }}} relatedObjects) {
+}
+{{/ if }}
+

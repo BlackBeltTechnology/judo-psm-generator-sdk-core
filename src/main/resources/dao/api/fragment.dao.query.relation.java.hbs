@@ -6,7 +6,7 @@
  * @param parameter {@link {{ relationParameterType relation }} } query parameters
  * @return query result of referenced instances of derived relation
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ className relation.relationParameterType }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ dtoFqName relation.relationParameterType }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.

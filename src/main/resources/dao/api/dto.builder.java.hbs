@@ -1,5 +1,3 @@
-{{ setPrefix sdkPrefix ~}}
-{{ setGenerateOptionalTypes generateOptionalTypes ~}}
 package {{ dtoPackageName self }};
 
 {{# if self.hasDocumentation }}
@@ -8,7 +6,7 @@ package {{ dtoPackageName self }};
  */
 {{/ if  }}
 
-interface {{ className self }}Builder {
+public interface {{ className self }}Builder {
     /**
      * Sets the __identifier of a(n) {{ className self }}Builder instance and the returns the updated builder instance.
      *
@@ -24,7 +22,7 @@ interface {{ className self }}Builder {
      * @param The {{ attribute.name }} of the {@link {{ className self }} } to be set
      * @return {{ className self }}Builder
      */
-    {{ className self }}Builder with{{ attribute.name.firstToUpperCase }}({{ attributeTargetType attribute }} {{ attribute.name.firstToLowerCase }});
+    {{ className self }}Builder with{{ attribute.name.firstToUpperCase }}({{ attributeTargetType attribute }} {{ namedElementVariableName attribute }});
 {{/ each }}
 
     /**

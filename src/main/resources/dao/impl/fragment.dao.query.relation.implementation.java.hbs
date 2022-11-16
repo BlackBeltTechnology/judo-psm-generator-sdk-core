@@ -1,0 +1,47 @@
+{{# if relation.isParametrized }}
+/**
+ * {@inheritdoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ dtoFqName relation.relationParameterType }} parameter) {
+    return null;
+}
+
+/**
+ * {@inheritdoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{ dtoFqName relation.relationParameterType }} parameter) {
+    return null;
+}
+
+
+/**
+ * {@inheritdoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+    return null;
+}
+
+/**
+ * {@inheritdoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ relationQueryCustomizerFqName relation }} object) {
+    return null;
+}
+
+{{ else }}
+
+/**
+ * {@inheritdoc}
+ */
+public {{ queryCustomizerFqName self }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+    return null;
+}
+
+/**
+ * {@inheritdoc}
+ */
+public {{ queryCustomizerFqName self }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+    return null;
+}
+
+{{/ if }}
