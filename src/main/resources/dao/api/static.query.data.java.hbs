@@ -15,7 +15,7 @@ public interface {{ staticQueryDataName self }} {
     * @param parameter query parameter
     * @return query customizer result
     */
-    {{{ primitiveDataType self.staticDataPrimitiveType }}} execute({{ className self.staticDataParameterType }} parameter);
+    {{{ primitiveDataType self.staticDataPrimitiveType }}} execute({{ dtoFqName self.staticDataParameterType }} parameter);
 
 {{ else }}
     /**

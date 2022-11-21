@@ -2,9 +2,6 @@ package hu.blackbelt.judo.psm.generator.sdk.core;
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
-import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
-import hu.blackbelt.judo.meta.psm.data.Relation;
-import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
@@ -25,7 +22,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.NamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.QueryCustomizerHelper.queryCustomizerName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isDerived;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isParametrizedRelation;
-import static hu.blackbelt.judo.psm.generator.sdk.core.TransferObjectTypeHelper.*;
+import static hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper.*;
 
 
 @Log
@@ -71,6 +68,13 @@ public class PsmModelHelper {
                 .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
                 .filter(r -> isDao((TransferObjectType) r.eContainer()))
                 .filter(r -> isParametrizedRelation(r))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allTransferRelationForQueryImpl(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectRelation()
+                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
+                .filter(r -> isDao((TransferObjectType) r.eContainer()))
                 .collect(Collectors.toList());
     }
 
@@ -204,25 +208,11 @@ public class PsmModelHelper {
         return packageName.replaceAll("\\.", "/");
     }
 
-    public static Boolean hasDocumentation(NamespaceElement namespaceElement) {
+    public static boolean hasDocumentation(NamespaceElement namespaceElement) {
         return namespaceElement.getDocumentation() != null &&
                 namespaceElement.getDocumentation().trim().length() > 0;
     }
 
-    public static String relationTargetBareType(TransferObjectRelation transferObjectRelation) {
-        return dtoFqName(transferObjectRelation.getTarget());
-    }
-
-
-    public static String relationTargetType(TransferObjectRelation transferObjectRelation) {
-        String relatedType = relationTargetBareType(transferObjectRelation);
-        if (transferObjectRelation.isCollection()) {
-            relatedType = "java.util.List<" + relatedType + ">";
-        } else if (StoredVariableHelper.isGenerateOptionalTypes() &&  !transferObjectRelation.isRequired()) {
-            relatedType = "java.util.Optional<" + relatedType + ">";
-        }
-        return relatedType;
-    }
 
     public static String staticNavigationTargetType(StaticNavigation staticNavigation) {
         String relatedType = dtoFqName((staticNavigation.getGetterExpression().getParameterType()));
@@ -281,23 +271,21 @@ public class PsmModelHelper {
         return "java.lang.Object";
     }
 
-    public static Boolean isParametrizedStaticNavigation(StaticNavigation staticNavigation) {
+    public static boolean isParametrizedStaticNavigation(StaticNavigation staticNavigation) {
         return staticNavigation.getGetterExpression().getParameterType() != null;
     }
 
-    public static Boolean isParametrizedStaticData(StaticData staticData) {
+    public static boolean isParametrizedStaticData(StaticData staticData) {
         return staticData.getGetterExpression().getParameterType() != null;
     }
 
-    public static Boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {
+    public static boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {
         if (isParametrizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
                     .getGetterExpression().getParameterType();
             return parameterType.getAttributes().size() == 0;
         } else {
-            throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
-                    + fqName(((TransferObjectType) transferObjectRelation.eContainer()).getNamespace(), PsmUtils.NAMESPACE_SEPARATOR, false)
-                    + PsmUtils.NAMESPACE_SEPARATOR + transferObjectRelation.getName());
+            return true;
         }
     }
 

@@ -12,7 +12,7 @@ public class InitializerHelper {
 
     public static List<TransferObjectType> allInitializerTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(TransferObjectTypeHelper::isInitializer)
+                .filter(ObjectTypeHelper::isInitializer)
                 .collect(Collectors.toList());
     }
 }

@@ -13,25 +13,25 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.NamespaceHelper.safeName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.transferRelationsForQuery;
 
-public class TransferObjectTypeHelper {
+public class ObjectTypeHelper {
 
     public static List<TransferObjectType> allMappedTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceMappedTransferObjectType().collect(Collectors.toList());
     }
 
-    public static Boolean isActorType(TransferObjectType transferObjectType) {
+    public static boolean isActorType(TransferObjectType transferObjectType) {
         return transferObjectType.getActorType() != null;
     }
 
-    public static Boolean isOptional(TransferObjectType transferObjectType) {
+    public static boolean isOptional(TransferObjectType transferObjectType) {
         return transferObjectType.isOptional();
     }
 
-    public static Boolean isQueryCustomizer(TransferObjectType transferObjectType) {
+    public static boolean isQueryCustomizer(TransferObjectType transferObjectType) {
         return transferObjectType.isQueryCustomizer();
     }
 
-    public static Boolean isMetadataType(TransferObjectType transferObjectType) {
+    public static boolean isMetadataType(TransferObjectType transferObjectType) {
         Model model = getSpecifiedContainer(transferObjectType, Model.class);
         return modelWrapper(model)
                 .getStreamOfPsmServiceTransferOperation()
@@ -44,7 +44,7 @@ public class TransferObjectTypeHelper {
                 );
     }
 
-    public static Boolean isGetRangeInputType(TransferObjectType transferObjectType) {
+    public static boolean isGetRangeInputType(TransferObjectType transferObjectType) {
         Model model = getSpecifiedContainer(transferObjectType, Model.class);
         return modelWrapper(model)
                 .getStreamOfPsmServiceTransferOperation()
@@ -56,7 +56,7 @@ public class TransferObjectTypeHelper {
                 );
     }
 
-    public static Boolean isDao(TransferObjectType transferObjectType) {
+    public static boolean isDao(TransferObjectType transferObjectType) {
         return !isOptional(transferObjectType)
                 //&& !isActorType(transferObjectType)
                 && !(transferObjectType instanceof AbstractActorType)
@@ -66,7 +66,7 @@ public class TransferObjectTypeHelper {
                 && !isGetRangeInputType(transferObjectType);
     }
 
-    public static Boolean isInitializer(TransferObjectType transferObjectType) {
+    public static boolean isInitializer(TransferObjectType transferObjectType) {
         return !isOptional(transferObjectType)
                 //&& !isActorType(transferObjectType)
                 && !(transferObjectType instanceof AbstractActorType)
@@ -76,7 +76,7 @@ public class TransferObjectTypeHelper {
                 && !isGetRangeInputType(transferObjectType));
     }
 
-    public static Boolean isFaultType(TransferObjectType transferObjectType) {
+    public static boolean isFaultType(TransferObjectType transferObjectType) {
         Model model = getSpecifiedContainer(transferObjectType, Model.class);
         return modelWrapper(model)
                 .getStreamOfPsmServiceTransferOperation()
@@ -85,11 +85,11 @@ public class TransferObjectTypeHelper {
                 );
     }
 
-    public static Boolean isMapped(TransferObjectType transferObjectType) {
+    public static boolean isMapped(TransferObjectType transferObjectType) {
         return  (transferObjectType instanceof MappedTransferObjectType);
     }
 
-    public static Boolean hasOperation(TransferObjectType transferObjectType) {
+    public static boolean hasOperation(TransferObjectType transferObjectType) {
         return transferObjectType.getOperations().size() > 0;
     }
 
@@ -97,7 +97,7 @@ public class TransferObjectTypeHelper {
         return StringUtils.capitalize(safeName(transferObjectType.getName()));
     }
 
-    public static Boolean hasAttribute(TransferObjectType transferObjectType) {
+    public static boolean hasAttribute(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().size() > 0;
     }
 

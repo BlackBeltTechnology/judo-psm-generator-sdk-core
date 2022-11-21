@@ -3,9 +3,7 @@ package {{ relationQueryCustomizerPackageName self }};
 /**
  * Query customizer for relation {{ relation.name }}.
  */
-public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomizerName self.container }} {
-
-    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizer=self.container }}
+public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.target }} {
 
 {{# unless self.isParameterTypeEmpty }}
     /**
@@ -17,28 +15,24 @@ public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomiz
     {{{ relationTargetType self }}} execute({{ dtoFqName self.relationParameterType }} parameter);
 
     /**
-    * Count instances defined by query customizer.
-    *
-    * @param parameter query parameter
-    * @return query result
-    */
+     * Count instances defined by query customizer.
+     *
+     * @param parameter query parameter
+     * @return query result
+     */
     long count({{ dtoFqName self.relationParameterType }} parameter);
-{{ else }}
+{{/ unless }}
     /**
-    * Query instances defined by query customizer.
-    *
-    * @return query result
-    */
+     * Query instances defined by query customizer.
+     *
+     * @return query result
+     */
     {{{ relationTargetType self }}} execute();
 
     /**
-    * Count instances defined by query customizer.
-    *
-    * @return query result
-    */
+     * Count instances defined by query customizer.
+     *
+     * @return query result
+     */
     long count();
-
-{{/ unless }}
-
-
 }

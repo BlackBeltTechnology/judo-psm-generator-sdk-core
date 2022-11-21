@@ -11,7 +11,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.modelWrapp
 public class FaultHelper {
     public static List<TransferObjectType> allFaultTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(TransferObjectTypeHelper::isDao)
+                .filter(ObjectTypeHelper::isDao)
                 .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() == null).count() > 0)
                 .collect(Collectors.toList());
     }

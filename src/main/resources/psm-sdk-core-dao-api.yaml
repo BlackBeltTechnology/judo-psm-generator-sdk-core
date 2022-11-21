@@ -42,13 +42,13 @@
   templateName: dao/api/querycustomizer.relation.java.hbs
   factoryExpression: "#allTransferRelationForQuery(#model)"
 
-#- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #staticQueryNavigationName(#self) + '.java'"
-#  templateName: dao/api/static.query.navigation.java.hbs
-#  factoryExpression: "#allStaticNavigation(#model)"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #staticQueryNavigationName(#self) + '.java'"
+  templateName: dao/api/static.query.navigation.java.hbs
+  factoryExpression: "#allStaticNavigation(#model)"
 
-#- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #staticQueryDataName(#self) + '.java'"
-#  templateName: dao/api/static.query.data.java.hbs
-#  factoryExpression: "#allStaticData(#model)"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #staticQueryDataName(#self) + '.java'"
+  templateName: dao/api/static.query.data.java.hbs
+  factoryExpression: "#allStaticData(#model)"
 
 - pathExpression: "#setApiPrefix(#apiPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Initializer.java'"
   templateName: dao/api/initializer.java.hbs
@@ -58,7 +58,10 @@
   templateName: dao/impl/dao.implementation.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
-- pathExpression: "#setApiPrefix(#apiPrefix) + #setImplPrefix(#implPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #queryCustomizerName(#self) + 'Impl.java'"
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setImplPrefix(#implPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementImplParentPath(#self) + '/' + #queryCustomizerName(#self) + 'Impl.java'"
   templateName: dao/impl/querycustomizer.implementation.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setImplPrefix(#implPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementImplParentPath(#self.eContainer()) + '/' + #relationQueryCustomizerName(#self) + 'Impl.java'"
+  templateName: dao/impl/querycustomizer.relation.implementation.java.hbs
+  factoryExpression: "#allTransferRelationForQueryImpl(#model)"

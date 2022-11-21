@@ -15,7 +15,7 @@ public interface {{ staticQueryNavigationName self }} {
     * @param parameter query parameter
     * @return query customizer result
     */
-    {{{ queryCustomizerFqName self.staticNavigationTransferObjectType }}} query({{ className self.staticNavigationParameterType }} parameter);
+    {{{ queryCustomizerFqName self.staticNavigationTransferObjectType }}} query({{ dtoFqName self.staticNavigationParameterType }} parameter);
 
 {{ else }}
     /**

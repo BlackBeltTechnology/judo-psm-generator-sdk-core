@@ -375,7 +375,7 @@
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.InitializerHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.QueryCustomizerHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.TransferObjectTypeHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.OperationHelper</helper>
                                 </helpers>
                                 <valueResolvers>

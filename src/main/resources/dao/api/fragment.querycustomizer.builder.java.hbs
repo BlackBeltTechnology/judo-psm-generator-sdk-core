@@ -6,7 +6,7 @@
  * @param filter filter criteria
  * @return query customizer (builder)
  */
-{{ queryCustomizerName queryCustomizer }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterType attribute }} filter);
+{{ queryCustomizerFqName queryCustomizer }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterType attribute }} filter);
     {{/if}}
 {{/ each }}
 
@@ -16,7 +16,7 @@
  * @param customFilter custom filter criteria
  * @return query customizer (builder)
  */
-{{ queryCustomizerName queryCustomizer }} filterBy(java.lang.String customFilter);
+{{ queryCustomizerFqName queryCustomizer }} filterBy(java.lang.String customFilter);
 
 {{# if queryCustomizer.hasAttribute }}
 /**
@@ -25,7 +25,7 @@
  * @param attribute order by attribute (ascending)
  * @return query customizer (builder)
  */
-{{ queryCustomizerName queryCustomizer }} orderBy({{ className queryCustomizer }}Attribute attribute);
+{{ queryCustomizerFqName queryCustomizer }} orderBy({{ dtoFqName queryCustomizer }}Attribute attribute);
 
 /**
  * Order results.
@@ -33,7 +33,7 @@
  * @param attribute order by attribute (descending)
  * @return query customizer (builder)
  */
-{{ queryCustomizerName queryCustomizer }} orderByDescending({{ className queryCustomizer }}Attribute attribute);
+{{ queryCustomizerFqName queryCustomizer }} orderByDescending({{ dtoFqName queryCustomizer }}Attribute attribute);
 
 {{/ if }}
 
@@ -43,7 +43,7 @@
  * @param mask used to define which features are returned by query.
  * @return query customizer (builder)
  */
-{{ queryCustomizerName queryCustomizer }} maskedBy({{ className queryCustomizer }}Mask mask);
+{{ queryCustomizerFqName queryCustomizer }} maskedBy({{ dtoFqName queryCustomizer }}Mask mask);
 
 /**
  * Limit result set.
@@ -51,7 +51,7 @@
  * @param limit maximum number of result data
  * @return query customizer (builder)
  */
-{{ queryCustomizerName queryCustomizer }} limit(int limit);
+{{ queryCustomizerFqName queryCustomizer }} limit(int limit);
 
 /**
  * Offset result set.
@@ -59,4 +59,4 @@
  * @param offset of result data
  * @return query customizer (builder)
  */
-{{ queryCustomizerName queryCustomizer }} offset(int offset);
+{{ queryCustomizerFqName queryCustomizer }} offset(int offset);

@@ -12,7 +12,7 @@ public class DaoHelper {
 
     public static List<TransferObjectType> allDaoTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(TransferObjectTypeHelper::isDao)
+                .filter(ObjectTypeHelper::isDao)
                 .collect(Collectors.toList());
     }
 

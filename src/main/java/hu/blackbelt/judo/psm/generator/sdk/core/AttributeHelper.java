@@ -17,7 +17,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.modelWrapp
 public class AttributeHelper {
     public static List<TransferObjectType> allAttributeTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(TransferObjectTypeHelper::isDao)
+                .filter(ObjectTypeHelper::isDao)
                 .filter(t -> t.getAttributes().size() > 0)
                 .collect(Collectors.toList());
     }
@@ -42,7 +42,7 @@ public class AttributeHelper {
         }
     }
 
-    public static Boolean hasFilterType(TransferAttribute transferAttribute) {
+    public static boolean hasFilterType(TransferAttribute transferAttribute) {
         return attributeFilterType(transferAttribute) != null;
     }
 
@@ -58,7 +58,7 @@ public class AttributeHelper {
         }
     }
 
-    public static Boolean isParametrizedAttribute(TransferAttribute transferAttribute) {
+    public static boolean isParametrizedAttribute(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getGetterExpression().getParameterType() != null;

@@ -16,23 +16,23 @@ import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.NamespaceHelper.safeName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.*;
-import static hu.blackbelt.judo.psm.generator.sdk.core.TransferObjectTypeHelper.className;
+import static hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper.className;
 
 public class OperationHelper {
 
-    public static Boolean hasReuturn(TransferOperation transferOperation) {
+    public static boolean hasReuturn(TransferOperation transferOperation) {
         return transferOperation.getOutput() != null;
     }
 
-    public static Boolean isBoundOperation(TransferOperation transferOperation) {
+    public static boolean isBoundOperation(TransferOperation transferOperation) {
         return transferOperation instanceof BoundTransferOperation;
     }
 
-    public static Boolean hasParam(TransferOperation transferOperation) {
+    public static boolean hasParam(TransferOperation transferOperation) {
         return transferOperation.getInput() != null;
     }
 
-    public static Boolean hasFaults(TransferOperation transferOperation) {
+    public static boolean hasFaults(TransferOperation transferOperation) {
         return transferOperation.getFaults().size() > 0;
     }
 
@@ -46,7 +46,7 @@ public class OperationHelper {
 
     public static List<TransferObjectType> allOperationTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(TransferObjectTypeHelper::isDao)
+                .filter(ObjectTypeHelper::isDao)
                 .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() == null).count() > 0)
                 .collect(Collectors.toList());
     }
