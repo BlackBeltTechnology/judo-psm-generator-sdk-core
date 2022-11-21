@@ -92,7 +92,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
      * {@inheritdoc}
      */
     public {{ queryCustomizerFqName self }} query() {
-        return null;
+        return new {{ queryCustomizerName self }}Impl (asmUtils, dao, payloadValidator);
     }
 {{/ if }}
 

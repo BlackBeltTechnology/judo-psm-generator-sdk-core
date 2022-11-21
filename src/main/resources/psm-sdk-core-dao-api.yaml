@@ -58,3 +58,7 @@
   templateName: dao/impl/dao.implementation.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
+- pathExpression: "#setApiPrefix(#apiPrefix) + #setImplPrefix(#implPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementApiParentPath(#self) + '/' + #queryCustomizerName(#self) + 'Impl.java'"
+  templateName: dao/impl/querycustomizer.implementation.java.hbs
+  factoryExpression: "#allDaoTransferObjectType(#model)"
+
