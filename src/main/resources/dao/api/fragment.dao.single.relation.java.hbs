@@ -1,20 +1,20 @@
 /**
-* Get a(n) {@link {{{ relationTargetType relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+* Get a(n) {@link {{{ relationTargetTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
-* @param object the {@link {{ className self }} } instance that the {@link  {{{ relationTargetType relation }}} } instance is linked to
-* @return {@link  {{{ relationTargetType relation }}} } instance
+* @param object the {@link {{ className self }} } instance that the {@link  {{{ relationTargetTypeDefinition relation }}} } instance is linked to
+* @return {@link  {{{ relationTargetTypeDefinition relation }}} } instance
 */
-{{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}({{ className self }} object);
+{{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}({{ className self }} object);
 
 {{# if relation.isCreateAllowed }}
 /**
-* Creates a(n) {@link  {{{ relationTargetType relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+* Creates a(n) {@link  {{{ relationTargetTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
 * @param object the {@link {{ className self }} } that the new instance will be linked to
-* @param relatedObject the {@link {{{ relationTargetType relation }}} } instance to create
-* @return created {@link  {{{ relationTargetType relation }}} } instance
+* @param relatedObject the {@link {{{ relationTargetTypeDefinition relation }}} } instance to create
+* @return created {@link  {{{ relationTargetTypeDefinition relation }}} } instance
 */
-{{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObject);
+{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject);
 {{/if}}
 
 {{# if relation.isSetAllowed }}
@@ -22,9 +22,9 @@
 * Sets {{ relation.name.firstToUpperCase }} reference of a(n) {@link {{ className self }} } instance.
 *
 * @param object  the {@link {{ className self }} } instance
-* @param relatedObject  {@link  {{{ relationTargetType relation }}} } instance to be linked to the {@link {{ className self }} } instance
+* @param relatedObject  {@link  {{{ relationTargetTypeDefinition relation }}} } instance to be linked to the {@link {{ className self }} } instance
 */
-void set{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetType relation }}} relatedObject);
+void set{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject);
 {{/if}}
 
 {{# if relation.isUnsetAllowed }}

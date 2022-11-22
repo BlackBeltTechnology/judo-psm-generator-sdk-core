@@ -1,0 +1,10 @@
+package {{ staticQueryNavigationPackageName self }};
+
+public interface {{ staticQueryNavigationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.staticNavigationTransferObjectType }} {
+
+    {{# if self.isParametrizedStaticNavigation }}
+    public java.util.List<{{ dtoFqName self.staticNavigationTransferObjectType }}> execute({{ dtoFqName self.staticNavigationParameterType }} parameter);
+
+    public long count({{ dtoFqName self.staticNavigationTransferObjectType }} parameter);
+    {{/ if }}
+}

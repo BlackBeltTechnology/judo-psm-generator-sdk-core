@@ -1,54 +1,66 @@
 package hu.blackbelt.judo.psm.generator.sdk.core;
 
+import com.github.jknack.handlebars.ValueResolver;
+import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
 import hu.blackbelt.judo.meta.psm.data.Relation;
 import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
-import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
+import java.util.*;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.dtoFqName;
-import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.modelWrapper;
+import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper.isMapped;
 
-public class RelationHelper {
-    public static List<TransferObjectType> allRelationTransferObjectType(Model model) {
-        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(ObjectTypeHelper::isDao)
-                .filter(t -> t.getRelations().size() > 0)
-                .collect(Collectors.toList());
+public class RelationHelper implements ValueResolver {
+
+
+    @Override
+    public Object resolve(Object context, String name) {
+        if (context instanceof TransferObjectRelation) {
+            TransferObjectRelation transferObjectRelation = (TransferObjectRelation) context;
+            if ("container".equals(name)) {
+                return transferObjectRelation.eContainer();
+            } else if ("associationEnd".equals(name)) {
+                return associationEnd(transferObjectRelation);
+            } else if ("opposite".equals(name)) {
+                return opposite(transferObjectRelation);
+            } else if ("isCreateAllowed".equals(name)) {
+                return isCreateAllowed(transferObjectRelation);
+            } else if ("isSetAllowed".equals(name)) {
+                return isSetAllowed(transferObjectRelation);
+            } else if ("isUnsetAllowed".equals(name)) {
+                return isUnsetAllowed(transferObjectRelation);
+            } else if ("isAddAllowed".equals(name)) {
+                return isAddAllowed(transferObjectRelation);
+            } else if ("isRemoveAllowed".equals(name)) {
+                return isRemoveAllowed(transferObjectRelation);
+            } else if ("isDerived".equals(name)) {
+                return isDerived(transferObjectRelation);
+            } else if ("isParametrizedRelation".equals(name)) {
+                return isParametrizedRelation(transferObjectRelation);
+            } else if ("isRelationOptionalType".equals(name)) {
+                return isRelationOptionalType(transferObjectRelation);
+            } else if ("isParameterTypeEmpty".equals(name)) {
+                return isParameterTypeEmpty(transferObjectRelation);
+            } else if ("relationParameterType".equals(name)) {
+                return relationParameterType(transferObjectRelation);
+            }
+        }
+        return UNRESOLVED;
     }
 
-    public static List<TransferObjectRelation> transferRelationsForQuery(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream()
-                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
-                .collect(Collectors.toList());
+    @Override
+    public Object resolve(final Object context) {
+        return UNRESOLVED;
     }
 
-    public static List<TransferObjectRelation> allEmbeddedRelation(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream()
-                .filter(r -> r.isEmbedded()
-                        && !isParametrizedRelation(r))
-                .collect(Collectors.toList());
+    @Override
+    public Set<Map.Entry<String, Object>> propertySet(Object context) {
+        return new HashSet<>();
     }
 
-    public static List<TransferObjectRelation> allEmbeddedMappedRelation(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream()
-                .filter(r -> r.isEmbedded()
-                        && !isParametrizedRelation(r)
-                        && isMapped(r.getTarget()))
-                .collect(Collectors.toList());
-    }
-
-    public static List<TransferObjectRelation> allParametrizedRelation(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream()
-                .filter(r -> isParametrizedRelation(r))
-                .collect(Collectors.toList());
-    }
 
     public static Optional<AssociationEnd> associationEnd(TransferObjectRelation transferObjectRelation) {
         if (transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof AssociationEnd) {
@@ -154,32 +166,31 @@ public class RelationHelper {
                 && ((ReferenceAccessor) transferObjectRelation.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
-    public static String relationTargetBareType(TransferObjectRelation transferObjectRelation) {
-        return dtoFqName(transferObjectRelation.getTarget());
-    }
-
     public static boolean isRelationOptionalType(TransferObjectRelation transferObjectRelation) {
         return StoredVariableHelper.isGenerateOptionalTypes() && !transferObjectRelation.isRequired();
     }
 
-    public static String relationTargetType(TransferObjectRelation transferObjectRelation) {
-        String relatedType = relationTargetBareType(transferObjectRelation);
-        if (transferObjectRelation.isCollection()) {
-            relatedType = "java.util.List<" + relatedType + ">";
-        } else if (isRelationOptionalType(transferObjectRelation)) {
-            relatedType = "java.util.Optional<" + relatedType + ">";
+    public static boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {
+        if (isParametrizedRelation(transferObjectRelation)) {
+            TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
+                    .getGetterExpression().getParameterType();
+            return parameterType.getAttributes().size() == 0;
+        } else {
+            return true;
         }
-        return relatedType;
     }
 
-    public static String relationTargetEmptyReturn(TransferObjectRelation transferObjectRelation) {
-        String relatedType = "null";
-        if (transferObjectRelation.isCollection()) {
-            relatedType = "new java.util.ArrayList()";
-        } else if (isRelationOptionalType(transferObjectRelation)) {
-            relatedType = "java.util.Optional.empty()";
+    public static TransferObjectType relationParameterType(TransferObjectRelation transferObjectRelation) {
+        if (isParametrizedRelation(transferObjectRelation)) {
+            TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
+                    .getGetterExpression().getParameterType();
+            return parameterType;
+        } else {
+            throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
+                    + fqName(((TransferObjectType) transferObjectRelation.eContainer()).getNamespace(), PsmUtils.NAMESPACE_SEPARATOR, false)
+                    + PsmUtils.NAMESPACE_SEPARATOR + transferObjectRelation.getName());
         }
-        return relatedType;
     }
+
 
 }

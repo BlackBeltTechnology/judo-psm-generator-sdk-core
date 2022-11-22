@@ -1,0 +1,29 @@
+package {{ namedElementImplPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+
+public class {{ staticQueryNavigationName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ staticQueryNavigationFqName self }} {
+
+    private final static String FQ_NAME = "{{ namedElementAsmName self }}";
+
+{{# if self.isParametrizedStaticNavigation }}
+    /**
+     * {@inheritdoc}
+     */
+    public {{ staticQueryNavigationQueryCustomizerFqName self }} query({{ dtoFqName self.staticNavigationParameterType }} parameter) {
+        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerName self }}Impl (asmUtils, dao, payloadValidator, parameter);
+    }
+
+{{ else }}
+    /**
+     * {@inheritdoc}
+     */
+    public {{ staticQueryNavigationQueryCustomizerFqName self }} query() {
+        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerName self }}Impl (asmUtils, dao, payloadValidator);
+    }
+{{/ if }}
+}

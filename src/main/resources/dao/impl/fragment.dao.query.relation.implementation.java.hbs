@@ -34,14 +34,14 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 /**
  * {@inheritdoc}
  */
-public {{ namedElementApiPackageName relation.target }}.{{ queryCustomizerName relation.target }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
     return new {{ relationQueryCustomizerName relation }}Impl(asmUtils, dao, payloadValidator, id);
 }
 
 /**
  * {@inheritdoc}
  */
-public {{ namedElementApiPackageName relation.target }}.{{ queryCustomizerName relation.target }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
     return new {{ relationQueryCustomizerName relation }}Impl(asmUtils, dao, payloadValidator, object.get__identifier());
 }
     {{/ if }}

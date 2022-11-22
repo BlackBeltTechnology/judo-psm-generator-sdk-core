@@ -8,14 +8,14 @@ package {{ staticQueryDataPackageName self }};
 
 public interface {{ staticQueryDataName self }} {
 
-{{# if self.hasParam }}
+{{# if self.isParametrizedStaticData }}
     /**
     * Create query customizer instance for query.
     *
     * @param parameter query parameter
     * @return query customizer result
     */
-    {{{ primitiveDataType self.staticDataPrimitiveType }}} execute({{ dtoFqName self.staticDataParameterType }} parameter);
+    {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ dtoFqName self.staticDataParameterType }} parameter);
 
 {{ else }}
     /**
@@ -23,7 +23,7 @@ public interface {{ staticQueryDataName self }} {
     *
     * @return query result
     */
-    {{{ primitiveDataType self.staticDataPrimitiveType }}} execute();
+    {{{ primitiveDataTypeDefinition self.staticDataType }}} execute();
 
 {{/ if }}
 }

@@ -3,7 +3,9 @@ package {{ namedElementImplPackageName self.container }};
 /**
 * Query customizer implementation for relation {{ self.name }}.
 */
-public class {{ relationQueryCustomizerName self }}Impl extends {{ namedElementImplPackageName self.target }}.{{ queryCustomizerName self.target }}Impl implements {{# if self.isParametrized }}{{ relationQueryCustomizerFqName self }}{{ else }}{{ namedElementApiPackageName self.target }}.{{ queryCustomizerName self.target }}{{/ if }} {
+public class {{ relationQueryCustomizerName self }}Impl extends {{ namedElementImplPackageName self.target }}.{{ queryCustomizerName self.target }}Impl
+implements
+{{ queryCustomizerFqName self.target }} {
     {{# unless self.isParameterTypeEmpty }}
     private {{ dtoFqName self.relationParameterType }} parameter = null;
     {{/ unless }}
@@ -31,7 +33,7 @@ public class {{ relationQueryCustomizerName self }}Impl extends {{ namedElementI
     /**
      * {@inheritdoc}
      */
-    public {{{ relationTargetType self }}} execute({{# unless self.isParameterTypeEmpty }}{{ dtoFqName self.relationParameterType }} parameter{{/ unless }}) {
+    public {{{ relationTargetTypeDefinition self }}} execute({{# unless self.isParameterTypeEmpty }}{{ dtoFqName self.relationParameterType }} parameter{{/ unless }}) {
         {{# unless self.isParameterTypeEmpty }}
         {{ dtoFqName self.relationParameterType }} effectiveParams = parameter;
         if (effectiveParams == null) {
@@ -58,7 +60,7 @@ public class {{ relationQueryCustomizerName self }}Impl extends {{ namedElementI
             {{/ unless }}
             .build())
             .stream()
-            .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareType self }}.class, payload))
+            .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareTypeDefinition self }}.class, payload))
             .collect(java.util.stream.Collectors.toList()));
     }
 
@@ -87,7 +89,7 @@ public class {{ relationQueryCustomizerName self }}Impl extends {{ namedElementI
     /**
      * {@inheritdoc}
      */
-    public {{{ relationTargetType self }}} execute() {
+    public {{{ relationTargetTypeDefinition self }}} execute() {
       return this.execute(null);
     }
 

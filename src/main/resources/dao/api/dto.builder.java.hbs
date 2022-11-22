@@ -22,7 +22,7 @@ public interface {{ className self }}Builder {
      * @param The {{ attribute.name }} of the {@link {{ className self }} } to be set
      * @return {{ className self }}Builder
      */
-    {{ className self }}Builder with{{ attribute.name.firstToUpperCase }}({{ attributeTargetType attribute }} {{ namedElementVariableName attribute }});
+    {{ className self }}Builder with{{ attribute.name.firstToUpperCase }}({{ attributeTargetTypeDefinition attribute }} {{ namedElementVariableName attribute }});
 {{/ each }}
 
     /**

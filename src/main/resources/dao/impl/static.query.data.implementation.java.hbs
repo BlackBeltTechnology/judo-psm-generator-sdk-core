@@ -1,0 +1,30 @@
+package {{ namedElementImplPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+* {{ self.documentation.decorateWithAsterisks }}
+*/
+{{/ if  }}
+
+public class {{ staticQueryDataName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ staticQueryDataFqName self }} {
+
+    private final static String FQ_NAME = "{{ namedElementAsmName self }}";
+
+{{# if self.isParametrizedStaticData }}
+    /**
+     * {@inheritdoc}
+     */
+    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ dtoFqName self.staticDataParameterType }} parameter) {
+        return null;
+    }
+
+{{ else }}
+    /**
+     * {@inheritdoc}
+     */
+    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute() {
+        return null;
+    }
+
+{{/ if }}
+}

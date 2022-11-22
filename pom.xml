@@ -361,26 +361,20 @@
                                     <uri>${basedir}/src/main/resources</uri>
                                 </uris>
                                 <helpers>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.ModelHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.StoredVariableHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.StringHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.NamespaceHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.ApiHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.ImplHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.JavaApiHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.JavaImplHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.AttributeHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.DaoHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.DtoHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.EnumHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.FaultHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.InitializerHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.QueryCustomizerHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.OperationHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.StaticNavigationHelper</helper>
+                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.StaticDataHelper</helper>
                                 </helpers>
-                                <valueResolvers>
-                                    <valueResolver>hu.blackbelt.judo.psm.generator.sdk.core.PsmSdkValueResolver</valueResolver>
-                                </valueResolvers>
 
                                 <type>psm-sdk-core-dao-api</type>
                                 <templateParameters>

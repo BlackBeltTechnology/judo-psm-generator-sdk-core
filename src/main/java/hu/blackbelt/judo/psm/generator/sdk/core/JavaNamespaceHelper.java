@@ -1,15 +1,43 @@
 package hu.blackbelt.judo.psm.generator.sdk.core;
 
+import com.github.jknack.handlebars.ValueResolver;
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.namespace.Package;
 
-import java.util.Arrays;
-import java.util.Optional;
+import java.util.*;
 
-public class NamespaceHelper {
+public class JavaNamespaceHelper implements ValueResolver {
 
+    @Override
+    public Object resolve(Object context, String name) {
+        if (context instanceof NamedElement) {
+            NamedElement namedElement = (NamedElement) context;
+            if ("namedElementPackageName".equals(name)) {
+                return namedElementPackageName(namedElement);
+            } else if ("namedElementParentPath".equals(name)) {
+                return namedElementParentPath(namedElement);
+            } else if ("namedElementLogicalName".equals(name)) {
+                return namedElementLogicalName(namedElement);
+            } else if ("namedElementAsmName".equals(name)) {
+                return namedElementAsmName(namedElement);
+            } else if ("namedElementVariableName".equals(name)) {
+                return namedElementVariableName(namedElement);
+            }
+        }
+        return UNRESOLVED;
+    }
+
+    @Override
+    public Object resolve(final Object context) {
+        return UNRESOLVED;
+    }
+
+    @Override
+    public Set<Map.Entry<String, Object>> propertySet(Object context) {
+        return new HashSet<>();
+    }
     public static String safeName(String str) {
         if (Arrays.asList(
                 "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char",

@@ -1,16 +1,16 @@
 /**
  * {@inheritdoc}
  */
-public {{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+public {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
     org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}");
     final java.util.List<hu.blackbelt.judo.dao.api.Payload> navigationResult = dao.getNavigationResultAt(object.get__identifier(), ref);
     if (navigationResult.isEmpty()) {
-        return {{ relationTargetEmptyReturn relation}};
+        return {{ relationTargetTypeEmptyReturnDefinition relation}};
     }
     {{# if relation.isRelationOptionalType }}
-    return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareType relation }}}.class, navigationResult.get(0)));
+    return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, navigationResult.get(0)));
     {{ else }}
-    return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareType relation }}}.class, navigationResult.get(0));
+    return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, navigationResult.get(0));
     {{/ if }}
 }
 
@@ -18,7 +18,7 @@ public {{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase 
 /**
  * {@inheritdoc}
  */
-public {{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObject) {
+public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject) {
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(relatedObject));
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ self.name }}");
@@ -29,7 +29,7 @@ public {{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCa
     payloadValidator.validatePayload(eReference.getEReferenceType(), payload, validationContext, true);
     {{/ if }}
     hu.blackbelt.judo.dao.api.Payload resultPayload = dao.createNavigationInstanceAt(object.get__identifier(), eReference, payload, null);
-    return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareType relation }}}.class, resultPayload);
+    return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, resultPayload);
 }
 {{/if}}
 
@@ -37,7 +37,7 @@ public {{{ relationTargetType relation }}} create{{ relation.name.firstToUpperCa
 /**
  * {@inheritdoc}
  */
-public void set{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetType relation }}} relatedObject) {
+public void set{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject) {
     dao.setReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}"), object.get__identifier(), java.util.Arrays.asList(relatedObject.get__identifier()));
 }
 {{/if}}

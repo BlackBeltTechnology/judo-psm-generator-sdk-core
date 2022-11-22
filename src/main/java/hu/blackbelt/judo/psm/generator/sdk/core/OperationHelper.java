@@ -14,9 +14,9 @@ import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.NamespaceHelper.safeName;
-import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.*;
-import static hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper.className;
+import static hu.blackbelt.judo.psm.generator.sdk.core.JavaApiHelper.*;
+import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.safeName;
+import static hu.blackbelt.judo.psm.generator.sdk.core.ModelHelper.*;
 
 public class OperationHelper {
 

@@ -8,14 +8,14 @@ package {{ staticQueryNavigationPackageName self }};
 
 public interface {{ staticQueryNavigationName self }} {
 
-{{# if self.hasParam }}
+{{# if self.isParametrizedStaticNavigation }}
     /**
     * Create query customizer instance for query.
     *
     * @param parameter query parameter
     * @return query customizer result
     */
-    {{{ queryCustomizerFqName self.staticNavigationTransferObjectType }}} query({{ dtoFqName self.staticNavigationParameterType }} parameter);
+    {{{ staticQueryNavigationQueryCustomizerName self }}} query({{ dtoFqName self.staticNavigationParameterType }} parameter);
 
 {{ else }}
     /**
@@ -23,7 +23,7 @@ public interface {{ staticQueryNavigationName self }} {
     *
     * @return query result
     */
-    {{{  queryCustomizerFqName self.staticNavigationTransferObjectType }}} query();
+    {{{  staticQueryNavigationQueryCustomizerName self }}} query();
 
 {{/ if }}
 }

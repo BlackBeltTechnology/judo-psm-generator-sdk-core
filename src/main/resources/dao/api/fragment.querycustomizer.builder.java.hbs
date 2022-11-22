@@ -6,7 +6,7 @@
  * @param filter filter criteria
  * @return query customizer (builder)
  */
-{{ queryCustomizerFqName queryCustomizer }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterType attribute }} filter);
+{{ queryCustomizerFqName queryCustomizer }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter);
     {{/if}}
 {{/ each }}
 

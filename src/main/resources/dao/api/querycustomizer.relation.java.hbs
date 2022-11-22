@@ -12,7 +12,7 @@ public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomiz
      * @param parameter query parameter
      * @return query result
      */
-    {{{ relationTargetType self }}} execute({{ dtoFqName self.relationParameterType }} parameter);
+    {{{ relationTargetTypeDefinition self }}} execute({{ dtoFqName self.relationParameterType }} parameter);
 
     /**
      * Count instances defined by query customizer.
@@ -27,7 +27,7 @@ public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomiz
      *
      * @return query result
      */
-    {{{ relationTargetType self }}} execute();
+    {{{ relationTargetTypeDefinition self }}} execute();
 
     /**
      * Count instances defined by query customizer.

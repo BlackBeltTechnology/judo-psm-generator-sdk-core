@@ -51,16 +51,16 @@ public interface {{ className self }} {
     /**
      * Get the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
-     * @return {@link {{{ relationTargetType relation }}} }
+     * @return {@link {{{ relationTargetTypeDefinition relation }}} }
      */
-    {{{ relationTargetType relation }}} get{{ relation.name.firstToUpperCase }}();
+    {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
         {{# unless relation.isDerived }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
-    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetType relation }}} {{ namedElementVariableName relation }});
+    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
         {{/ unless }}
     {{/ each }}
 
@@ -70,14 +70,14 @@ public interface {{ className self }} {
      *
      * @return The value of {{{ attribute.name }}} attribute
      */
-    {{{ attributeTargetType attribute }}} get{{ attribute.name.firstToUpperCase }}();
+    {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}();
 
     /**
      * Sets the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *
      * @param The attribute {{ attribute.name.firstToLowerCase }} to be set
      */
-    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetType attribute }}} {{ namedElementVariableName attribute }});
+    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
 
     {{/ each }}
 }

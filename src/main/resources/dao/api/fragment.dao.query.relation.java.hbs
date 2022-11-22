@@ -42,7 +42,7 @@
  * @param id of the {@link {{ className self}} } instance where the return is collection of  {@link  {{ dtoFqName relation.target }} } over {{ relation.name }} relation
  * @result filter builder for searching
  */
-{{ namedElementApiPackageName relation.target }}.{{ queryCustomizerName relation.target }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
+{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
 
 /**
  * Query {@link {{ queryCustomizerName self }} } instances by filter defined programmatically linked to a(n) {@link {{ relationQueryCustomizerName relation }} } instance by the reference {{ releation.name }}.
@@ -50,7 +50,7 @@
  * @param object is instance of the {@link {{ className self }} } where the return is collection of  {@link  {{ dtoFqName relation.target }} } over {{ relation.name }} relation
  * @result filter builder for searching
  */
-{{ namedElementApiPackageName relation.target }}.{{ queryCustomizerName relation.target }} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
+{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
     {{/ if }}
 {{ else }}
     {{# if relation.isMapped }}
@@ -76,6 +76,6 @@
  *
  * @result filter builder for searching
  */
-{{ namedElementApiPackageName relation.target }}.{{ queryCustomizerName relation.target }} query{{ relation.name.firstToUpperCase }}();
+{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}();
     {{/ if }}
 {{/ if }}

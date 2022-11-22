@@ -1,60 +1,56 @@
 package hu.blackbelt.judo.psm.generator.sdk.core;
 
-import hu.blackbelt.judo.meta.psm.PsmUtils;
+import com.github.jknack.handlebars.ValueResolver;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
-import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.*;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.NamespaceHelper.fqName;
-import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.dtoFqName;
-import static hu.blackbelt.judo.psm.generator.sdk.core.PsmModelHelper.modelWrapper;
+public class AttributeHelper implements ValueResolver {
 
-public class AttributeHelper {
-    public static List<TransferObjectType> allAttributeTransferObjectType(Model model) {
-        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(ObjectTypeHelper::isDao)
-                .filter(t -> t.getAttributes().size() > 0)
-                .collect(Collectors.toList());
+    @Override
+    public Object resolve(Object context, String name) {
+        if (context instanceof TransferAttribute) {
+            TransferAttribute transferAttribute = (TransferAttribute) context;
+            if ("hasFilterType".equals(name)) {
+                return hasFilterType(transferAttribute);
+            } else if ("allTransferObjectType".equals(name)) {
+                return isParametrizedAttribute(transferAttribute);
+            }
+        }
+        return UNRESOLVED;
     }
 
-    public static String attributeFilterType(TransferAttribute transferAttribute) {
-        if (transferAttribute.getDataType() instanceof NumericType) {
-            return "hu.blackbelt.judo.sdk.query.NumberFilter";
-        } else if (transferAttribute.getDataType() instanceof StringType) {
-            return "hu.blackbelt.judo.sdk.query.StringFilter";
-        } else if (transferAttribute.getDataType() instanceof BooleanType) {
-            return "hu.blackbelt.judo.sdk.query.BooleanFilter";
-        } else if (transferAttribute.getDataType() instanceof DateType) {
-            return "hu.blackbelt.judo.sdk.query.DateFilter";
-        } else if (transferAttribute.getDataType() instanceof TimestampType) {
-            return "hu.blackbelt.judo.sdk.query.TimestampFilter";
-        } else if (transferAttribute.getDataType() instanceof TimeType ) {
-            return "hu.blackbelt.judo.sdk.query.TimeFilter";
-        } else if (transferAttribute.getDataType() instanceof EnumerationType ) {
-            return "hu.blackbelt.judo.sdk.query.EnumerationFilter";
-        } else {
-            return null;
-        }
+    @Override
+    public Object resolve(final Object context) {
+        return UNRESOLVED;
+    }
+
+    @Override
+    public Set<Map.Entry<String, Object>> propertySet(Object context) {
+        return new HashSet<>();
     }
 
     public static boolean hasFilterType(TransferAttribute transferAttribute) {
-        return attributeFilterType(transferAttribute) != null;
-    }
-
-    public static String getAttributeParameterTypeName(TransferAttribute transferAttribute) {
-        if (isParametrizedAttribute(transferAttribute)) {
-            TransferObjectType parameterType = ((PrimitiveAccessor) transferAttribute.getBinding())
-                    .getGetterExpression().getParameterType();
-            return dtoFqName(parameterType);
+        if (transferAttribute.getDataType() instanceof NumericType) {
+            return true;
+        } else if (transferAttribute.getDataType() instanceof StringType) {
+            return true;
+        } else if (transferAttribute.getDataType() instanceof BooleanType) {
+            return true;
+        } else if (transferAttribute.getDataType() instanceof DateType) {
+            return true;
+        } else if (transferAttribute.getDataType() instanceof TimestampType) {
+            return true;
+        } else if (transferAttribute.getDataType() instanceof TimeType) {
+            return true;
+        } else if (transferAttribute.getDataType() instanceof EnumerationType) {
+            return true;
         } else {
-            throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
-                    + fqName(((TransferObjectType) transferAttribute.eContainer()).getNamespace(), PsmUtils.NAMESPACE_SEPARATOR, false) + "."
-                    + PsmUtils.NAMESPACE_SEPARATOR + transferAttribute.getName());
+            return false;
         }
     }
 
@@ -62,10 +58,6 @@ public class AttributeHelper {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getGetterExpression().getParameterType() != null;
-    }
-
-    public static List<TransferAttribute> allAttribute(TransferObjectType transferObjectType) {
-        return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
     }
 
 }
