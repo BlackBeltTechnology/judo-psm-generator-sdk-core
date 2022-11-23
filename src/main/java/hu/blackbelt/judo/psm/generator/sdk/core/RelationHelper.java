@@ -44,6 +44,8 @@ public class RelationHelper implements ValueResolver {
                 return isRelationOptionalType(transferObjectRelation);
             } else if ("isParameterTypeEmpty".equals(name)) {
                 return isParameterTypeEmpty(transferObjectRelation);
+            } else if ("hasParam".equals(name)) {
+                return !isParameterTypeEmpty(transferObjectRelation);
             } else if ("relationParameterType".equals(name)) {
                 return relationParameterType(transferObjectRelation);
             }

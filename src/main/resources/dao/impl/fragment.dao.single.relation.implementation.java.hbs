@@ -1,5 +1,5 @@
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}");
@@ -16,7 +16,7 @@ public {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstTo
 
 {{# if relation.isCreateAllowed }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject) {
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(relatedObject));
@@ -35,7 +35,7 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firs
 
 {{# if relation.isSetAllowed }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public void set{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject) {
     dao.setReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}"), object.get__identifier(), java.util.Arrays.asList(relatedObject.get__identifier()));
@@ -44,7 +44,7 @@ public void set{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName sel
 
 {{# if relation.isUnsetAllowed }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public void unset{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     dao.unsetReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}"), object.get__identifier());

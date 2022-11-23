@@ -71,12 +71,12 @@ public class OperationHelper {
         String wrapperImpl = "";
         String exchangeFunctionImpl = "";
         boolean opHasReturn = transferOperation.getOutput() != null;
-        var opIsBound = isBoundOperation(transferOperation);
+        boolean opIsBound = isBoundOperation(transferOperation);
         boolean opIsMany = opHasReturn && (transferOperation.getOutput().getCardinality().getUpper() == -1
                 || transferOperation.getOutput().getCardinality().getUpper() > 1);
 
         if (opHasParam) {
-            var inputType = namedElementFqName(transferOperation.getInput().getType());
+            String inputType = namedElementFqName(transferOperation.getInput().getType());
             map.put("InputTypeSingle", inputType);
             if (opHasParamMany) {
                 inputType = "java.util.Collection<" + inputType + ">";
@@ -85,7 +85,7 @@ public class OperationHelper {
             map.put("InputName", safeName(transferOperation.getInput().getName()));
         }
         if (opHasReturn) {
-            var returnTypeName = namedElementFqName(transferOperation.getOutput().getType());
+            String returnTypeName = namedElementFqName(transferOperation.getOutput().getType());
             map.put("ReturnTypeSingle", returnTypeName);
             if (opIsMany) {
                 returnTypeName = "java.util.Collection<" + returnTypeName + ">";
@@ -116,16 +116,17 @@ public class OperationHelper {
             exchangeVariable = "";
             exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.empty();";
         }
-        String exchangeInput;
-        if (opHasParam) {
-            if (opHasParamMany) {
-                exchangeInput = "exchange.getAsCollectionPayload(\"{InputName}\").stream().map(payload -> fromPayload({InputTypeSingle}.class, payload)).collect(java.util.stream.Collectors.toList())";
-            } else {
-                exchangeInput = "fromPayload({InputTypeSingle}.class, (java.util.Map<String, Object>) exchange.get(\"{InputName}\"))";
-            }
-        } else {
-            exchangeInput = "";
-        }
+
+//        String exchangeInput;
+//        if (opHasParam) {
+//            if (opHasParamMany) {
+//                exchangeInput = "exchange.getAsCollectionPayload(\"{InputName}\").stream().map(payload -> fromPayload({InputTypeSingle}.class, payload)).collect(java.util.stream.Collectors.toList())";
+//            } else {
+//                exchangeInput = "fromPayload({InputTypeSingle}.class, (java.util.Map<String, Object>) exchange.get(\"{InputName}\"))";
+//            }
+//        } else {
+//            exchangeInput = "";
+//        }
 
         String exchangeThis = "";
         if (opIsBound) {
@@ -133,7 +134,7 @@ public class OperationHelper {
                     "        {ThisType} _this = fromPayload({ThisType}.class, thisPayload);\n";
         }
         if (opIsBound && opHasParam) {
-            var call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.get__identifier(), \"__this\", asMap(_this), \"__entityType\", _this.get__entityType(), \"{InputName}\", asMap({InputName})));";
+            String call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.get__identifier(), \"__this\", asMap(_this), \"__entityType\", _this.get__entityType(), \"{InputName}\", asMap({InputName})));";
             if (!opHasReturn) {
                 extendedInterface = "java.util.function.BiConsumer<{ThisType}, {InputType}>";
                 extendedMethod = "void accept({ThisType} _this, {InputType} {InputName})";
@@ -155,7 +156,7 @@ public class OperationHelper {
             }
 
         } else if (opIsBound && !opHasParam) {
-            var call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.get__identifier(), \"__this\", asMap(_this), \"__entityType\", _this.get__entityType()));";
+            String call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.get__identifier(), \"__this\", asMap(_this), \"__entityType\", _this.get__entityType()));";
             if (!opHasReturn) {
                 extendedInterface = "java.util.function.Consumer<{ThisType}>";
                 extendedMethod = "void accept({ThisType} _this)";
@@ -177,7 +178,7 @@ public class OperationHelper {
             }
 
         } else if (!opIsBound && opHasParam) {
-            var call = "dispatcher.callOperation(fqName, asMap(\"{InputName}\", asMap({InputName})));";
+            String call = "dispatcher.callOperation(fqName, asMap(\"{InputName}\", asMap({InputName})));";
             if (!opHasReturn) {
                 extendedInterface = "java.util.function.Consumer<{InputType}>";
                 extendedMethod = "void accept({InputType} {InputName})";
@@ -198,7 +199,7 @@ public class OperationHelper {
                                 exchangeReturn;
             }
         } else if (!opIsBound && !opHasParam) {
-            var call = "dispatcher.callOperation(fqName, hu.blackbelt.judo.dao.api.Payload.empty());";
+            String call = "dispatcher.callOperation(fqName, hu.blackbelt.judo.dao.api.Payload.empty());";
             if (!opHasReturn) {
                 extendedInterface = "Runnable";
                 extendedMethod = "void run()";

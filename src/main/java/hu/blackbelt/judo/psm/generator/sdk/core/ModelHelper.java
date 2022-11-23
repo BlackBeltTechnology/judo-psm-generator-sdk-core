@@ -81,7 +81,8 @@ public class ModelHelper implements ValueResolver {
         return modelWrapper;
     }
 
-    public static <T> T getSpecifiedContainer(EObject object, Class<T> clazz) {
+    @SuppressWarnings("unchecked")
+    public static <T extends EObject> T getSpecifiedContainer(EObject object, Class<T> clazz) {
         EObject root = object;
         while (root.eContainer() != null) {
             if (clazz.isAssignableFrom(root.getClass())) {

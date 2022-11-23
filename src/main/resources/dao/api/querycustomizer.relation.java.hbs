@@ -12,7 +12,7 @@ package {{ relationQueryCustomizerPackageName self }};
  */
 public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.target }} {
 
-{{# unless self.isParameterTypeEmpty }}
+{{# if self.hasParam }}
     /**
      * Query instances defined by query customizer.
      *
@@ -28,7 +28,7 @@ public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomiz
      * @return query result
      */
     long count({{ relationParameterTypeFqName self }} parameter);
-{{/ unless }}
+{{/ if }}
     /**
      * Query instances defined by query customizer.
      *

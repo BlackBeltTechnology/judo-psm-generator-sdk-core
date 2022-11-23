@@ -1,7 +1,7 @@
 {{# each queryCustomizer.attributes as | attribute | }}
     {{# if attribute.hasFilterType }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{ queryCustomizerRetType }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter) {
     java.util.Objects.requireNonNull(filter, "Filter must not be null");
@@ -12,7 +12,7 @@ public {{ queryCustomizerRetType }} filterBy{{ attribute.name.firstToUpperCase }
 {{/ each }}
 
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{ queryCustomizerRetType }} filterBy(java.lang.String customFilter) {
     java.util.Objects.requireNonNull(customFilter, "Custom filter must not be null");
@@ -22,7 +22,7 @@ public {{ queryCustomizerRetType }} filterBy(java.lang.String customFilter) {
 
 {{# if queryCustomizer.hasAttribute }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{ queryCustomizerRetType }} orderBy({{ namedElementApiFqName queryCustomizer }}Attribute attribute) {
     java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
@@ -34,7 +34,7 @@ public {{ queryCustomizerRetType }} orderBy({{ namedElementApiFqName queryCustom
 }
 
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{ queryCustomizerRetType }} orderByDescending({{ namedElementApiFqName queryCustomizer }}Attribute attribute) {
     java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
@@ -47,7 +47,7 @@ public {{ queryCustomizerRetType }} orderByDescending({{ namedElementApiFqName q
 
 {{/ if }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{ queryCustomizerRetType }} maskedBy({{ namedElementApiFqName queryCustomizer }}Mask mask) {
     this.mask = mask;
@@ -55,7 +55,7 @@ public {{ queryCustomizerRetType }} maskedBy({{ namedElementApiFqName queryCusto
 }
 
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{ queryCustomizerRetType }} limit(int limit) {
     this.limit = limit;
@@ -63,7 +63,7 @@ public {{ queryCustomizerRetType }} limit(int limit) {
 }
 
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{ queryCustomizerRetType }} offset(int offset) {
     this.offset = offset;

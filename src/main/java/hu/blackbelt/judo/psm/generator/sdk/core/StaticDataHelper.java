@@ -3,7 +3,6 @@ package hu.blackbelt.judo.psm.generator.sdk.core;
 import com.github.jknack.handlebars.ValueResolver;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
-import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.DataType;
 

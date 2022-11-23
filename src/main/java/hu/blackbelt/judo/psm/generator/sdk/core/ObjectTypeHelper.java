@@ -2,14 +2,8 @@ package hu.blackbelt.judo.psm.generator.sdk.core;
 
 import com.github.jknack.handlebars.ValueResolver;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
-import hu.blackbelt.judo.meta.psm.derived.StaticData;
-import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
-import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
-import hu.blackbelt.judo.meta.psm.namespace.NamespaceElement;
 import hu.blackbelt.judo.meta.psm.service.*;
-import hu.blackbelt.judo.meta.psm.type.EnumerationType;
-import hu.blackbelt.judo.meta.psm.type.Primitive;
 
 import java.util.HashSet;
 import java.util.List;

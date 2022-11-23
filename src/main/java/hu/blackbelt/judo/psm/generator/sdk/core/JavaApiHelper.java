@@ -24,6 +24,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isRelationOptionalType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.relationParameterType;
+import static hu.blackbelt.judo.psm.generator.sdk.core.StaticNavigationHelper.staticNavigationParameterType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.StaticNavigationHelper.staticNavigationTransferObjectType;
 
 public class JavaApiHelper implements ValueResolver {
@@ -412,11 +413,11 @@ public class JavaApiHelper implements ValueResolver {
     }
 
     public static String staticQueryNavigationParameterTypeName(StaticNavigation staticNavigation) {
-        return StringUtils.capitalize(staticNavigationTransferObjectType(staticNavigation).getName());
+        return StringUtils.capitalize(staticNavigationParameterType(staticNavigation).getName());
     }
 
     public static String staticQueryNavigationParameterTypeFqName(StaticNavigation staticNavigation) {
-        return namedElementApiFqName(staticNavigationTransferObjectType(staticNavigation));
+        return namedElementApiFqName(staticNavigationParameterType(staticNavigation));
     }
 
     public static String relationParameterTypeFqName(TransferObjectRelation transferObjectRelation) {

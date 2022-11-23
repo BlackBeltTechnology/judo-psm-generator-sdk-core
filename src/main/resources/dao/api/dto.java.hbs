@@ -15,7 +15,7 @@ package {{ namedElementApiPackageName self }};
 public interface {{ className self }} {
 
     /**
-     * Creates an {{ self.documentation }}.
+     * Creates an {@link {{ className self }} } instance.
      *
      * @return Created {@link {{ className self }} }
      */
@@ -26,7 +26,7 @@ public interface {{ className self }} {
     }
 
     /**
-     * Creates a builder for {{ className self }}.
+     * Creates a builder for {@link {{ className self }} }.
      *
      * @return A new {@link {{ className self }}Builder }
      */
@@ -82,7 +82,7 @@ public interface {{ className self }} {
     /**
      * Sets the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *
-     * @param The attribute {{ attribute.name.firstToLowerCase }} to be set
+     * @param {{ namedElementVariableName attribute }} The attribute to be set
      */
     void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
 

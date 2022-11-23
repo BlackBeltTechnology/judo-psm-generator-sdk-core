@@ -15,11 +15,11 @@ package {{ namedElementImplPackageName self }};
 
 public class {{ staticQueryDataName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ staticQueryDataFqName self }} {
 
-    private final static String FQ_NAME = "{{ namedElementAsmName self }}";
+    // private final static String FQ_NAME = "{{ namedElementAsmName self }}";
 
 {{# if self.hasParam }}
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ namedElementApiFqName self.staticDataParameterType }} parameter) {
         return null;
@@ -27,7 +27,7 @@ public class {{ staticQueryDataName self }}Impl extends hu.blackbelt.judo.sdk.Ab
 
 {{ else }}
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute() {
         return null;

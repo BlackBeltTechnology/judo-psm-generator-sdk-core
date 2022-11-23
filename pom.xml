@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>hu.blackbelt.judo.archetype</groupId>
+    <groupId>hu.blackbelt.judo.generator</groupId>
     <artifactId>judo-psm-generartor-sdk-core</artifactId>
     <version>${revision}</version>
     <packaging>bundle</packaging>
@@ -40,8 +40,8 @@
         <log4j.configuration>log4j.properties</log4j.configuration>
         <surefire-version>3.0.0-M5</surefire-version>
 
-        <judo-psm-archetype-version>1.0.0-SNAPSHOT</judo-psm-archetype-version>
-        <judo-meta-psm-version>1.2.3.20221027_014736_cf2e7459_develop</judo-meta-psm-version>
+        <judo-psm-generator-version>1.0.0.20221123_075816_ad8861b3_develop</judo-psm-generator-version>
+        <judo-meta-psm-version>1.2.2</judo-meta-psm-version>
     </properties>
 
     <url>http://github.com/${project-repositoryId}</url>
@@ -137,11 +137,25 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.8.1</version>
+                    <version>3.10.1</version>
                     <configuration>
                         <source>11</source>
                         <target>11</target>
-                    </configuration>
+		                <compilerId>eclipse</compilerId>
+        		        <!-- Passing arguments is a trainwreck, see https://issues.apache.org/jira/browse/MCOMPILER-123 -->
+                		<compilerArguments>
+                   			<properties>${project.basedir}/.settings/org.eclipse.jdt.core.prefs</properties>
+                		</compilerArguments>
+                		<showWarnings>true</showWarnings>
+                		<showDeprecation>true</showDeprecation>
+		            </configuration>
+			        <dependencies>
+          				<dependency>
+            				<groupId>org.codehaus.plexus</groupId>
+            				<artifactId>plexus-compiler-eclipse</artifactId>
+            				<version>2.12.1</version>
+          				</dependency>
+			        </dependencies>
                 </plugin>
 
                 <plugin>
@@ -200,7 +214,7 @@
                                             hu.blackbelt.judo
                                         </groupId>
                                         <artifactId>
-                                            judo-psm-archetype-maven-plugin
+                                            judo-psm-generator-maven-plugin
                                         </artifactId>
                                         <versionRange>
                                             [1.0.0,)
@@ -353,9 +367,9 @@
                 <pluginManagement>
                     <plugins>
                         <plugin>
-                            <groupId>hu.blackbelt.judo.archetype</groupId>
-                            <artifactId>judo-psm-archetype-maven-plugin</artifactId>
-                            <version>${judo-psm-archetype-version}</version>
+                            <groupId>hu.blackbelt.judo.generator</groupId>
+                            <artifactId>judo-psm-generator-maven-plugin</artifactId>
+                            <version>${judo-psm-generator-version}</version>
                             <configuration>
                                 <uris>
                                     <uri>${basedir}/src/main/resources</uri>
@@ -395,8 +409,8 @@
                 </pluginManagement>
                 <plugins>
                     <plugin>
-                        <groupId>hu.blackbelt.judo.archetype</groupId>
-                        <artifactId>judo-psm-archetype-maven-plugin</artifactId>
+                        <groupId>hu.blackbelt.judo.generator</groupId>
+                        <artifactId>judo-psm-generator-maven-plugin</artifactId>
                         <executions>
                             <execution>
                                 <id>execute-psm-test-model-from-artifact-northwind</id>

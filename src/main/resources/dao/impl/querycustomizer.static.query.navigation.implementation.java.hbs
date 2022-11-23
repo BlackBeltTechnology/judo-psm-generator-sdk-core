@@ -8,10 +8,6 @@
 package {{ namedElementImplPackageName self }};
 
 public class {{ staticQueryNavigationQueryCustomizerName self }}Impl implements {{ staticQueryNavigationQueryCustomizerFqName self }} {
-    {{# if self.hasParam }}
-    private {{ staticQueryNavigationParameterTypeFqName self }} parameter = null;
-    {{/ if }}
-
     protected final hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils;
     protected final hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao;
     protected final hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator;
@@ -23,16 +19,33 @@ public class {{ staticQueryNavigationQueryCustomizerName self }}Impl implements 
     protected java.lang.Integer offset;
 
     {{# if self.hasParam }}
+    private {{ staticQueryNavigationParameterTypeFqName self }} parameter = null;
+
     public {{ staticQueryNavigationQueryCustomizerName self }}Impl(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
         this(asmUtils, dao, payloadValidator, null);
     }
 
-    public {{ staticQueryNavigationQueryCustomizerName self }}Impl(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator,
-            {{ staticQueryNavigationParameterTypeFqName self }} parameter) {
+    public {{ staticQueryNavigationQueryCustomizerName self }}Impl(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{ staticQueryNavigationParameterTypeFqName self }} parameter) {
         this.asmUtils = asmUtils;
         this.dao = dao;
         this.payloadValidator = payloadValidator;
         this.parameter = parameter;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute() {
+        return this.execute(null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public long count() {
+        return this.count(null);
     }
 
     {{ else }}
@@ -46,11 +59,11 @@ public class {{ staticQueryNavigationQueryCustomizerName self }}Impl implements 
     {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetType=self.staticQueryNavigationQueryCustomizerFqName queryCustomizer=self.staticNavigationTransferObjectType }}
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     @Override
     public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute({{# if self.hasParam }}{{ staticQueryNavigationParameterTypeFqName self }} parameter{{/ if }}) {
-        org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
+        // org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
         if (limit != null) {
             seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
@@ -65,34 +78,17 @@ public class {{ staticQueryNavigationQueryCustomizerName self }}Impl implements 
                 .seek(seekBuilder != null ? seekBuilder.build() : null)
                 .build())
                 .stream()
-                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ staticQueryNavigationParameterTypeFqName self }}.class, payload))
+                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ staticQueryNavigationTargetTypeFqName self }}.class, payload))
                 .collect(java.util.stream.Collectors.toList()));
     }
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
-    public long count({{# if self.hasParam }}{{ staticQueryNavigationTargetTypeFqName self }} parameter{{/ if }}) {
+    @Override
+    public long count({{# if self.hasParam }}{{ staticQueryNavigationParameterTypeFqName self }} parameter{{/ if }}) {
         return dao.count((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{ namedElementAsmName self }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                     .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
                     .build());
     }
-
-    {{# if self.hasParam }}
-    /**
-     * {@inheritdoc}
-     */
-    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute() {
-        return this.execute(null);
-    }
-
-    /**
-    * {@inheritdoc}
-    */
-    public long count() {
-        return this.count(null);
-    }
-    {{/ if }}
-
-
 }

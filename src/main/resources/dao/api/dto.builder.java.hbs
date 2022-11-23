@@ -15,27 +15,27 @@ package {{ namedElementApiPackageName self }};
 
 public interface {{ className self }}Builder {
     /**
-     * Sets the __identifier of a(n) {{ className self }}Builder instance and the returns the updated builder instance.
+     * Sets the __identifier of a(n) {@link {{ className self }}Builder} instance and the returns the updated builder instance.
      *
      * @param __identifier the {@link java.util.UUID} instance to be set
-     * @return {{ className self }}Builder
+     * @return {@link {{ className self }}Builder} The builder for {@link {{ namedElementApiFqName self }} } object type
      */
     {{ className self }}Builder with__identifier(java.util.UUID __identifier);
 
 {{# each self.attributes as | attribute | }}
     /**
-     * Sets the {{ attribute.name }} value of a(n) {@link {{ className self }}Builder} instance and the returns the updated builder instance.
+     * Sets the '{{ attribute.name }}' value of a(n) {@link {{ className self }}Builder} instance and the returns the updated builder instance.
      *
-     * @param The {{ attribute.name }} of the {@link {{ className self }} } to be set
-     * @return {{ className self }}Builder
+     * @param {{ namedElementVariableName attribute }} of the {@link {{ namedElementApiFqName self }} } to be set
+     * @return {@link {{ className self }}Builder} The builder for {@link {{ className self }} } object type
      */
     {{ className self }}Builder with{{ attribute.name.firstToUpperCase }}({{ attributeTargetTypeDefinition attribute }} {{ namedElementVariableName attribute }});
 {{/ each }}
 
     /**
-     * Creates a(n) {{ className self }} instance based on the {{ className self }}Builder instance.
+     * Creates a(n) {@link {{ namedElementApiFqName self }} } instance based on the {@link {{ className self }}Builder} instance.
      *
-     * @return {{ className self }}
+     * @return {@link {{ namedElementApiFqName self }} } instance.
      */
     {{ className self }} build();
 

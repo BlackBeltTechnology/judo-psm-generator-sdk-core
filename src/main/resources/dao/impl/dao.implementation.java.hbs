@@ -19,7 +19,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
 {{# if self.isMapped }}
     {{# unless self.isAbstract }}
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public {{ namedElementApiFqName self }} create({{ namedElementApiFqName self }} data) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
@@ -38,14 +38,14 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
     {{/ unless }}
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public void delete({{ namedElementApiFqName self }} subject) {
         dao.delete(getEClass(FQ_NAME), subject.get__identifier());
     }
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public java.util.List<{{ namedElementApiFqName self }}> getAll() {
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = dao.getAllOf(getEClass(FQ_NAME));
@@ -53,14 +53,14 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
     }
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public long countAll() {
         return dao.countAllOf(getEClass(FQ_NAME));
     }
 
      /**
-      * {@inheritdoc}
+      * {@inheritDoc}
       */
     public java.util.Optional<{{ namedElementApiFqName self }}> getById(java.util.UUID id) {
         java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.getByIdentifier(getEClass(FQ_NAME), id);
@@ -72,7 +72,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
     }
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public {{ namedElementApiFqName self }} update({{ namedElementApiFqName self }} data) {
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
@@ -96,7 +96,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
 {{/ each }}
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public {{ queryCustomizerFqName self }} query() {
         return new {{ queryCustomizerName self }}Impl (asmUtils, dao, payloadValidator);

@@ -1,5 +1,5 @@
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}");
@@ -8,7 +8,7 @@ public {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstTo
 }
 
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public long count{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}");
@@ -17,7 +17,7 @@ public long count{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName s
 
 {{# if relation.isCreateAllowed }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ namedElementApiFqName relation.relationTargetTypeDefinition }}} relatedObjects) {
     {{{ relationTargetTypeDefinition relation }}} result = new java.util.ArrayList<>();
@@ -44,7 +44,7 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firs
 
 {{# if relation.isRemoveAllowed }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public void remove{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ namedElementApiFqName relation.relationTargetTypeDefinition }}} relatedObjects) {
     dao.removeReferences(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}"), object.get__identifier(), relatedObjects.stream().map(relatedObject -> relatedObject.get__identifier()).collect(java.util.stream.Collectors.toList()));
@@ -53,7 +53,7 @@ public void remove{{ relation.name.firstToUpperCase }}({{ className self }} obje
 
 {{# if relation.isAddAllowed }}
 /**
- * {@inheritdoc}
+ * {@inheritDoc}
  */
 public void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ namedElementApiFqName relation.relationTargetTypeDefinition }}} relatedObjects) {
     dao.addReferences(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}"), object.get__identifier(), relatedObjects.stream().map(relatedObject -> relatedObject.get__identifier()).collect(java.util.stream.Collectors.toList()));

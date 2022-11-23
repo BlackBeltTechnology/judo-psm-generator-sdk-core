@@ -17,7 +17,7 @@ public class {{ className self }}Mask extends java.util.TreeMap<java.lang.String
     /**
      * Include attribute '{{ attribute.name }}'.
      *
-     * @return mask (builder)
+     * @return {@link {{ className self }}Mask} mask (builder)
      */
     public {{ className self }}Mask with{{ attribute.name.firstToUpperCase }}() {
         put({{ className self }}Attribute.{{ attribute.name.camelCaseToSnakeCase }}.getName(), true);
@@ -29,7 +29,7 @@ public class {{ className self }}Mask extends java.util.TreeMap<java.lang.String
      * Include (aggregated) relation '{{ relation.name }}'.
      *
      * @param mask mask of relation type
-     * @return mask (builder)
+     * @return {@link {{ className self }}Mask} mask (builder)
      */
     public {{ className self }}Mask with{{ relation.name.firstToUpperCase }}({{ relation.target.namedElementApiPackageName }}.{{ className relation.target }}Mask mask) {
         put({{ className self }}Reference.{{ relation.name.camelCaseToSnakeCase }}.getName(), mask);
@@ -39,6 +39,8 @@ public class {{ className self }}Mask extends java.util.TreeMap<java.lang.String
 
     /**
      * Get empty mask of {{ className self }} for query customizer.
+     *
+     * @return {@link {{ className self }}Mask} Create builder empty mask instance.
      */
     public static {{ className self }}Mask {{ namedElementVariableName self }}Mask() {
         return new {{ className self }}Mask();

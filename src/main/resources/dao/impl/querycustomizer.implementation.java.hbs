@@ -8,13 +8,12 @@
 package {{ namedElementImplPackageName self }};
 
 /**
- * Query customizer for searching {@link {{ className self }} } instances.
+ * Query customizer implementation for searching {@link {{ namedElementApiFqName self }} } instances.
  */
 public class {{ queryCustomizerName self }}Impl implements {{ queryCustomizerFqName self }} {
     protected final hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils;
     protected final hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao;
     protected final hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator;
-
     protected java.util.List<java.lang.String> filters = new java.util.ArrayList<>();
     protected java.util.List<hu.blackbelt.judo.dao.api.DAO.OrderBy> orderByList = new java.util.ArrayList<>();
     protected java.util.Map<java.lang.String, java.lang.Object> mask;
@@ -30,7 +29,7 @@ public class {{ queryCustomizerName self }}Impl implements {{ queryCustomizerFqN
     {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetType=self.queryCustomizerFqName queryCustomizer=self }}
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public java.util.List<{{ namedElementApiFqName self }}> execute() {
         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
@@ -52,7 +51,7 @@ public class {{ queryCustomizerName self }}Impl implements {{ queryCustomizerFqN
     }
 
     /**
-     * {@inheritdoc}
+     * {@inheritDoc}
      */
     public long count() {
         return dao.count((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
