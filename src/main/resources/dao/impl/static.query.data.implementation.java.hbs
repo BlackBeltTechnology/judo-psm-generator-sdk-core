@@ -15,23 +15,19 @@ package {{ namedElementImplPackageName self }};
 
 public class {{ staticQueryDataName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ staticQueryDataFqName self }} {
 
-    // private final static String FQ_NAME = "{{ namedElementAsmName self }}";
-
-{{# if self.hasParam }}
     /**
      * {@inheritDoc}
      */
-    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ namedElementApiFqName self.staticDataParameterType }} parameter) {
-        return null;
+    @Override
+    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{# if self.hasParam }}{{ namedElementApiFqName self.staticDataParameterType }} parameter{{/ if }}) {
+        org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName self }}#{{ self.name }}").get();
+        return java.util.Optional.ofNullable(
+            {{# if self.hasParam }}
+                dao.getParameterizedStaticData(attribute, hu.blackbelt.judo.sdk.SdkUtil.asMap(parameter)))
+            {{ else }}
+                dao.getStaticData(attribute))
+            {{/ if }}
+                .map(r -> ({{{ primitiveDataTypeDefinition self.staticDataType }}}) r.get("{{ self.name }}"))
+                .orElse(null);
     }
-
-{{ else }}
-    /**
-     * {@inheritDoc}
-     */
-    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute() {
-        return null;
-    }
-
-{{/ if }}
 }

@@ -68,7 +68,7 @@
 
 - pathExpression: "#setApiPrefix(#apiPrefix) + #setImplPrefix(#implPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementImplParentPath(#self.eContainer()) + '/' + #relationQueryCustomizerName(#self) + 'Impl.java'"
   templateName: dao/impl/querycustomizer.relation.implementation.java.hbs
-  factoryExpression: "#allTransferRelationForQueryImpl(#model)"
+  factoryExpression: "#allTransferRelationForQuery(#model)"
 
 - pathExpression: "#setApiPrefix(#apiPrefix) + #setImplPrefix(#implPrefix) + #setGenerateOptionalTypes(#generateOptionalTypes) + '/' + #namedElementImplParentPath(#self) + '/' + #staticQueryNavigationName(#self) + 'Impl.java'"
   templateName: dao/impl/static.query.navigation.implementation.java.hbs

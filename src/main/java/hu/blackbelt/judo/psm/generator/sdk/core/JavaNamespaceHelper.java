@@ -3,10 +3,14 @@ package hu.blackbelt.judo.psm.generator.sdk.core;
 import com.github.jknack.handlebars.ValueResolver;
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
+import hu.blackbelt.judo.meta.psm.derived.StaticData;
+import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.namespace.Package;
 
 import java.util.*;
+
+import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
 
 public class JavaNamespaceHelper implements ValueResolver {
 
@@ -97,7 +101,11 @@ public class JavaNamespaceHelper implements ValueResolver {
     }
 
     public static String namedElementAsmName(NamedElement namedElement) {
-        return fqName((Namespace) namedElement.eContainer(), ".", false) + '.' + namedElement.getName();
+        String name = namedElement.getName();
+        if ((namedElement instanceof StaticData) | (namedElement instanceof StaticNavigation)) {
+            name = capitalize(namedElement.getName());
+        }
+        return fqName((Namespace) namedElement.eContainer(), ".", false) + '.' + name;
     }
 
     public static String namedElementVariableName(NamedElement namedElement) {

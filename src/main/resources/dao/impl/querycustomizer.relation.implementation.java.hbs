@@ -10,7 +10,7 @@ package {{ namedElementImplPackageName self.container }};
 /**
 * Query customizer implementation for relation {{ self.name }}.
 */
-public class {{ relationQueryCustomizerName self }}Impl extends {{ namedElementImplPackageName self.target }}.{{ queryCustomizerName self.target }}Impl implements {{ queryCustomizerFqName self.target }} {
+public class {{ relationQueryCustomizerName self }}Impl extends {{ namedElementImplPackageName self.target }}.{{ queryCustomizerName self.target }}Impl implements {{ relationQueryCustomizerFqName self }} {
     private java.util.UUID id;
 
     {{# if self.hasParam }}

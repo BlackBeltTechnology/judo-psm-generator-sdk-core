@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper.isDao;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isDerived;
-import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isParametrizedRelation;
 
 @Log
 public class ModelHelper implements ValueResolver {
@@ -160,7 +159,6 @@ public class ModelHelper implements ValueResolver {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectRelation()
                 .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
                 .filter(r -> isDao((TransferObjectType) r.eContainer()))
-                .filter(r -> isParametrizedRelation(r))
                 .collect(Collectors.toList());
     }
 
