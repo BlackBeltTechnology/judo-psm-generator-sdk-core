@@ -26,6 +26,8 @@ public class StringHelper implements ValueResolver {
                 return camelCaseToSnakeCase((String) context);
             } else if ("decorateWithAsterisks".equals(name)) {
                 return decorateWithAsterisks((String) context);
+            } else if ("cleanup".equals(name)) {
+                return cleanup((String) context);
             }
         }
 
@@ -70,5 +72,8 @@ public class StringHelper implements ValueResolver {
         return Boolean.parseBoolean(text);
     }
 
+    public static String cleanup(String string) {
+        return string.replaceAll("[\\n\\t ]", "");
+    }
 
 }
