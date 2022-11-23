@@ -24,7 +24,7 @@ public class {{ className self }}Mask extends java.util.TreeMap<java.lang.String
      * @param mask mask of relation type
      * @return mask (builder)
      */
-    public {{ className self }}Mask with{{ relation.name.firstToUpperCase }}({{ relation.target.dtoPackageName }}.{{ className relation.target }}Mask mask) {
+    public {{ className self }}Mask with{{ relation.name.firstToUpperCase }}({{ relation.target.namedElementApiPackageName }}.{{ className relation.target }}Mask mask) {
         put({{ className self }}Reference.{{ relation.name.camelCaseToSnakeCase }}.getName(), mask);
         return this;
     }

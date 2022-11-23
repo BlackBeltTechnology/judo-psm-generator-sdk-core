@@ -7,7 +7,7 @@
  * @param parameter {@link {{ relationParameterType relation }} } query parameters
  * @return query result of referenced instances of derived relation
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ dtoFqName relation.relationParameterType }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ namedElementApiFqName relation.relationParameterType }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
@@ -16,7 +16,7 @@
  * @param parameter {@link {{ className relation.relationParameterType }} } query parameters
  * @return query result of referenced instances of derived relation
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object, {{ dtoFqName relation.relationParameterType }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object, {{ namedElementApiFqName relation.relationParameterType }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
@@ -39,7 +39,7 @@
 /**
  * Query {@link {{ className self }} } instances by filter defined programmatically linked to a(n) {@link {{ relationQueryCustomizerName relation }} } instance by the reference {{ releation.name }}.
  *
- * @param id of the {@link {{ className self}} } instance where the return is collection of  {@link  {{ dtoFqName relation.target }} } over {{ relation.name }} relation
+ * @param id of the {@link {{ className self}} } instance where the return is collection of  {@link  {{ namedElementApiFqName relation.target }} } over {{ relation.name }} relation
  * @result filter builder for searching
  */
 {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
@@ -47,7 +47,7 @@
 /**
  * Query {@link {{ queryCustomizerName self }} } instances by filter defined programmatically linked to a(n) {@link {{ relationQueryCustomizerName relation }} } instance by the reference {{ releation.name }}.
  *
- * @param object is instance of the {@link {{ className self }} } where the return is collection of  {@link  {{ dtoFqName relation.target }} } over {{ relation.name }} relation
+ * @param object is instance of the {@link {{ className self }} } where the return is collection of  {@link  {{ namedElementApiFqName relation.target }} } over {{ relation.name }} relation
  * @result filter builder for searching
  */
 {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
@@ -60,7 +60,7 @@
  * @param id of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
  * @return query result of referenced instances of derived relation
 */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName relation.relationParameterType }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName relation.relationParameterType }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.

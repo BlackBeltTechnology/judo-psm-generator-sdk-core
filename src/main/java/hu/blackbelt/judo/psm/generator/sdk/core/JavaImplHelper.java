@@ -1,6 +1,7 @@
 package hu.blackbelt.judo.psm.generator.sdk.core;
 
 import com.github.jknack.handlebars.ValueResolver;
+import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
@@ -12,8 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.namedElementPackageName;
-import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.namedElementParentPath;
+import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper.isDao;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isDerived;
@@ -35,12 +35,21 @@ public class JavaImplHelper implements ValueResolver {
                 return relationTargetTypeEmptyReturnDefinition(transferObjectRelation);
             }
         }
+
         if (context instanceof NamedElement) {
             NamedElement namedElement = (NamedElement) context;
             if ("namedElementImplParentPath".equals(name)) {
                 return namedElementImplParentPath(namedElement);
             } else if ("namedElementImplPackageName".equals(name)) {
                 return namedElementImplPackageName(namedElement);
+            } else if ("namedElementImplFqName".equals(name)) {
+                return namedElementImplFqName(namedElement);
+            }
+        }
+        if (context instanceof StaticNavigation) {
+            StaticNavigation staticNavigation = (StaticNavigation) context;
+            if ("staticQueryNavigationQueryCustomizerImplFqName".equals(name)) {
+                return staticQueryNavigationQueryCustomizerImplFqName(staticNavigation);
             }
         }
 
@@ -85,4 +94,12 @@ public class JavaImplHelper implements ValueResolver {
         return relatedType;
     }
 
-}
+    public static String namedElementImplFqName(NamedElement namedElement) {
+        return namedElementImplPackageName(namedElement) + "." + safeName(namedElement.getName());
+    }
+
+    public static String staticQueryNavigationQueryCustomizerImplFqName(StaticNavigation staticNavigation) {
+        return namedElementImplPackageName(staticNavigation) + "." + safeName(staticNavigation.getName() + "QueryCustomizerImpl");
+    }
+
+ }

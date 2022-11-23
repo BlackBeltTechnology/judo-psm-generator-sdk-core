@@ -22,8 +22,8 @@ import java.util.stream.Collectors;
 import static hu.blackbelt.judo.psm.generator.sdk.core.AttributeHelper.isParametrizedAttribute;
 import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.ModelHelper.*;
-import static hu.blackbelt.judo.psm.generator.sdk.core.QueryCustomizerHelper.queryCustomizerName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isRelationOptionalType;
+import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.relationParameterType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.StaticNavigationHelper.staticNavigationTransferObjectType;
 
 public class JavaApiHelper implements ValueResolver {
@@ -50,12 +50,12 @@ public class JavaApiHelper implements ValueResolver {
                 return daoName(transferObjectType);
             } else if ("daoFqName".equals(name)) {
                 return daoFqName(transferObjectType);
-            } else if ("dtoFqName".equals(name)) {
-                return dtoFqName(transferObjectType);
             } else if ("queryCustomizerFqName".equals(name)) {
                 return queryCustomizerFqName(transferObjectType);
-            } else if ("dtoPackageName".equals(name)) {
-                return dtoPackageName(transferObjectType);
+            } else if ("queryCustomizerName".equals(name)) {
+                return queryCustomizerName(transferObjectType);
+//            } else if ("dtoPackageName".equals(name)) {
+//                return dtoPackageName(transferObjectType);
             } else if ("queryCustomizerPackageName".equals(name)) {
                 return queryCustomizerPackageName(transferObjectType);
             } else if ("className".equals(name)) {
@@ -76,6 +76,14 @@ public class JavaApiHelper implements ValueResolver {
                 return staticQueryNavigationQueryCustomizerFqName(staticNavigation);
             } else if ("staticQueryNavigationQueryCustomizerPackageName".equals(name)) {
                 return staticQueryNavigationQueryCustomizerPackageName(staticNavigation);
+            } else if ("staticQueryNavigationTargetTypeName".equals(name)) {
+                return staticQueryNavigationTargetTypeName(staticNavigation);
+            } else if ("staticQueryNavigationTargetTypeFqName".equals(name)) {
+                return staticQueryNavigationTargetTypeFqName(staticNavigation);
+            } else if ("staticQueryNavigationParameterTypeName".equals(name)) {
+                return staticQueryNavigationParameterTypeName(staticNavigation);
+            } else if ("staticQueryNavigationParameterTypeFqName".equals(name)) {
+                return staticQueryNavigationParameterTypeFqName(staticNavigation);
             }
         }
         if (context instanceof StaticData) {
@@ -100,6 +108,8 @@ public class JavaApiHelper implements ValueResolver {
                 return relationTargetBareTypeDefinition(transferObjectRelation);
             } else if ("relationTargetTypeDefinition".equals(name)) {
                 return relationTargetTypeDefinition(transferObjectRelation);
+            } else if ("relationParameterTypeFqName".equals(name)) {
+                return relationParameterTypeFqName(transferObjectRelation);
             }
         }
         if (context instanceof EnumerationType) {
@@ -140,8 +150,12 @@ public class JavaApiHelper implements ValueResolver {
                 return namedElementApiPackageName(namedElement);
             } else if ("namedElementApiParentPath".equals(name)) {
                 return namedElementApiParentPath(namedElement);
+            } else if ("namedElementFqName".equals(name)) {
+                return namedElementFqName(namedElement);
             } else if ("modelFqName".equals(name)) {
                 return modelFqName(namedElement);
+            } else if ("namedElementApiFqName".equals(name)) {
+                return namedElementApiFqName(namedElement);
             }
         }
 
@@ -169,6 +183,10 @@ public class JavaApiHelper implements ValueResolver {
 
     public static String namedElementApiPackageName(NamedElement namedElement) {
         return apiPackageName() + namedElementPackageName(namedElement);
+    }
+
+    public static String namedElementApiFqName(NamedElement namedElement) {
+        return apiPackageName() + namedElementPackageName(namedElement) + "." + StringUtils.capitalize(safeName(namedElement.getName()));
     }
 
     public static String namedElementApiParentPath(NamedElement namedElement) {
@@ -216,8 +234,8 @@ public class JavaApiHelper implements ValueResolver {
                 + "Query" + StringUtils.capitalize(safeName(staticNavigation.getName()) + "QueryCustomizer");
     }
 
-    public static String dtoFqName(TransferObjectType transferObjectType) {
-        return dtoPackageName(transferObjectType) + "." + safeName(transferObjectType.getName());
+    public static String namedElementFqName(NamedElement namedElement) {
+        return namedElementPackageName(namedElement) + "." + safeName(namedElement.getName());
     }
 
     public static String relationQueryCustomizerFqName(TransferObjectRelation transferObjectRelation) {
@@ -248,9 +266,9 @@ public class JavaApiHelper implements ValueResolver {
         return apiPackageName() + namedElementPackageName(staticData);
     }
 
-    public static String dtoPackageName(TransferObjectType transferObjectType) {
-        return apiPackageName() + namedElementPackageName(transferObjectType);
-    }
+//    public static String dtoPackageName(NamedElement transferObjectType) {
+//        return apiPackageName() + namedElementPackageName(transferObjectType);
+//    }
 
     public static String queryCustomizerPackageName(TransferObjectType transferObjectType) {
         return apiPackageName() + namedElementPackageName(transferObjectType);
@@ -265,7 +283,7 @@ public class JavaApiHelper implements ValueResolver {
     }
 
     public static String relationTargetBareTypeDefinition(TransferObjectRelation transferObjectRelation) {
-        return dtoFqName(transferObjectRelation.getTarget());
+        return namedElementApiFqName(transferObjectRelation.getTarget());
     }
 
     public static String relationTargetTypeDefinition(TransferObjectRelation transferObjectRelation) {
@@ -365,16 +383,11 @@ public class JavaApiHelper implements ValueResolver {
         return StringUtils.capitalize(safeName(transferObjectType.getName()));
     }
 
-//    public static String dtoName(TransferObjectType transferObjectType) {
-//        //getSpecifiedContainer(transferObjectType, Model.class).str
-//        allStaticData()
-//    }
-
     public static String attributeParameterTypeName(TransferAttribute transferAttribute) {
         if (isParametrizedAttribute(transferAttribute)) {
             TransferObjectType parameterType = ((PrimitiveAccessor) transferAttribute.getBinding())
                     .getGetterExpression().getParameterType();
-            return dtoFqName(parameterType);
+            return namedElementFqName(parameterType);
         } else {
             throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
                     + fqName(((TransferObjectType) transferAttribute.eContainer()).getNamespace(), PsmUtils.NAMESPACE_SEPARATOR, false) + "."
@@ -384,6 +397,30 @@ public class JavaApiHelper implements ValueResolver {
 
     public static String attributeTargetTypeDefinition(TransferAttribute transferAttribute) {
         return primitiveDataTypeDefinition(transferAttribute.getDataType());
+    }
+
+    public static String queryCustomizerName(TransferObjectType transferObjectType) {
+        return StringUtils.capitalize(safeName(transferObjectType.getName()) + "QueryCustomizer");
+    }
+
+    public static String staticQueryNavigationTargetTypeName(StaticNavigation staticNavigation) {
+        return StringUtils.capitalize(staticNavigationTransferObjectType(staticNavigation).getName());
+    }
+
+    public static String staticQueryNavigationTargetTypeFqName(StaticNavigation staticNavigation) {
+        return namedElementApiFqName(staticNavigationTransferObjectType(staticNavigation));
+    }
+
+    public static String staticQueryNavigationParameterTypeName(StaticNavigation staticNavigation) {
+        return StringUtils.capitalize(staticNavigationTransferObjectType(staticNavigation).getName());
+    }
+
+    public static String staticQueryNavigationParameterTypeFqName(StaticNavigation staticNavigation) {
+        return namedElementApiFqName(staticNavigationTransferObjectType(staticNavigation));
+    }
+
+    public static String relationParameterTypeFqName(TransferObjectRelation transferObjectRelation) {
+        return namedElementApiFqName(relationParameterType(transferObjectRelation));
     }
 
 }

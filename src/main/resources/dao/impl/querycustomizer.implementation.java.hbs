@@ -20,12 +20,12 @@ public class {{ queryCustomizerName self }}Impl implements {{ queryCustomizerFqN
         this.payloadValidator = payloadValidator;
     }
 
-    {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizer=self }}
+    {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetType=self.queryCustomizerFqName queryCustomizer=self }}
 
     /**
      * {@inheritdoc}
      */
-    public java.util.List<{{ dtoFqName self }}> execute() {
+    public java.util.List<{{ namedElementApiFqName self }}> execute() {
         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
         if (limit != null) {
             seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
@@ -40,7 +40,7 @@ public class {{ queryCustomizerName self }}Impl implements {{ queryCustomizerFqN
                 .seek(seekBuilder != null ? seekBuilder.build() : null)
                 .build())
                 .stream()
-                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, payload))
+                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload))
                 .collect(java.util.stream.Collectors.toList()));
     }
 

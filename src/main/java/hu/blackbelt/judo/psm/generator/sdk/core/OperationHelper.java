@@ -38,7 +38,7 @@ public class OperationHelper {
 
     public static String operationThrows(TransferOperation transferOperation) {
         if (hasFaults(transferOperation)) {
-            return "throws " + transferOperation.getFaults().stream().map(f ->  dtoFqName(f.getType()) + "Exception").collect(Collectors.joining(", "));
+            return "throws " + transferOperation.getFaults().stream().map(f ->  namedElementFqName(f.getType()) + "Exception").collect(Collectors.joining(", "));
         } else {
             return "";
         }
@@ -76,7 +76,7 @@ public class OperationHelper {
                 || transferOperation.getOutput().getCardinality().getUpper() > 1);
 
         if (opHasParam) {
-            var inputType = dtoFqName(transferOperation.getInput().getType());
+            var inputType = namedElementFqName(transferOperation.getInput().getType());
             map.put("InputTypeSingle", inputType);
             if (opHasParamMany) {
                 inputType = "java.util.Collection<" + inputType + ">";
@@ -85,7 +85,7 @@ public class OperationHelper {
             map.put("InputName", safeName(transferOperation.getInput().getName()));
         }
         if (opHasReturn) {
-            var returnTypeName = dtoFqName(transferOperation.getOutput().getType());
+            var returnTypeName = namedElementFqName(transferOperation.getOutput().getType());
             map.put("ReturnTypeSingle", returnTypeName);
             if (opIsMany) {
                 returnTypeName = "java.util.Collection<" + returnTypeName + ">";
@@ -217,7 +217,7 @@ public class OperationHelper {
             }
         }
         map.put("operation", transferOperation.getName());
-        map.put("packageName", dtoPackageName((TransferObjectType) transferOperation.eContainer()));
+        map.put("packageName", namedElementApiPackageName((TransferObjectType) transferOperation.eContainer()));
 
         map.put("extendedInterface", replacePlaceholders(extendedInterface, map));
         map.put("extendedMethod", replacePlaceholders(extendedMethod, map));

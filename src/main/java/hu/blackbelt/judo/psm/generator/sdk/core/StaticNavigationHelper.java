@@ -33,6 +33,8 @@ public class StaticNavigationHelper implements ValueResolver {
                 return staticNavigationParameterType(staticNavigation);
             } else if ("isParametrizedStaticNavigation".equals(name)) {
                 return isParametrizedStaticNavigation(staticNavigation);
+            } else if ("hasParam".equals(name)) {
+                return isParametrizedStaticNavigation(staticNavigation);
             }
         }
 

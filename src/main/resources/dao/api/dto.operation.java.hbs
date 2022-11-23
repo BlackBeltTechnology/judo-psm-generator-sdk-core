@@ -1,4 +1,4 @@
-package {{ dtoPackageName self }};
+package {{ namedElementApiPackageName self }};
 
 public interface {{ className self }}Operation {
 
@@ -11,7 +11,7 @@ public interface {{ className self }}Operation {
         {{# if operation.input.hasDocumentation }}
             {{ operation.input.documentation }}
         {{ else }}
-            {{ dtoFqName operation.input.type }}
+            {{ namedElementApiFqName operation.input.type }}
         {{/ if }}
     {{/ if }}
     {{# if operation.hasReturn }}
@@ -19,7 +19,7 @@ public interface {{ className self }}Operation {
         {{~# if operation.output.hasDocumentation }}
             {{ operation.output.documentation }}
         {{ else }}
-            {{ dtoFqName operation.output.type }}
+            {{ namedElementApiFqName operation.output.type }}
         {{/ if }}
     {{/ if }}
      */

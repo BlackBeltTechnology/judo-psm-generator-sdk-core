@@ -3,14 +3,14 @@
 /**
  * {@inheritdoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ dtoFqName relation.relationParameterType }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ namedElementApiFqName relation.relationParameterType }} parameter) {
     return new {{ relationQueryCustomizerName relation }}Impl(asmUtils, dao, payloadValidator, id, parameter);
 }
 
 /**
  * {@inheritdoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object, {{ dtoFqName relation.relationParameterType }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ namedElementApiFqName relation.relationParameterType }} parameter) {
     return new {{ relationQueryCustomizerName relation }}Impl(asmUtils, dao, payloadValidator, object.get__identifier(), parameter);
 }
 
@@ -25,7 +25,7 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 /**
  * {@inheritdoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     return new {{ relationQueryCustomizerName relation }}Impl(asmUtils, dao, payloadValidator, object.get__identifier(), null);
 }
 
@@ -41,7 +41,7 @@ public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstTo
 /**
  * {@inheritdoc}
  */
-public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName self }} object) {
+public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     return new {{ relationQueryCustomizerName relation }}Impl(asmUtils, dao, payloadValidator, object.get__identifier());
 }
     {{/ if }}
@@ -50,7 +50,7 @@ public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstTo
 /**
  * {@inheritdoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ dtoFqName relation.relationParameterType }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName relation.relationParameterType }} parameter) {
     return new {{ relationQueryCustomizerName relation }}Impl(asmUtils, dao, payloadValidator, parameter);
 }
 

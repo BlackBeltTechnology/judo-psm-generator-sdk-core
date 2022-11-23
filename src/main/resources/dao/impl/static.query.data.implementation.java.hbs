@@ -10,11 +10,11 @@ public class {{ staticQueryDataName self }}Impl extends hu.blackbelt.judo.sdk.Ab
 
     private final static String FQ_NAME = "{{ namedElementAsmName self }}";
 
-{{# if self.isParametrizedStaticData }}
+{{# if self.hasParam }}
     /**
      * {@inheritdoc}
      */
-    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ dtoFqName self.staticDataParameterType }} parameter) {
+    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ namedElementApiFqName self.staticDataParameterType }} parameter) {
         return null;
     }
 

@@ -14,7 +14,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritdoc}
      */
-    public {{ dtoFqName self }} create({{ dtoFqName self }} data) {
+    public {{ namedElementApiFqName self }} create({{ namedElementApiFqName self }} data) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
         {{# if generatePayloadValidator }}
@@ -24,7 +24,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
         payloadValidator.validatePayload(eClass, payload, validationContext, true);
         {{/if}}
         hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, null);
-        return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, resultPayload);
+        return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }
 
 
@@ -33,16 +33,16 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritdoc}
      */
-    public void delete({{ dtoFqName self }} subject) {
+    public void delete({{ namedElementApiFqName self }} subject) {
         dao.delete(getEClass(FQ_NAME), subject.get__identifier());
     }
 
     /**
      * {@inheritdoc}
      */
-    public java.util.List<{{ dtoFqName self }}> getAll() {
+    public java.util.List<{{ namedElementApiFqName self }}> getAll() {
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = dao.getAllOf(getEClass(FQ_NAME));
-        return java.util.Collections.unmodifiableList(payloads.stream().map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, payload)).collect(java.util.stream.Collectors.toList()));
+        return java.util.Collections.unmodifiableList(payloads.stream().map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload)).collect(java.util.stream.Collectors.toList()));
     }
 
     /**
@@ -55,10 +55,10 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
      /**
       * {@inheritdoc}
       */
-    public java.util.Optional<{{ dtoFqName self }}> getById(java.util.UUID id) {
+    public java.util.Optional<{{ namedElementApiFqName self }}> getById(java.util.UUID id) {
         java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.getByIdentifier(getEClass(FQ_NAME), id);
         if (payload.isPresent()) {
-            return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, payload.get()));
+            return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload.get()));
         } else {
             return java.util.Optional.empty();
         }
@@ -67,7 +67,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritdoc}
      */
-    public {{ dtoFqName self }} update({{ dtoFqName self }} data) {
+    public {{ namedElementApiFqName self }} update({{ namedElementApiFqName self }} data) {
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         {{# if isTrue generatePayloadValidator }}
@@ -77,7 +77,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
         payloadValidator.validatePayload(eClass, payload, validationContext, true);
         {{/if}}
         hu.blackbelt.judo.dao.api.Payload resultPayload = dao.update(eClass, payload, null);
-        return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ dtoFqName self }}.class, resultPayload);
+        return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }
 
 {{# each self.singleRelations as | relation | }}

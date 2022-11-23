@@ -2,9 +2,11 @@ package {{ staticQueryNavigationPackageName self }};
 
 public interface {{ staticQueryNavigationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.staticNavigationTransferObjectType }} {
 
-    {{# if self.isParametrizedStaticNavigation }}
-    public java.util.List<{{ dtoFqName self.staticNavigationTransferObjectType }}> execute({{ dtoFqName self.staticNavigationParameterType }} parameter);
+    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetType=self.staticQueryNavigationQueryCustomizerName queryCustomizer=self.staticNavigationTransferObjectType }}
 
-    public long count({{ dtoFqName self.staticNavigationTransferObjectType }} parameter);
+    {{# if self.isParametrizedStaticNavigation }}
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute({{ staticQueryNavigationParameterTypeFqName self }} parameter);
+
+    public long count({{ staticQueryNavigationParameterTypeFqName self }} parameter);
     {{/ if }}
 }

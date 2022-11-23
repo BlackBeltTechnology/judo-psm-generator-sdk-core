@@ -22,6 +22,8 @@ public class StaticDataHelper implements ValueResolver {
                 return staticDataParameterType(staticData);
             } else if ("isParametrizedStaticData".equals(name)) {
                 return isParametrizedStaticData(staticData);
+            } else if ("hasParam".equals(name)) {
+                return isParametrizedStaticData(staticData);
             } else if ("staticDataType".equals(name)) {
                 return staticDataType(staticData);
             }

@@ -368,7 +368,6 @@
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.JavaApiHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.JavaImplHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.AttributeHelper</helper>
-                                    <helper>hu.blackbelt.judo.psm.generator.sdk.core.QueryCustomizerHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.ObjectTypeHelper</helper>
                                     <helper>hu.blackbelt.judo.psm.generator.sdk.core.OperationHelper</helper>

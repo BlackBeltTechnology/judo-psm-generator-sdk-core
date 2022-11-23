@@ -10,20 +10,19 @@ public class {{ staticQueryNavigationName self }}Impl extends hu.blackbelt.judo.
 
     private final static String FQ_NAME = "{{ namedElementAsmName self }}";
 
-{{# if self.isParametrizedStaticNavigation }}
+{{# if self.hasParam }}
     /**
      * {@inheritdoc}
      */
-    public {{ staticQueryNavigationQueryCustomizerFqName self }} query({{ dtoFqName self.staticNavigationParameterType }} parameter) {
+    public {{ staticQueryNavigationQueryCustomizerFqName self }} query({{ staticQueryNavigationParameterTypeFqName self }} parameter) {
         return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerName self }}Impl (asmUtils, dao, payloadValidator, parameter);
     }
+{{/ if }}
 
-{{ else }}
     /**
      * {@inheritdoc}
      */
     public {{ staticQueryNavigationQueryCustomizerFqName self }} query() {
-        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerName self }}Impl (asmUtils, dao, payloadValidator);
+        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerName self }}Impl (asmUtils, dao, payloadValidator{{# if self.hasParam }}, null{{/ if }});
     }
-{{/ if }}
 }
