@@ -57,7 +57,7 @@ public class StringHelper implements ValueResolver {
     }
 
     public static String decorateWithAsterisks(String text) {
-        return text.replace("\n", "\n* ");
+        return text.replace("\n", "\n * ");
     }
 
     public static boolean notEmpty(String text) {

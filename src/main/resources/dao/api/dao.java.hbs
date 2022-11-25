@@ -7,11 +7,13 @@
 
 package {{ namedElementApiPackageName self }};
 
-{{# if self.hasDocumentation }}
 /**
-* {{ self.documentation.decorateWithAsterisks }}
-*/
+ * Represents basic Data Access functions for {@link {{ className self }} } .
+ *
+{{# if self.hasDocumentation }}
+ * {{ self.documentation.decorateWithAsterisks }}
 {{/ if  }}
+ */
 
 public interface {{ daoName self }} {
 
@@ -21,7 +23,7 @@ public interface {{ daoName self }} {
      * Creates a new instance of a(n) {@link {{ className self }} }.
      *
      * @param data   {@link {{ className self }} } instance to create
-     * @return The created {@link {{ className self }} }
+     * @return {@link {{ className self }} } The created instance
      */
     {{ className self }} create({{ className self }} data);
     {{/ unless }}
@@ -29,9 +31,16 @@ public interface {{ daoName self }} {
     /**
      * Deletes a(n) {@link {{ className self }} } instance.
      *
-     * @param subject the {@link {{ className self }} } instance to delete
+     * @param subject the {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
      */
     void delete({{ className self }} subject);
+
+    /**
+    * Deletes a(n) {@link {{ className self }} } instance.
+    *
+    * @param identifier the identifier of {@link {{ className self }} } instance to delete.
+    */
+    void delete(java.util.UUID identifier);
 
     /**
      * Get all {@link {{ className self }} } instances.

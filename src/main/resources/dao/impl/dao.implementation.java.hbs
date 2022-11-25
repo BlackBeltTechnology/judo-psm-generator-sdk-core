@@ -47,6 +47,13 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritDoc}
      */
+    public void delete(java.util.UUID identifier) {
+        dao.delete(getEClass(FQ_NAME), identifier);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public java.util.List<{{ namedElementApiFqName self }}> getAll() {
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = dao.getAllOf(getEClass(FQ_NAME));
         return java.util.Collections.unmodifiableList(payloads.stream().map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload)).collect(java.util.stream.Collectors.toList()));
