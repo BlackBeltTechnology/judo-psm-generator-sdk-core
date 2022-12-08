@@ -40,7 +40,7 @@
         <log4j.configuration>log4j.properties</log4j.configuration>
         <surefire-version>3.0.0-M5</surefire-version>
 
-        <judo-psm-generator-version>1.0.0.20221123_075816_ad8861b3_develop</judo-psm-generator-version>
+        <judo-psm-generator-version>1.0.0.20221207_235455_48230365_feature_JNG_4256_AddPsm2SdkCoreTemplates</judo-psm-generator-version>
         <judo-meta-psm-version>1.2.2</judo-meta-psm-version>
     </properties>
 
@@ -141,21 +141,21 @@
                     <configuration>
                         <source>11</source>
                         <target>11</target>
-		                <compilerId>eclipse</compilerId>
-        		        <!-- Passing arguments is a trainwreck, see https://issues.apache.org/jira/browse/MCOMPILER-123 -->
-                		<compilerArguments>
-                   			<properties>${project.basedir}/.settings/org.eclipse.jdt.core.prefs</properties>
-                		</compilerArguments>
-                		<showWarnings>true</showWarnings>
-                		<showDeprecation>true</showDeprecation>
-		            </configuration>
-			        <dependencies>
-          				<dependency>
-            				<groupId>org.codehaus.plexus</groupId>
-            				<artifactId>plexus-compiler-eclipse</artifactId>
-            				<version>2.12.1</version>
-          				</dependency>
-			        </dependencies>
+                        <compilerId>eclipse</compilerId>
+                        <!-- Passing arguments is a trainwreck, see https://issues.apache.org/jira/browse/MCOMPILER-123 -->
+                        <compilerArguments>
+                            <properties>${project.basedir}/.settings/org.eclipse.jdt.core.prefs</properties>
+                        </compilerArguments>
+                        <showWarnings>true</showWarnings>
+                        <showDeprecation>true</showDeprecation>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.codehaus.plexus</groupId>
+                            <artifactId>plexus-compiler-eclipse</artifactId>
+                            <version>2.12.1</version>
+                        </dependency>
+                    </dependencies>
                 </plugin>
 
                 <plugin>
@@ -390,6 +390,7 @@
                                 </helpers>
 
                                 <type>psm-sdk-core-dao-api</type>
+                                <handlebarsContextAccessor>hu.blackbelt.judo.psm.generator.sdk.core.StoredVariableHelper</handlebarsContextAccessor>
                                 <templateParameters>
                                     <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                                     <implPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.impl</implPrefix>
@@ -665,7 +666,7 @@
                             </execution>
 
                         </executions>
-                   </plugin>
+                    </plugin>
 
 <!--
                     <plugin>

@@ -1,79 +1,48 @@
 package hu.blackbelt.judo.psm.generator.sdk.core;
 
+import com.github.jknack.handlebars.Context;
+
+/**
+ * The handlebars context inaccessible in helpers / value resolvers
+ * because there is no state for them. The ThreadLocal is used
+ * to init variable values from template execution.
+ */
 public class StoredVariableHelper {
+    private static ThreadLocal<Context> contextLocal = new ThreadLocal<>();
 
-    private static ThreadLocal<String> apiPrefixLocal = new ThreadLocal<>();
-    private static ThreadLocal<String> implPrefixLocal = new ThreadLocal<>();
-    private static ThreadLocal<Boolean> generateOptionalTypesLocal = new ThreadLocal<>();
-
-    private static ThreadLocal<Boolean> generatePayloadValidatorLocal = new ThreadLocal<>();
-
-    public static synchronized String setApiPrefix(String prefix) {
-        if (apiPrefixLocal.get() == null) {
-            apiPrefixLocal.set(prefix);
-        } else if (!apiPrefixLocal.get().equals(prefix)) {
-            throw new IllegalStateException("API Prefix already set with different value");
-        }
-        return "";
+    public static void bindContext(Context context) {
+        contextLocal.set(context);
     }
 
     public static synchronized String getApiPrefixLocal() {
-        if (apiPrefixLocal.get() == null) {
+        if (contextLocal.get() == null) {
             return "";
         } else {
-            return apiPrefixLocal.get();
+            return (String) contextLocal.get().get("apiPrefix");
         }
-    }
-
-    public static synchronized String setImplPrefix(String prefix) {
-        if (implPrefixLocal.get() == null) {
-            implPrefixLocal.set(prefix);
-        } else if (!implPrefixLocal.get().equals(prefix)) {
-            throw new IllegalStateException("Impl Prefix already set with different value");
-        }
-        return "";
     }
 
     public static synchronized String getImplPrefixLocal() {
-        if (implPrefixLocal.get() == null) {
+        if (contextLocal.get() == null) {
             return "";
         } else {
-            return implPrefixLocal.get();
+            return (String) contextLocal.get().get("implPrefix");
         }
-    }
-    
-    public static synchronized String setGenerateOptionalTypes(String generateOptionalTypesPar) {
-        if (generateOptionalTypesLocal.get() == null) {
-            generateOptionalTypesLocal.set(Boolean.parseBoolean(generateOptionalTypesPar));
-        } else if (!generateOptionalTypesLocal.get().equals(Boolean.parseBoolean(generateOptionalTypesPar))) {
-            throw new IllegalStateException("Generate Optional Types already set with different value");
-        }
-        return "";
     }
 
     public static synchronized Boolean isGenerateOptionalTypes() {
-        if (generateOptionalTypesLocal.get() == null) {
+        if (contextLocal.get() == null) {
             return false;
         } else {
-            return generateOptionalTypesLocal.get();
+            return Boolean.parseBoolean((String) contextLocal.get().get("generateOptionalTypes"));
         }
-    }
-
-    public static synchronized String setGeneratePayloadValidator(String generateOptionalTypesPar) {
-        if (generatePayloadValidatorLocal.get() == null) {
-            generatePayloadValidatorLocal.set(Boolean.parseBoolean(generateOptionalTypesPar));
-        } else if (!generatePayloadValidatorLocal.get().equals(Boolean.parseBoolean(generateOptionalTypesPar))) {
-            throw new IllegalStateException("Generate Payload Validator already set with different value");
-        }
-        return "";
     }
 
     public static synchronized Boolean isGeneratePayloadValidator() {
-        if (generatePayloadValidatorLocal.get() == null) {
+        if (contextLocal.get() == null) {
             return false;
         } else {
-            return generatePayloadValidatorLocal.get();
+            return Boolean.parseBoolean((String) contextLocal.get().get("generatePayloadValidator"));
         }
     }
-
 }
