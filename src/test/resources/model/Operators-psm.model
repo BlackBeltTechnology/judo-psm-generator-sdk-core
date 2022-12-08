@@ -56,10 +56,10 @@
         <getterExpression xmi:id="(jsl/Operators/Operators/DefaultOperators/rounded/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="1.23!round()"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Operators/Operators/DefaultOperators/unary/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" name="_unary_Default_DefaultOperators" dataType="(jsl/Operators/Operators/Integer)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Operators/Operators/DefaultOperators/unary/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="- - - 1 - (- - - 1 + - 2) + - (11 - - - 19)"/>
+        <getterExpression xmi:id="(jsl/Operators/Operators/DefaultOperators/unary/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="(-1) - ((-1) + (-2)) + (11 - 19)"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Operators/Operators/DefaultOperators/abs/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" name="_abs_Default_DefaultOperators" dataType="(jsl/Operators/Operators/Integer)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Operators/Operators/DefaultOperators/abs/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="- 2!abs()"/>
+        <getterExpression xmi:id="(jsl/Operators/Operators/DefaultOperators/abs/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="(-2)!abs()"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Operators/Operators/DefaultOperators/addition/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" name="_addition_Default_DefaultOperators" dataType="(jsl/Operators/Operators/Integer)/CreateNumericType">
         <getterExpression xmi:id="(jsl/Operators/Operators/DefaultOperators/addition/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="5 + 2"/>

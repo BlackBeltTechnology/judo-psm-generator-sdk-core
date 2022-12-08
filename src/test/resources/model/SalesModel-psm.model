@@ -144,11 +144,17 @@
       </relations>
     </elements>
     <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(jsl/SalesModel/SalesModel/SalesPerson/leadsOver)/CreateUnmappedTransferObjectForEntityQuery" name="_SalesPerson_leadsOver_Parameters">
-      <attributes xmi:id="(jsl/_rQON5FwlEe2tnqjKbtSmpQ)/CreateTransferObjectForEntityQueryDeclarationParameter" name="limit" dataType="(jsl/SalesModel/SalesModel/Integer)/CreateNumericType"/>
+      <annotations xmi:id="(jsl/SalesModel/SalesModel/SalesPerson/leadsOver)/CreateOriginalNameAnnotationForEntityQuery" name="OriginalSource">
+        <details xmi:id="(jsl/SalesModel/SalesModel/SalesPerson/leadsOver)/CreateOriginalNameAnnotationDetailForEntityQuery" name="Name" value="leadsOver"/>
+      </annotations>
+      <attributes xmi:id="(jsl/_IPVjZHcTEe2Wl_bMsGyk1Q)/CreateTransferObjectForEntityQueryDeclarationParameter" name="limit" dataType="(jsl/SalesModel/SalesModel/Integer)/CreateNumericType"/>
     </elements>
     <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(jsl/SalesModel/SalesModel/SalesPerson/leadsBetween)/CreateUnmappedTransferObjectForEntityQuery" name="_SalesPerson_leadsBetween_Parameters">
-      <attributes xmi:id="(jsl/_rQON81wlEe2tnqjKbtSmpQ)/CreateTransferObjectForEntityQueryDeclarationParameter" name="min" dataType="(jsl/SalesModel/SalesModel/Integer)/CreateNumericType"/>
-      <attributes xmi:id="(jsl/_rQON9VwlEe2tnqjKbtSmpQ)/CreateTransferObjectForEntityQueryDeclarationParameter" name="max" dataType="(jsl/SalesModel/SalesModel/Integer)/CreateNumericType"/>
+      <annotations xmi:id="(jsl/SalesModel/SalesModel/SalesPerson/leadsBetween)/CreateOriginalNameAnnotationForEntityQuery" name="OriginalSource">
+        <details xmi:id="(jsl/SalesModel/SalesModel/SalesPerson/leadsBetween)/CreateOriginalNameAnnotationDetailForEntityQuery" name="Name" value="leadsBetween"/>
+      </annotations>
+      <attributes xmi:id="(jsl/_IPVjc3cTEe2Wl_bMsGyk1Q)/CreateTransferObjectForEntityQueryDeclarationParameter" name="min" dataType="(jsl/SalesModel/SalesModel/Integer)/CreateNumericType"/>
+      <attributes xmi:id="(jsl/_IPVjdXcTEe2Wl_bMsGyk1Q)/CreateTransferObjectForEntityQueryDeclarationParameter" name="max" dataType="(jsl/SalesModel/SalesModel/Integer)/CreateNumericType"/>
     </elements>
     <elements xsi:type="type:DateType" xmi:id="(jsl/SalesModel/SalesModel/Date)/CreateDateType" name="Date"/>
     <elements xsi:type="type:TimestampType" xmi:id="(jsl/SalesModel/SalesModel/Timestamp)/CreateTimestampType" name="Timestamp"/>

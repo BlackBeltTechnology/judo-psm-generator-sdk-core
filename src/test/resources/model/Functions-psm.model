@@ -241,19 +241,19 @@
         <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/int/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="1"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/NumericFunctions/neg/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" name="_neg_Default_NumericFunctions" dataType="(jsl/Functions/Functions/Scaled)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="- 2.5"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="(-2.5)"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/NumericFunctions/neg1/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" name="_neg1_Default_NumericFunctions" dataType="(jsl/Functions/Functions/Scaled)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg1/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="- 1.23"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg1/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="(-1.23)"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/NumericFunctions/neg2/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" name="_neg2_Default_NumericFunctions" dataType="(jsl/Functions/Functions/Scaled)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg2/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="- 7.89"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg2/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="(-7.89)"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/NumericFunctions/neg3/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" name="_neg3_Default_NumericFunctions" dataType="(jsl/Functions/Functions/Scaled)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg3/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="- 2.9"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg3/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="(-2.9)"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/NumericFunctions/neg4/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" name="_neg4_Default_NumericFunctions" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg4/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="- 3"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/neg4/defaultExpression)/CreateDefaultDataExpressionTypeForPrimitiveEntityMember" expression="(-3)"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/NumericFunctions/roundInt)/CreateDataProperty" name="roundInt" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType">
         <getterExpression xmi:id="(jsl/Functions/Functions/NumericFunctions/roundInt)/CreateGetterExpressionForDataType" expression="self.int!round()"/>
@@ -756,19 +756,19 @@
         <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/plusMilliseconds)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusMilliseconds(1)"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusAll)/CreateDataProperty" name="minusAll" dataType="(jsl/Functions/Functions/Timestamp)/CreateTimestampType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusAll)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusYears(- 1)!plusMonths(- 1)!plusDays(- 1)!plusHours(- 1)!plusMinutes(- 1)!plusSeconds(- 1)!plusMilliseconds(- 1)"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusAll)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusYears((-1))!plusMonths((-1))!plusDays((-1))!plusHours((-1))!plusMinutes((-1))!plusSeconds((-1))!plusMilliseconds((-1))"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusDate)/CreateDataProperty" name="minusDate" dataType="(jsl/Functions/Functions/Timestamp)/CreateTimestampType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusDate)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusYears(- 1)!plusMonths(- 1)!plusDays(- 1)"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusDate)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusYears((-1))!plusMonths((-1))!plusDays((-1))"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusAllReversed)/CreateDataProperty" name="minusAllReversed" dataType="(jsl/Functions/Functions/Timestamp)/CreateTimestampType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusAllReversed)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusMilliseconds(- 1)!plusSeconds(- 1)!plusHours(- 1)!plusDays(- 1)!plusMonths(- 1)!plusMinutes(- 1)!plusYears(- 1)"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusAllReversed)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusMilliseconds((-1))!plusSeconds((-1))!plusHours((-1))!plusDays((-1))!plusMonths((-1))!plusMinutes((-1))!plusYears((-1))"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusDateReversed)/CreateDataProperty" name="minusDateReversed" dataType="(jsl/Functions/Functions/Timestamp)/CreateTimestampType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusDateReversed)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusDays(- 1)!plusMonths(- 1)!plusMinutes(- 1)!plusYears(- 1)"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusDateReversed)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusDays((-1))!plusMonths((-1))!plusMinutes((-1))!plusYears((-1))"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusMilliseconds)/CreateDataProperty" name="minusMilliseconds" dataType="(jsl/Functions/Functions/Timestamp)/CreateTimestampType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusMilliseconds)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusMilliseconds(- 1)"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/TimestampFunctions/minusMilliseconds)/CreateGetterExpressionForDataType" expression="Functions::Functions::Timestamp!of(`2022-09-29`, `11:11:11`)!plusMilliseconds((-1))"/>
       </dataProperties>
     </elements>
     <elements xsi:type="service:MappedTransferObjectType" xmi:id="(jsl/Functions/Functions/TimestampFunctions)/CreateEntityDefaultTransferObjectType" name="TimestampFunctions" entityType="(jsl/Functions/Functions/TimestampFunctions)/CreateEntityType">
@@ -853,9 +853,31 @@
       <dataProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/kindOfChild)/CreateDataProperty" name="kindOfChild" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType">
         <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/kindOfChild)/CreateGetterExpressionForDataType" expression="self.parent!kindOf(Functions::Functions::_Child)"/>
       </dataProperties>
+      <dataProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfParents)/CreateDataProperty" name="parentMemberOfParents" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType">
+        <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfParents)/CreateGetterExpressionForDataType" expression="self.parent!memberOf(self.parents)"/>
+      </dataProperties>
+      <dataProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfParentsExtra)/CreateDataProperty" name="parentMemberOfParentsExtra" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType">
+        <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfParentsExtra)/CreateGetterExpressionForDataType" expression="self.parent!memberOf(self.parents!filter(p | p!memberOf(Functions::Functions::_Parent)))"/>
+      </dataProperties>
+      <dataProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfChildren)/CreateDataProperty" name="parentMemberOfChildren" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType">
+        <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfChildren)/CreateGetterExpressionForDataType" expression="self.parent!memberOf(self.children)"/>
+      </dataProperties>
+      <dataProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/childMemberOfParents)/CreateDataProperty" name="childMemberOfParents" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType">
+        <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/childMemberOfParents)/CreateGetterExpressionForDataType" expression="self.child!memberOf(self.parents)"/>
+      </dataProperties>
+      <dataProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/childMemberOfChildren)/CreateDataProperty" name="childMemberOfChildren" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType">
+        <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/childMemberOfChildren)/CreateGetterExpressionForDataType" expression="self.child!memberOf(self.children)"/>
+      </dataProperties>
+      <dataProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/navigationWithCalls)/CreateDataProperty" name="navigationWithCalls" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType">
+        <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/navigationWithCalls)/CreateGetterExpressionForDataType" expression="self.parents!any().name!length()"/>
+      </dataProperties>
       <navigationProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/asParentType)/NavigationProperty" name="asParentType" target="(jsl/Functions/Functions/Parent)/CreateEntityType">
         <cardinality xmi:id="(jsl/Functions/Functions/InstanceFunctions/asParentType)/NavigationProperty/cardinality"/>
         <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/asParentType)/CreateGetterExpressionForReferenceType" expression="self.child"/>
+      </navigationProperties>
+      <navigationProperties xmi:id="(jsl/Functions/Functions/InstanceFunctions/asChildType)/NavigationProperty" name="asChildType" target="(jsl/Functions/Functions/Child)/CreateEntityType">
+        <cardinality xmi:id="(jsl/Functions/Functions/InstanceFunctions/asChildType)/NavigationProperty/cardinality"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/InstanceFunctions/asChildType)/CreateGetterExpressionForReferenceType" expression="self.parent!asType(Functions::Functions::_Child)"/>
       </navigationProperties>
     </elements>
     <elements xsi:type="service:MappedTransferObjectType" xmi:id="(jsl/Functions/Functions/InstanceFunctions)/CreateEntityDefaultTransferObjectType" name="InstanceFunctions" entityType="(jsl/Functions/Functions/InstanceFunctions)/CreateEntityType">
@@ -877,11 +899,20 @@
       <relations xmi:id="(jsl/Functions/Functions/InstanceFunctions/asParentType)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType" name="asParentType" binding="(jsl/Functions/Functions/InstanceFunctions/asParentType)/NavigationProperty" target="(jsl/Functions/Functions/Parent)/CreateEntityDefaultTransferObjectType">
         <cardinality xmi:id="(jsl/Functions/Functions/InstanceFunctions/asParentType)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType/cardinality"/>
       </relations>
+      <relations xmi:id="(jsl/Functions/Functions/InstanceFunctions/asChildType)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType" name="asChildType" binding="(jsl/Functions/Functions/InstanceFunctions/asChildType)/NavigationProperty" target="(jsl/Functions/Functions/Child)/CreateEntityDefaultTransferObjectType">
+        <cardinality xmi:id="(jsl/Functions/Functions/InstanceFunctions/asChildType)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType/cardinality"/>
+      </relations>
       <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/instanceField)/CreateTransferAttributeForDefaultTransferObjectType" name="instanceField" defaultValue="(jsl/Functions/Functions/InstanceFunctions/instanceField/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" dataType="(jsl/Functions/Functions/String)/CreateStringType" binding="(jsl/Functions/Functions/InstanceFunctions/instanceField)/CreateAttributeFromField"/>
       <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/typeOfParent)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="typeOfParent" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/typeOfParent)/CreateDataProperty"/>
       <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/notTypeOfChild)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="notTypeOfChild" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/notTypeOfChild)/CreateDataProperty"/>
       <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/kindOfParent)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="kindOfParent" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/kindOfParent)/CreateDataProperty"/>
       <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/kindOfChild)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="kindOfChild" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/kindOfChild)/CreateDataProperty"/>
+      <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfParents)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="parentMemberOfParents" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfParents)/CreateDataProperty"/>
+      <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfParentsExtra)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="parentMemberOfParentsExtra" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfParentsExtra)/CreateDataProperty"/>
+      <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfChildren)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="parentMemberOfChildren" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/parentMemberOfChildren)/CreateDataProperty"/>
+      <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/childMemberOfParents)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="childMemberOfParents" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/childMemberOfParents)/CreateDataProperty"/>
+      <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/childMemberOfChildren)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="childMemberOfChildren" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/InstanceFunctions/childMemberOfChildren)/CreateDataProperty"/>
+      <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/navigationWithCalls)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="navigationWithCalls" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType" binding="(jsl/Functions/Functions/InstanceFunctions/navigationWithCalls)/CreateDataProperty"/>
       <attributes xmi:id="(jsl/Functions/Functions/InstanceFunctions/instanceField/defaultExpression)/CreateTransferDefaultValueAttributeForDefaultTransferObjectType" name="_instanceField_Default_InstanceFunctions" dataType="(jsl/Functions/Functions/String)/CreateStringType" binding="(jsl/Functions/Functions/InstanceFunctions/instanceField/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember"/>
     </elements>
     <elements xsi:type="data:EntityType" xmi:id="(jsl/Functions/Functions/Booler)/CreateEntityType" name="_Booler" defaultRepresentation="(jsl/Functions/Functions/Booler)/CreateEntityDefaultTransferObjectType">
@@ -916,6 +947,12 @@
       <attributes xmi:id="(jsl/Functions/Functions/ExternalChild)/CreateEntityDefaultTransferObjectType--(jsl/Functions/FunctionsExternals/ExternalEntity/name)/CloneTransferAttributeForDefaultTransferObjectType" name="name" defaultValue="(jsl/Functions/FunctionsExternals/ExternalEntity/name/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember" dataType="(jsl/Functions/FunctionsExternals/String)/CreateStringType" binding="(jsl/Functions/FunctionsExternals/ExternalEntity/name)/CreateAttributeFromField"/>
       <attributes xmi:id="(jsl/Functions/Functions/ExternalChild)/CreateEntityDefaultTransferObjectType--(jsl/Functions/FunctionsExternals/ExternalEntity/name/defaultExpression)/CloneTransferDefaultValueAttributeForDefaultTransferObjectType" name="_name_Default_ExternalEntity" dataType="(jsl/Functions/FunctionsExternals/String)/CreateStringType" binding="(jsl/Functions/FunctionsExternals/ExternalEntity/name/defaultExpression)/CreateDefaultValueForPrimitiveEntityMember"/>
       <attributes xmi:id="(jsl/Functions/Functions/ExternalChild/age)/CreateTransferAttributeForDefaultTransferObjectType" name="age" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType" binding="(jsl/Functions/Functions/ExternalChild/age)/CreateAttributeFromField"/>
+    </elements>
+    <elements xsi:type="data:EntityType" xmi:id="(jsl/Functions/Functions/Member)/CreateEntityType" name="_Member" defaultRepresentation="(jsl/Functions/Functions/Member)/CreateEntityDefaultTransferObjectType">
+      <attributes xmi:id="(jsl/Functions/Functions/Member/name)/CreateAttributeFromField" name="name" dataType="(jsl/Functions/Functions/String)/CreateStringType"/>
+    </elements>
+    <elements xsi:type="service:MappedTransferObjectType" xmi:id="(jsl/Functions/Functions/Member)/CreateEntityDefaultTransferObjectType" name="Member" entityType="(jsl/Functions/Functions/Member)/CreateEntityType">
+      <attributes xmi:id="(jsl/Functions/Functions/Member/name)/CreateTransferAttributeForDefaultTransferObjectType" name="name" dataType="(jsl/Functions/Functions/String)/CreateStringType" binding="(jsl/Functions/Functions/Member/name)/CreateAttributeFromField"/>
     </elements>
     <elements xsi:type="data:EntityType" xmi:id="(jsl/Functions/Functions/Functions)/CreateEntityType" name="_Functions" defaultRepresentation="(jsl/Functions/Functions/Functions)/CreateEntityDefaultTransferObjectType">
       <relations xsi:type="data:Containment" xmi:id="(jsl/Functions/Functions/Functions/entity)/CreateContainmentFromField" name="entity" target="(jsl/Functions/Functions/Entity)/CreateEntityType">
@@ -1011,16 +1048,16 @@
         <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/timeIsUndefinedFalse)/CreateGetterExpressionForDataType" expression="self.entityWithPrimitives.timeAttr!isUndefined()"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/stringOrElse)/CreateDataProperty" name="stringOrElse" dataType="(jsl/Functions/Functions/String)/CreateStringType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/stringOrElse)/CreateGetterExpressionForDataType" expression="(&quot;apple&quot;!isDefined() ? &quot;apple&quot; : &quot;grape&quot;)"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/stringOrElse)/CreateGetterExpressionForDataType" expression="(&quot;apple&quot;!isDefined() ? &quot;apple&quot; : (&quot;grape&quot;))"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse)/CreateDataProperty" name="numberOrElse" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse)/CreateGetterExpressionForDataType" expression="(2!isDefined() ? 2 : 1)"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse)/CreateGetterExpressionForDataType" expression="(2!isDefined() ? 2 : (1))"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse2)/CreateDataProperty" name="numberOrElse2" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse2)/CreateGetterExpressionForDataType" expression="(self.entity.integerAttr!isDefined() ? self.entity.integerAttr : 3)"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse2)/CreateGetterExpressionForDataType" expression="(self.entity.integerAttr!isDefined() ? self.entity.integerAttr : (3))"/>
       </dataProperties>
       <dataProperties xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse3)/CreateDataProperty" name="numberOrElse3" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType">
-        <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse3)/CreateGetterExpressionForDataType" expression="(self.entity.integerAttr!isDefined() ? (self.entity.integerAttr!abs()!isDefined() ? self.entity.integerAttr!abs()!floor() : 0!abs()!floor()) : ((- 4.9)!abs()!isDefined() ? (- 4.9)!abs()!floor() : 0!abs()!floor()))"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/AnyTypeFunctions/numberOrElse3)/CreateGetterExpressionForDataType" expression="(self.entity.integerAttr!isDefined() ? (self.entity.integerAttr!abs()!isDefined() ? self.entity.integerAttr!abs()!floor() : (0!abs())!floor()) : (((-4.9))!abs()!isDefined() ? ((-4.9))!abs()!floor() : (0!abs())!floor()))"/>
       </dataProperties>
     </elements>
     <elements xsi:type="service:MappedTransferObjectType" xmi:id="(jsl/Functions/Functions/AnyTypeFunctions)/CreateEntityDefaultTransferObjectType" name="AnyTypeFunctions" entityType="(jsl/Functions/Functions/AnyTypeFunctions)/CreateEntityType">
@@ -1173,6 +1210,22 @@
         <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/anyParentsRelation)/NavigationProperty/cardinality"/>
         <getterExpression xmi:id="(jsl/Functions/Functions/CollectionFunctions/anyParentsRelation)/CreateGetterExpressionForReferenceType" expression="self.parentsRelation!any()"/>
       </navigationProperties>
+      <navigationProperties xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentField)/NavigationProperty" name="asCollectionChildrenParentField" target="(jsl/Functions/Functions/Parent)/CreateEntityType">
+        <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentField)/NavigationProperty/cardinality" upper="-1"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentField)/CreateGetterExpressionForReferenceType" expression="self.parentsField!asCollection(Functions::Functions::_Parent)"/>
+      </navigationProperties>
+      <navigationProperties xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentRelation)/NavigationProperty" name="asCollectionChildrenParentRelation" target="(jsl/Functions/Functions/Parent)/CreateEntityType">
+        <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentRelation)/NavigationProperty/cardinality" upper="-1"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentRelation)/CreateGetterExpressionForReferenceType" expression="self.parentsRelation!asCollection(Functions::Functions::_Parent)"/>
+      </navigationProperties>
+      <navigationProperties xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildField)/NavigationProperty" name="asCollectionChildrenChildField" target="(jsl/Functions/Functions/Child)/CreateEntityType">
+        <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildField)/NavigationProperty/cardinality" upper="-1"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildField)/CreateGetterExpressionForReferenceType" expression="self.parentsField!asCollection(Functions::Functions::_Child)"/>
+      </navigationProperties>
+      <navigationProperties xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildRelation)/NavigationProperty" name="asCollectionChildrenChildRelation" target="(jsl/Functions/Functions/Child)/CreateEntityType">
+        <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildRelation)/NavigationProperty/cardinality" upper="-1"/>
+        <getterExpression xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildRelation)/CreateGetterExpressionForReferenceType" expression="self.parentsRelation!asCollection(Functions::Functions::_Child)"/>
+      </navigationProperties>
       <navigationProperties xmi:id="(jsl/Functions/Functions/CollectionFunctions/filterParentsField)/NavigationProperty" name="filterParentsField" target="(jsl/Functions/Functions/Parent)/CreateEntityType">
         <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/filterParentsField)/NavigationProperty/cardinality" upper="-1"/>
         <getterExpression xmi:id="(jsl/Functions/Functions/CollectionFunctions/filterParentsField)/CreateGetterExpressionForReferenceType" expression="self.parentsField!filter(p | p.name == &quot;John&quot;)"/>
@@ -1241,6 +1294,18 @@
       <relations xmi:id="(jsl/Functions/Functions/CollectionFunctions/anyParentsRelation)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType" name="anyParentsRelation" binding="(jsl/Functions/Functions/CollectionFunctions/anyParentsRelation)/NavigationProperty" target="(jsl/Functions/Functions/Parent)/CreateEntityDefaultTransferObjectType">
         <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/anyParentsRelation)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType/cardinality"/>
       </relations>
+      <relations xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentField)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType" name="asCollectionChildrenParentField" binding="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentField)/NavigationProperty" target="(jsl/Functions/Functions/Parent)/CreateEntityDefaultTransferObjectType">
+        <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentField)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentRelation)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType" name="asCollectionChildrenParentRelation" binding="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentRelation)/NavigationProperty" target="(jsl/Functions/Functions/Parent)/CreateEntityDefaultTransferObjectType">
+        <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenParentRelation)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildField)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType" name="asCollectionChildrenChildField" binding="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildField)/NavigationProperty" target="(jsl/Functions/Functions/Child)/CreateEntityDefaultTransferObjectType">
+        <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildField)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>
+      </relations>
+      <relations xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildRelation)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType" name="asCollectionChildrenChildRelation" binding="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildRelation)/NavigationProperty" target="(jsl/Functions/Functions/Child)/CreateEntityDefaultTransferObjectType">
+        <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/asCollectionChildrenChildRelation)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>
+      </relations>
       <relations xmi:id="(jsl/Functions/Functions/CollectionFunctions/filterParentsField)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType" name="filterParentsField" binding="(jsl/Functions/Functions/CollectionFunctions/filterParentsField)/NavigationProperty" target="(jsl/Functions/Functions/Parent)/CreateEntityDefaultTransferObjectType">
         <cardinality xmi:id="(jsl/Functions/Functions/CollectionFunctions/filterParentsField)/CreateTransferObjectDerivedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>
       </relations>
@@ -1300,6 +1365,26 @@
       <attributes xmi:id="(jsl/Functions/Functions/CollectionFunctions/avgScaledChildrenRelation)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="avgScaledChildrenRelation" dataType="(jsl/Functions/Functions/Scaled)/CreateNumericType" binding="(jsl/Functions/Functions/CollectionFunctions/avgScaledChildrenRelation)/CreateDataProperty"/>
       <attributes xmi:id="(jsl/Functions/Functions/CollectionFunctions/divisionConst)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="divisionConst" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType" binding="(jsl/Functions/Functions/CollectionFunctions/divisionConst)/CreateDataProperty"/>
       <attributes xmi:id="(jsl/Functions/Functions/CollectionFunctions/roundConst)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="roundConst" dataType="(jsl/Functions/Functions/Integer)/CreateNumericType" binding="(jsl/Functions/Functions/CollectionFunctions/roundConst)/CreateDataProperty"/>
+    </elements>
+    <elements xsi:type="data:EntityType" xmi:id="(jsl/Functions/Functions/Tester)/CreateEntityType" name="_Tester" defaultRepresentation="(jsl/Functions/Functions/Tester)/CreateEntityDefaultTransferObjectType">
+      <relations xsi:type="data:AssociationEnd" xmi:id="(jsl/Functions/Functions/Tester/member)/CreateDeclaredAssociationEnd" name="member" target="(jsl/Functions/Functions/Member)/CreateEntityType">
+        <cardinality xmi:id="(jsl/Functions/Functions/Tester/member)/CreateDeclaredAssociationEnd/cardinality"/>
+      </relations>
+      <relations xsi:type="data:AssociationEnd" xmi:id="(jsl/Functions/Functions/Tester/members)/CreateDeclaredAssociationEnd" name="members" target="(jsl/Functions/Functions/Member)/CreateEntityType">
+        <cardinality xmi:id="(jsl/Functions/Functions/Tester/members)/CreateDeclaredAssociationEnd/cardinality" upper="-1"/>
+      </relations>
+      <dataProperties xmi:id="(jsl/Functions/Functions/Tester/memberMemberOfMembers)/CreateDataProperty" name="memberMemberOfMembers" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType">
+        <getterExpression xmi:id="(jsl/Functions/Functions/Tester/memberMemberOfMembers)/CreateGetterExpressionForDataType" expression="self.member!memberOf(self.members)"/>
+      </dataProperties>
+    </elements>
+    <elements xsi:type="service:MappedTransferObjectType" xmi:id="(jsl/Functions/Functions/Tester)/CreateEntityDefaultTransferObjectType" name="Tester" entityType="(jsl/Functions/Functions/Tester)/CreateEntityType">
+      <relations xmi:id="(jsl/Functions/Functions/Tester/member)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType" name="member" binding="(jsl/Functions/Functions/Tester/member)/CreateDeclaredAssociationEnd" target="(jsl/Functions/Functions/Member)/CreateEntityDefaultTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">
+        <cardinality xmi:id="(jsl/Functions/Functions/Tester/member)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType/cardinality"/>
+      </relations>
+      <relations xmi:id="(jsl/Functions/Functions/Tester/members)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType" name="members" binding="(jsl/Functions/Functions/Tester/members)/CreateDeclaredAssociationEnd" target="(jsl/Functions/Functions/Member)/CreateEntityDefaultTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">
+        <cardinality xmi:id="(jsl/Functions/Functions/Tester/members)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>
+      </relations>
+      <attributes xmi:id="(jsl/Functions/Functions/Tester/memberMemberOfMembers)/CreateDerivedTransferAttributeForDefaultTransferObjectType" name="memberMemberOfMembers" dataType="(jsl/Functions/Functions/Boolean)/CreateBooleanType" binding="(jsl/Functions/Functions/Tester/memberMemberOfMembers)/CreateDataProperty"/>
     </elements>
     <elements xsi:type="service:MappedTransferObjectType" xmi:id="(jsl/Functions/Functions/Functions)/CreateEntityDefaultTransferObjectType" name="Functions" entityType="(jsl/Functions/Functions/Functions)/CreateEntityType">
       <relations xmi:id="(jsl/Functions/Functions/Functions/entity)/CreateTransferObjectEmbeddedRelationForDefaultTransferObjectType" name="entity" binding="(jsl/Functions/Functions/Functions/entity)/CreateContainmentFromField" target="(jsl/Functions/Functions/Entity)/CreateEntityDefaultTransferObjectType" embedded="true" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">

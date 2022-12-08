@@ -9,8 +9,11 @@
       <attributes xmi:id="(jsl/QueryModel/QueryModel/Lead/value)/CreateTransferAttributeForDefaultTransferObjectType" name="value" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType" binding="(jsl/QueryModel/QueryModel/Lead/value)/CreateAttributeFromField"/>
     </elements>
     <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(jsl/QueryModel/QueryModel/Queries/queriesCountAllLeadsBetween)/CreateUnmappedTransferObjectForEntityQuery" name="_Queries_queriesCountAllLeadsBetween_Parameters">
-      <attributes xmi:id="(jsl/_ryt3E1wlEe2tnqjKbtSmpQ)/CreateTransferObjectForEntityQueryDeclarationParameter" name="min" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
-      <attributes xmi:id="(jsl/_ryt3FVwlEe2tnqjKbtSmpQ)/CreateTransferObjectForEntityQueryDeclarationParameter" name="max" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
+      <annotations xmi:id="(jsl/QueryModel/QueryModel/Queries/queriesCountAllLeadsBetween)/CreateOriginalNameAnnotationForEntityQuery" name="OriginalSource">
+        <details xmi:id="(jsl/QueryModel/QueryModel/Queries/queriesCountAllLeadsBetween)/CreateOriginalNameAnnotationDetailForEntityQuery" name="Name" value="queriesCountAllLeadsBetween"/>
+      </annotations>
+      <attributes xmi:id="(jsl/_I2pbI3cTEe2Wl_bMsGyk1Q)/CreateTransferObjectForEntityQueryDeclarationParameter" name="min" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
+      <attributes xmi:id="(jsl/_I2pbJXcTEe2Wl_bMsGyk1Q)/CreateTransferObjectForEntityQueryDeclarationParameter" name="max" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
     </elements>
     <elements xsi:type="data:EntityType" xmi:id="(jsl/QueryModel/QueryModel/Queries)/CreateEntityType" name="_Queries" defaultRepresentation="(jsl/QueryModel/QueryModel/Queries)/CreateEntityDefaultTransferObjectType">
       <dataProperties xmi:id="(jsl/QueryModel/QueryModel/Queries/queriesCountAllLeadsBetween)/CreateDataPropertyForEntityQuery" name="queriesCountAllLeadsBetween" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType">
@@ -42,16 +45,25 @@
       <attributes xmi:id="(jsl/QueryModel/QueryModel/Queries/queriesCountAllLeadsBetween)/CreateEntityQueryTransferAttributeForDefaultTransferObjectType" name="queriesCountAllLeadsBetween" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType" binding="(jsl/QueryModel/QueryModel/Queries/queriesCountAllLeadsBetween)/CreateDataPropertyForEntityQuery"/>
     </elements>
     <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(jsl/QueryModel/QueryModel/Queries/queriesAllLeadsBetween)/CreateUnmappedTransferObjectForEntityQuery" name="_Queries_queriesAllLeadsBetween_Parameters">
-      <attributes xmi:id="(jsl/_ryt2_lwlEe2tnqjKbtSmpQ)/CreateTransferObjectForEntityQueryDeclarationParameter" name="min" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
-      <attributes xmi:id="(jsl/_ryt3AFwlEe2tnqjKbtSmpQ)/CreateTransferObjectForEntityQueryDeclarationParameter" name="max" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
+      <annotations xmi:id="(jsl/QueryModel/QueryModel/Queries/queriesAllLeadsBetween)/CreateOriginalNameAnnotationForEntityQuery" name="OriginalSource">
+        <details xmi:id="(jsl/QueryModel/QueryModel/Queries/queriesAllLeadsBetween)/CreateOriginalNameAnnotationDetailForEntityQuery" name="Name" value="queriesAllLeadsBetween"/>
+      </annotations>
+      <attributes xmi:id="(jsl/_I2pbDncTEe2Wl_bMsGyk1Q)/CreateTransferObjectForEntityQueryDeclarationParameter" name="min" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
+      <attributes xmi:id="(jsl/_I2pbEHcTEe2Wl_bMsGyk1Q)/CreateTransferObjectForEntityQueryDeclarationParameter" name="max" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
     </elements>
     <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateUnmappedTransferObjectForStaticQuery" name="_QueryModel_rootAllLeadsBetween_Parameters">
-      <attributes xmi:id="(jsl/_ryt2xVwlEe2tnqjKbtSmpQ)/CreateTransferObjectForStaticQueryDeclarationParameter" name="min" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
-      <attributes xmi:id="(jsl/_ryt2x1wlEe2tnqjKbtSmpQ)/CreateTransferObjectForStaticQueryDeclarationParameter" name="max" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
+      <annotations xmi:id="(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateOriginalNameAnnotationForStaticQuery" name="OriginalSource">
+        <details xmi:id="(jsl/QueryModel/QueryModel/rootAllLeadsBetween)/CreateOriginalNameAnnotationDetailForStaticQuery" name="Name" value="rootAllLeadsBetween"/>
+      </annotations>
+      <attributes xmi:id="(jsl/_I2pa1XcTEe2Wl_bMsGyk1Q)/CreateTransferObjectForStaticQueryDeclarationParameter" name="min" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
+      <attributes xmi:id="(jsl/_I2pa13cTEe2Wl_bMsGyk1Q)/CreateTransferObjectForStaticQueryDeclarationParameter" name="max" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
     </elements>
     <elements xsi:type="service:UnmappedTransferObjectType" xmi:id="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateUnmappedTransferObjectForStaticQuery" name="_QueryModel_rootCountAllLeadsBetween_Parameters">
-      <attributes xmi:id="(jsl/_ryt22lwlEe2tnqjKbtSmpQ)/CreateTransferObjectForStaticQueryDeclarationParameter" name="min" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
-      <attributes xmi:id="(jsl/_ryt23FwlEe2tnqjKbtSmpQ)/CreateTransferObjectForStaticQueryDeclarationParameter" name="max" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
+      <annotations xmi:id="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateOriginalNameAnnotationForStaticQuery" name="OriginalSource">
+        <details xmi:id="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateOriginalNameAnnotationDetailForStaticQuery" name="Name" value="rootCountAllLeadsBetween"/>
+      </annotations>
+      <attributes xmi:id="(jsl/_I2pa6ncTEe2Wl_bMsGyk1Q)/CreateTransferObjectForStaticQueryDeclarationParameter" name="min" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
+      <attributes xmi:id="(jsl/_I2pa7HcTEe2Wl_bMsGyk1Q)/CreateTransferObjectForStaticQueryDeclarationParameter" name="max" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType"/>
     </elements>
     <elements xsi:type="derived:StaticData" xmi:id="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateStaticDataForStaticQuery" name="rootCountAllLeadsBetween" dataType="(jsl/QueryModel/QueryModel/Integer)/CreateNumericType">
       <getterExpression xmi:id="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateGetterExpressionForStaticQueryParametrizedDataType" expression="QueryModel::QueryModel::_Lead!filter(l | l.value > (input.min!isDefined() ? input.min : 0) and l.value &lt; (input.max!isDefined() ? input.max : 100))!count()" parameterType="(jsl/QueryModel/QueryModel/rootCountAllLeadsBetween)/CreateUnmappedTransferObjectForStaticQuery"/>
