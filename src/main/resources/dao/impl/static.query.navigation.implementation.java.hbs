@@ -13,14 +13,14 @@ package {{ namedElementImplPackageName self }};
  */
 {{/ if  }}
 
-public class {{ staticQueryNavigationName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ staticQueryNavigationFqName self }} {
+public class {{ staticQueryNavigationImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ staticQueryNavigationFqName self }} {
 
 {{# if self.hasParam }}
     /**
      * {@inheritDoc}
      */
     public {{ staticQueryNavigationQueryCustomizerFqName self }} query({{ staticQueryNavigationParameterTypeFqName self }} parameter) {
-        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerName self }}Impl (asmUtils, dao, payloadValidator, parameter);
+        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }} (asmUtils, dao, payloadValidator, parameter);
     }
 {{/ if }}
 
@@ -28,6 +28,6 @@ public class {{ staticQueryNavigationName self }}Impl extends hu.blackbelt.judo.
      * {@inheritDoc}
      */
     public {{ staticQueryNavigationQueryCustomizerFqName self }} query() {
-        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerName self }}Impl (asmUtils, dao, payloadValidator{{# if self.hasParam }}, null{{/ if }});
+        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }} (asmUtils, dao, payloadValidator{{# if self.hasParam }}, null{{/ if }});
     }
 }

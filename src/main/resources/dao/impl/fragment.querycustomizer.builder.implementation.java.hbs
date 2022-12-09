@@ -3,7 +3,7 @@
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetType }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter) {
+public {{ queryCustomizerRetTypeName }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter) {
     java.util.Objects.requireNonNull(filter, "Filter must not be null");
     filters.add(filter.toString(hu.blackbelt.judo.sdk.query.Filter.THIS_NAME + ".{{ attribute.name }}"));
     return this;
@@ -14,7 +14,7 @@ public {{ queryCustomizerRetType }} filterBy{{ attribute.name.firstToUpperCase }
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetType }} filterBy(java.lang.String customFilter) {
+public {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter) {
     java.util.Objects.requireNonNull(customFilter, "Custom filter must not be null");
     filters.add(customFilter);
     return this;
@@ -24,7 +24,7 @@ public {{ queryCustomizerRetType }} filterBy(java.lang.String customFilter) {
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetType }} orderBy({{ namedElementApiFqName queryCustomizer }}Attribute attribute) {
+public {{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute) {
     java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
     orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
         .attribute(asmUtils.resolveAttribute("{{ queryCustomizerName queryCustomizer }}#" + attribute.getName()).get())
@@ -36,7 +36,7 @@ public {{ queryCustomizerRetType }} orderBy({{ namedElementApiFqName queryCustom
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetType }} orderByDescending({{ namedElementApiFqName queryCustomizer }}Attribute attribute) {
+public {{ queryCustomizerRetTypeName }} orderByDescending({{ attributeClassFqName queryCustomizer }} attribute) {
     java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
     orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
         .attribute(asmUtils.resolveAttribute("{{ queryCustomizerName queryCustomizer }}#" + attribute.getName()).get())
@@ -49,7 +49,7 @@ public {{ queryCustomizerRetType }} orderByDescending({{ namedElementApiFqName q
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetType }} maskedBy({{ namedElementApiFqName queryCustomizer }}Mask mask) {
+public {{ queryCustomizerRetTypeName }} maskedBy({{ maskClassFqName queryCustomizer }} mask) {
     this.mask = mask;
     return this;
 }
@@ -57,7 +57,7 @@ public {{ queryCustomizerRetType }} maskedBy({{ namedElementApiFqName queryCusto
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetType }} limit(int limit) {
+public {{ queryCustomizerRetTypeName }} limit(int limit) {
     this.limit = limit;
     return this;
 }
@@ -65,7 +65,7 @@ public {{ queryCustomizerRetType }} limit(int limit) {
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetType }} offset(int offset) {
+public {{ queryCustomizerRetTypeName }} offset(int offset) {
     this.offset = offset;
     return this;
 }

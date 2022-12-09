@@ -86,13 +86,28 @@ public class JavaNamespaceHelper implements ValueResolver {
         }
     }
 
+    public static String namedElementOriginalName(NamedElement namedElement) {
+        String name = namedElement.getName();
+        Optional<Annotation> originalSource = namedElement.getAnnotations().stream()
+                .filter(a -> a.getName().equals("OriginalSource")).findFirst();
+        if (originalSource.isPresent()) {
+            Optional<AnnotationDetail> detail = originalSource.get().getDetails().stream()
+                    .filter(d -> d.getName().equals("Name")).findFirst();
+            if (detail.isPresent()) {
+                name = detail.get().getValue();
+            }
+        }
+        return name;
+    }
+
     public static String namedElementPackageName(NamedElement namedElement) {
         return fqName((Namespace) namedElement.eContainer(), ".", true).toLowerCase() +
-                '.' + safeName(namedElement.getName().toLowerCase());
+                '.' + safeName(namedElementOriginalName(namedElement).toLowerCase());
     }
+
     public static String namedElementParentPath(NamedElement namedElement) {
         return fqName((Namespace) namedElement.eContainer(), "/", true).toLowerCase() +
-                '/' + safeName(namedElement.getName().toLowerCase());
+                '/' + safeName(namedElementOriginalName(namedElement).toLowerCase());
     }
 
     public static String namedElementLogicalName(NamedElement namedElement) {

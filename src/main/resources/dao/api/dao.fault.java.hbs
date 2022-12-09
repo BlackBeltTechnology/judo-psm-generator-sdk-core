@@ -10,19 +10,19 @@ package {{ namedElementApiPackageName self }};
 /**
 * Business fault with details represented as {{ className self }}.
 */
-public class {{ className self }}Exception extends java.lang.Exception {
+public class {{ exceptionClassName self }} extends java.lang.Exception {
     private {{ className self }} details;
 
-    public {{ className self }}Exception({{ className self }} details) {
+    public {{ exceptionClassName self }}({{ className self }} details) {
         this.details = details;
     }
 
-    public {{ className self }}Exception(java.lang.String errorCode, {{ className self }} details) {
+    public {{ exceptionClassName self }}(java.lang.String errorCode, {{ className self }} details) {
         super(errorCode);
         this.details = details;
     }
 
-    public {{ className self }}Exception(java.lang.String errorCode, {{ className self }} details, java.lang.Throwable cause) {
+    public {{ exceptionClassName self }}(java.lang.String errorCode, {{ className self }} details, java.lang.Throwable cause) {
         super(errorCode, cause);
         this.details = details;
     }

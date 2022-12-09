@@ -13,7 +13,7 @@ package {{ namedElementImplPackageName self }};
 */
 {{/ if  }}
 
-public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ daoFqName self }} {
+public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ daoFqName self }} {
     private final static String FQ_NAME = "{{ namedElementAsmName self }}";
 
 {{# if self.isMapped }}
@@ -106,7 +106,7 @@ public class {{ daoName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao
      * {@inheritDoc}
      */
     public {{ queryCustomizerFqName self }} query() {
-        return new {{ queryCustomizerName self }}Impl (asmUtils, dao, payloadValidator);
+        return new {{ queryCustomizerImplName self }} (asmUtils, dao, payloadValidator);
     }
 {{/ if }}
 

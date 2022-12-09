@@ -40,7 +40,7 @@
         <log4j.configuration>log4j.properties</log4j.configuration>
         <surefire-version>3.0.0-M5</surefire-version>
 
-        <judo-psm-generator-version>1.0.0.20221208_171357_54f98702_feature_JNG_4256_AddPsm2SdkCoreTemplates</judo-psm-generator-version>
+        <judo-psm-generator-version>1.0.0-SNAPSHOT</judo-psm-generator-version>
         <judo-meta-psm-version>1.2.4.20221208_130618_fd953c86_develop</judo-meta-psm-version>
     </properties>
 
@@ -390,7 +390,7 @@
                                 </helpers>
 
                                 <type>psm-sdk-core-dao-api</type>
-                                <handlebarsContextAccessor>hu.blackbelt.judo.psm.generator.sdk.core.StoredVariableHelper</handlebarsContextAccessor>
+                                <contextAccessor>hu.blackbelt.judo.psm.generator.sdk.core.StoredVariableHelper</contextAccessor>
                                 <templateParameters>
                                     <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                                     <implPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.impl</implPrefix>

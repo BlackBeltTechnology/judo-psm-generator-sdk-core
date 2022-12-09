@@ -1,16 +1,21 @@
 package hu.blackbelt.judo.psm.generator.sdk.core;
 
 import com.github.jknack.handlebars.ValueResolver;
+import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
+import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import static hu.blackbelt.judo.psm.generator.sdk.core.JavaApiHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isRelationOptionalType;
+import static hu.blackbelt.judo.psm.generator.sdk.core.StaticNavigationHelper.staticNavigationTransferObjectType;
 
 public class JavaImplHelper implements ValueResolver {
 
@@ -82,4 +87,28 @@ public class JavaImplHelper implements ValueResolver {
         return namedElementImplPackageName(staticNavigation) + "." + safeName(staticNavigation.getName() + "QueryCustomizerImpl");
     }
 
- }
+    public static String daoImplName(TransferObjectType transferObjectType) {
+        return daoName(transferObjectType) + "Impl";
+    }
+
+    public static String relationQueryCustomizerImplName(TransferObjectRelation transferObjectRelation) {
+        return relationQueryCustomizerName(transferObjectRelation) + "Impl";
+    }
+
+    public static String queryCustomizerImplName(TransferObjectType transferObjectType) {
+        return queryCustomizerName(transferObjectType) + "Impl";
+    }
+
+    public static String staticQueryNavigationQueryCustomizerImplName(StaticNavigation staticNavigation) {
+        return staticQueryNavigationQueryCustomizerName(staticNavigation) + "Impl";
+    }
+
+    public static String staticQueryNavigationImplName(StaticNavigation staticNavigation) {
+        return staticQueryNavigationName(staticNavigation) + "Impl";
+    }
+
+    public static String staticQueryDataImplName(StaticData staticData) {
+        return staticQueryDataName(staticData) + "Impl";
+    }
+
+}

@@ -9,7 +9,7 @@ package {{ staticQueryNavigationPackageName self }};
 
 public interface {{ staticQueryNavigationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.staticNavigationTransferObjectType }} {
 
-    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetType=self.staticQueryNavigationQueryCustomizerName queryCustomizer=self.staticNavigationTransferObjectType }}
+    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetTypeName=self.staticQueryNavigationQueryCustomizerName queryCustomizer=self.staticNavigationTransferObjectType }}
 
     {{# if self.isParametrizedStaticNavigation }}
     public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute({{ staticQueryNavigationParameterTypeFqName self }} parameter);

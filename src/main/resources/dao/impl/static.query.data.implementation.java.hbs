@@ -13,13 +13,13 @@ package {{ namedElementImplPackageName self }};
 */
 {{/ if  }}
 
-public class {{ staticQueryDataName self }}Impl extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ staticQueryDataFqName self }} {
+public class {{ staticQueryDataImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao implements {{ staticQueryDataFqName self }} {
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{# if self.hasParam }}{{ namedElementApiFqName self.staticDataParameterType }} parameter{{/ if }}) {
+    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{# if self.hasParam }}{{ staticQueryDataParameterTypeFqName self }} parameter{{/ if }}) {
         org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName self }}#{{ self.name }}").get();
         return java.util.Optional.ofNullable(
             {{# if self.hasParam }}

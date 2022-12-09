@@ -12,7 +12,7 @@ package {{ namedElementApiPackageName self }};
  * {{ self.documentation.decorateWithAsterisks }}
  */
 {{/ if  }}
-public interface {{ className self }}Initializer {
-    {{ className self }}Builder initBuilder();
+public interface {{ initializerClassName self }} {
+    {{ builderClassName self }} initBuilder();
 }
 

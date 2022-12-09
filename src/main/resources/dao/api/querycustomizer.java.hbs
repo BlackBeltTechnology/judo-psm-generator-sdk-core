@@ -12,7 +12,7 @@ package {{ queryCustomizerPackageName self }};
  */
 public interface {{ queryCustomizerName self }} {
 
-    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetType=self.queryCustomizerName queryCustomizer=self }}
+    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetTypeName=self.queryCustomizerName queryCustomizer=self }}
 
     /**
      * Search instances defined by query customizer.

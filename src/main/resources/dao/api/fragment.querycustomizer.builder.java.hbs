@@ -6,7 +6,7 @@
  * @param filter filter criteria
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetType }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter);
+{{ queryCustomizerRetTypeName }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter);
     {{/if}}
 {{/ each }}
 
@@ -16,7 +16,7 @@
  * @param customFilter custom filter criteria
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetType }} filterBy(java.lang.String customFilter);
+{{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter);
 
 {{# if queryCustomizer.hasAttribute }}
 /**
@@ -25,7 +25,7 @@
  * @param attribute order by attribute (ascending)
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetType }} orderBy({{ namedElementApiFqName queryCustomizer }}Attribute attribute);
+{{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute);
 
 /**
  * Order results.
@@ -33,7 +33,7 @@
  * @param attribute order by attribute (descending)
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetType }} orderByDescending({{ namedElementApiFqName queryCustomizer }}Attribute attribute);
+{{ queryCustomizerRetTypeName }} orderByDescending({{ attributeClassFqName queryCustomizer }} attribute);
 
 {{/ if }}
 
@@ -43,7 +43,7 @@
  * @param mask used to define which features are returned by query.
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetType }} maskedBy({{ namedElementApiFqName queryCustomizer }}Mask mask);
+{{ queryCustomizerRetTypeName }} maskedBy({{ maskClassFqName queryCustomizer }} mask);
 
 /**
  * Limit result set.
@@ -51,7 +51,7 @@
  * @param limit maximum number of result data
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetType }} limit(int limit);
+{{ queryCustomizerRetTypeName }} limit(int limit);
 
 /**
  * Offset result set.
@@ -59,4 +59,4 @@
  * @param offset of result data
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetType }} offset(int offset);
+{{ queryCustomizerRetTypeName }} offset(int offset);

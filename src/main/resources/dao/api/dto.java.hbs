@@ -28,10 +28,10 @@ public interface {{ className self }} {
     /**
      * Creates a builder for {@link {{ className self }} }.
      *
-     * @return A new {@link {{ className self }}Builder }
+     * @return A new {@link {{ builderClassName self }} }
      */
-    static {{ className self }}Builder builder() {
-        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ className self }}Builder.class, {{ className self }}.class)
+    static {{ builderClassName self }} builder() {
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderClassName self }}.class, {{ className self }}.class)
                 .withEnumMappingMethod("getOrdinal")
                 .withBuilderMethodPrefix("with")
                 .newInstance();
@@ -41,10 +41,10 @@ public interface {{ className self }} {
      * Creates a builder from a(n) {@link {{ className self }} } instance.
      *
      * @param instance the {@link {{ className self }} } instance from which the builder is created
-     * @return A crated {@link {{ className self }}Builder }
+     * @return A crated {@link {{ builderClassName self }} }
      */
-    static {{ className self }}Builder builderFrom({{ className self }} instance) {
-        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ className self }}Builder.class, instance)
+    static {{ builderClassName self }} builderFrom({{ className self }} instance) {
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderClassName self }}.class, instance)
                 .withEnumMappingMethod("getOrdinal")
                 .withBuilderMethodPrefix("with")
                 .newInstance();

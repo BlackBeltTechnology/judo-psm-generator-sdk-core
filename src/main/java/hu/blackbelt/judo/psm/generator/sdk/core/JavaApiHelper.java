@@ -8,15 +8,13 @@ import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.measure.MeasuredType;
 import hu.blackbelt.judo.meta.psm.namespace.*;
+import hu.blackbelt.judo.meta.psm.service.Parameter;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.*;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.AttributeHelper.isParametrizedAttribute;
@@ -24,6 +22,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.isRelationOptionalType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.RelationHelper.relationParameterType;
+import static hu.blackbelt.judo.psm.generator.sdk.core.StaticDataHelper.staticDataParameterType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.StaticNavigationHelper.staticNavigationParameterType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.StaticNavigationHelper.staticNavigationTransferObjectType;
 
@@ -65,7 +64,7 @@ public class JavaApiHelper implements ValueResolver {
         }
         if (context instanceof StaticNavigation) {
             StaticNavigation staticNavigation = (StaticNavigation) context;
-            if ("daoName".equals(name)) {
+            if ("staticQueryNavigationName".equals(name)) {
                 return staticQueryNavigationName(staticNavigation);
             } else if ("staticQueryNavigationFqName".equals(name)) {
                 return staticQueryNavigationFqName(staticNavigation);
@@ -187,7 +186,7 @@ public class JavaApiHelper implements ValueResolver {
     }
 
     public static String namedElementApiFqName(NamedElement namedElement) {
-        return apiPackageName() + namedElementPackageName(namedElement) + "." + StringUtils.capitalize(safeName(namedElement.getName()));
+        return apiPackageName() + namedElementPackageName(namedElement) + "." + StringUtils.capitalize(safeName(namedElementOriginalName(namedElement)));
     }
 
     public static String namedElementApiParentPath(NamedElement namedElement) {
@@ -209,8 +208,8 @@ public class JavaApiHelper implements ValueResolver {
         return StringUtils.capitalize(safeName(staticNavigation.getName() + "Dao"));
     }
 
-    public static String staticQueryDataName(StaticData transferObjectType) {
-        return StringUtils.capitalize(safeName(transferObjectType.getName() + "Dao"));
+    public static String staticQueryDataName(StaticData staticData) {
+        return StringUtils.capitalize(safeName(staticData.getName() + "Dao"));
     }
 
     public static String daoFqName(TransferObjectType transferObjectType) {
@@ -381,7 +380,14 @@ public class JavaApiHelper implements ValueResolver {
     }
 
     public static String className(TransferObjectType transferObjectType) {
-        return StringUtils.capitalize(safeName(transferObjectType.getName()));
+        String name = namedElementOriginalName(transferObjectType);
+        Optional<Annotation> parameterObject = transferObjectType.getAnnotations().stream()
+                .filter(a -> a.getName().equals("ParameterObject")).findFirst();
+        if (parameterObject.isPresent()) {
+            name = name + "Parameter";
+        }
+
+        return StringUtils.capitalize(safeName(name));
     }
 
     public static String attributeParameterTypeName(TransferAttribute transferAttribute) {
@@ -413,15 +419,76 @@ public class JavaApiHelper implements ValueResolver {
     }
 
     public static String staticQueryNavigationParameterTypeName(StaticNavigation staticNavigation) {
-        return StringUtils.capitalize(staticNavigationParameterType(staticNavigation).getName());
+        return StringUtils.capitalize(staticNavigationParameterType(staticNavigation).getName()) + "Parameter";
     }
 
     public static String staticQueryNavigationParameterTypeFqName(StaticNavigation staticNavigation) {
-        return namedElementApiFqName(staticNavigationParameterType(staticNavigation));
+        return namedElementApiFqName(staticNavigationParameterType(staticNavigation)) + "Parameter";
+    }
+
+    public static String staticQueryDataParameterTypeFqName(StaticData staticData) {
+        return namedElementApiFqName(staticDataParameterType(staticData)) + "Parameter";
     }
 
     public static String relationParameterTypeFqName(TransferObjectRelation transferObjectRelation) {
-        return namedElementApiFqName(relationParameterType(transferObjectRelation));
+        return namedElementApiFqName(relationParameterType(transferObjectRelation)) + "Parameter";
+    }
+
+    public static String exceptionClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Exception";
+    }
+
+    public static String exceptionClassFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "Exception";
+    }
+
+    public static String maskClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Mask";
+    }
+
+    public static String maskClassFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "Mask";
+    }
+
+    public static String builderClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Builder";
+    }
+
+    public static String builderClassFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "Builder";
+    }
+
+
+    public static String attributeClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Attribute";
+    }
+
+    public static String attributeClassFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "Attribute";
+    }
+
+    public static String referenceClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Reference";
+    }
+
+    public static String referenceClassFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "Reference";
+    }
+
+    public static String operationClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Operation";
+    }
+
+    public static String operationClassFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "Operation";
+    }
+
+    public static String initializerClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Initializer";
+    }
+
+    public static String initializerClassFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "Initializer";
     }
 
 }

@@ -10,7 +10,7 @@ package {{ namedElementImplPackageName self }};
 /**
  * Query customizer implementation for searching {@link {{ namedElementApiFqName self }} } instances.
  */
-public class {{ queryCustomizerName self }}Impl implements {{ queryCustomizerFqName self }} {
+public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqName self }} {
     protected final hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils;
     protected final hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao;
     protected final hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator;
@@ -20,13 +20,13 @@ public class {{ queryCustomizerName self }}Impl implements {{ queryCustomizerFqN
     protected java.lang.Integer limit;
     protected java.lang.Integer offset;
 
-    public {{ queryCustomizerName self }}Impl(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+    public {{ queryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
         this.asmUtils = asmUtils;
         this.dao = dao;
         this.payloadValidator = payloadValidator;
     }
 
-    {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetType=self.queryCustomizerFqName queryCustomizer=self }}
+    {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.queryCustomizerFqName queryCustomizer=self }}
 
     /**
      * {@inheritDoc}

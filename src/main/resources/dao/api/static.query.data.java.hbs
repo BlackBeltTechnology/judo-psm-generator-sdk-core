@@ -22,7 +22,7 @@ public interface {{ staticQueryDataName self }} {
     * @param parameter query parameter
     * @return query customizer result
     */
-    {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ namedElementApiFqName self.staticDataParameterType }} parameter);
+    {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ staticQueryDataParameterTypeFqName self }} parameter);
 
 {{ else }}
     /**
