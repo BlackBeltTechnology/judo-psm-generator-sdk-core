@@ -1,0 +1,109 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: {{{ cleanup template.factoryExpression }}}
+// Path expression: {{{ cleanup template.pathExpression }}}
+// Template name: {{ template.templateName }}
+
+package {{ namedElementImplPackageName self.container }};
+
+/**
+* Query customizer implementation for relation {{ self.name }}.
+*/
+public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementImplPackageName self.target }}.{{ queryCustomizerImplName self.target }} implements {{ relationQueryCustomizerFqName self }} {
+    private java.util.UUID id;
+
+    {{# if self.hasParam }}
+    private {{ relationParameterTypeFqName self }} parameter = null;
+
+    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, java.util.UUID id) {
+        this(asmUtils, dao, payloadValidator, id, null);
+    }
+
+    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, java.util.UUID id, {{ relationParameterTypeFqName self }} parameter) {
+        super(asmUtils, dao, payloadValidator);
+        this.id = id;
+        this.parameter = parameter;
+    }
+    {{ else }}
+    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, java.util.UUID id) {
+        super(asmUtils, dao, payloadValidator);
+        this.id = id;
+    }
+    {{/ if }}
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public {{{ relationTargetTypeDefinition self }}} execute({{# if self.hasParam }}{{ relationParameterTypeFqName self }} parameter{{/ if }}) {
+        {{# if self.hasParam }}
+        {{ relationParameterTypeFqName self }} effectiveParams = parameter;
+        if (effectiveParams == null) {
+            effectiveParams = this.parameter;
+        }
+        if (effectiveParams == null) {
+            effectiveParams = {{ relationParameterTypeFqName self }}.create();
+        }
+        {{/ if }}
+        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
+        if (limit != null) {
+            seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+        }
+        if (seekBuilder != null && offset != null) {
+            seekBuilder.offset(offset);
+        }
+        return java.util.Collections.unmodifiableList(dao.searchNavigationResultAt(id, asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+            .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
+            .orderByList(orderByList)
+            .mask(mask)
+            .seek(seekBuilder != null ? seekBuilder.build() : null)
+            {{# if self.hasParam }}
+            .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            {{/ if }}
+            .build())
+            .stream()
+            .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareTypeDefinition self }}.class, payload))
+            .collect(java.util.stream.Collectors.toList()));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public long count({{# if self.hasParam }}{{ relationParameterTypeFqName self }} parameter{{/ if }}) {
+        {{# if self.hasParam }}
+        {{ relationParameterTypeFqName self }} effectiveParams = parameter;
+        if (effectiveParams == null) {
+            effectiveParams = this.parameter;
+        }
+        if (effectiveParams == null) {
+            effectiveParams = {{ relationParameterTypeFqName self }}.create();
+        }
+        {{/ if }}
+        return dao.countNavigationResultAt(id, asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+            .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
+            {{# if self.hasParam }}
+            .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            {{/ if }}
+            .build());
+    }
+
+    {{# if self.hasParam }}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public {{{ relationTargetTypeDefinition self }}} execute() {
+      return this.execute(null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public long count() {
+        return this.count(null);
+    }
+    {{/ if }}
+}

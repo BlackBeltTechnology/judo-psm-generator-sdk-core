@@ -1,0 +1,36 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: {{{ cleanup template.factoryExpression }}}
+// Path expression: {{{ cleanup template.pathExpression }}}
+// Template name: {{ template.templateName }}
+
+package {{ namedElementApiPackageName self }};
+
+public interface {{ operationClassName self }} {
+
+{{# each self.allOperations as | operation | }}
+    /**
+     * {{ operation.documentation.decorateWithAsterisks }}
+     *
+    {{# if operation.hasParam }}
+     * @param {{ operation.input.name ~}}
+        {{# if operation.input.hasDocumentation }}
+            {{ operation.input.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName operation.input.type }}
+        {{/ if }}
+    {{/ if }}
+    {{# if operation.hasReturn }}
+     * @return
+        {{~# if operation.output.hasDocumentation }}
+            {{ operation.output.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName operation.output.type }}
+        {{/ if }}
+    {{/ if }}
+     */
+    {{{ operation.operationInfo.operationMethod }}}{{ operationThrows operation }};
+
+{{/ each }}
+}

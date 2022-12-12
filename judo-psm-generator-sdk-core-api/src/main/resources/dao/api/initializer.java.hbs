@@ -1,0 +1,18 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: {{{ cleanup template.factoryExpression }}}
+// Path expression: {{{ cleanup template.pathExpression }}}
+// Template name: {{ template.templateName }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+public interface {{ initializerClassName self }} {
+    {{ builderClassName self }} initBuilder();
+}
+

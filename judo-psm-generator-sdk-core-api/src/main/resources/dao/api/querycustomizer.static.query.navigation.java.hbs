@@ -1,0 +1,19 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: {{{ cleanup template.factoryExpression }}}
+// Path expression: {{{ cleanup template.pathExpression }}}
+// Template name: {{ template.templateName }}
+
+package {{ staticQueryNavigationPackageName self }};
+
+public interface {{ staticQueryNavigationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.staticNavigationTransferObjectType }} {
+
+    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetTypeName=self.staticQueryNavigationQueryCustomizerName queryCustomizer=self.staticNavigationTransferObjectType }}
+
+    {{# if self.isParametrizedStaticNavigation }}
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute({{ staticQueryNavigationParameterTypeFqName self }} parameter);
+
+    public long count({{ staticQueryNavigationParameterTypeFqName self }} parameter);
+    {{/ if }}
+}

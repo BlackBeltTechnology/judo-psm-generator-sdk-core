@@ -1,0 +1,31 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: {{{ cleanup template.factoryExpression }}}
+// Path expression: {{{ cleanup template.pathExpression }}}
+// Template name: {{ template.templateName }}
+
+package {{ queryCustomizerPackageName self }};
+
+/**
+ * Query customizer for searching {@link {{ className self }} } instances.
+ */
+public interface {{ queryCustomizerName self }} {
+
+    {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetTypeName=self.queryCustomizerName queryCustomizer=self }}
+
+    /**
+     * Search instances defined by query customizer.
+     *
+     * @return search result
+     */
+    java.util.List<{{ className self }}> execute();
+
+    /**
+     * Count instances defined by query customizer.
+     *
+     * @return number of search result
+     */
+    long count();
+
+}

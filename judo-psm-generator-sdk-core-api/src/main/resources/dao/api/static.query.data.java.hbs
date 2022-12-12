@@ -1,0 +1,36 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: {{{ cleanup template.factoryExpression }}}
+// Path expression: {{{ cleanup template.pathExpression }}}
+// Template name: {{ template.templateName }}
+
+package {{ staticQueryDataPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+* {{ self.documentation.decorateWithAsterisks }}
+*/
+{{/ if  }}
+
+public interface {{ staticQueryDataName self }} {
+
+{{# if self.hasParam }}
+    /**
+    * Create query customizer instance for query.
+    *
+    * @param parameter query parameter
+    * @return query customizer result
+    */
+    {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ staticQueryDataParameterTypeFqName self }} parameter);
+
+{{ else }}
+    /**
+    * Query instances defined by query customizer.
+    *
+    * @return query result
+    */
+    {{{ primitiveDataTypeDefinition self.staticDataType }}} execute();
+
+{{/ if }}
+}

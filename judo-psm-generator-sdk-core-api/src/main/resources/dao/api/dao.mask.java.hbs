@@ -1,0 +1,48 @@
+//////////////////////////////////////////////////////////////////////////////
+// G E N E R A T E D    C L A S S
+// ------------------------------
+// Factory expression: {{{ cleanup template.factoryExpression }}}
+// Path expression: {{{ cleanup template.pathExpression }}}
+// Template name: {{ template.templateName }}
+
+package {{ namedElementApiPackageName self }};
+
+/**
+ * Mask used by query customizer to return only a subset of features of {@link {{ className self }} } instances.
+ */
+public class {{ maskClassName self }} extends java.util.TreeMap<java.lang.String, java.lang.Object> {
+    private {{ maskClassName self }}() {
+    }
+{{# each self.attributes as | attribute | }}
+    /**
+     * Include attribute '{{ attribute.name }}'.
+     *
+     * @return {@link {{ maskClassName self }} } mask (builder)
+     */
+    public {{ maskClassName self }} with{{ attribute.name.firstToUpperCase }}() {
+        put({{ attributeClassName self }}.{{ attribute.name.camelCaseToSnakeCase }}.getName(), true);
+        return this;
+    }
+{{/ each }}
+{{# each self.allEmbeddedMappedRelation as | relation | }}
+    /**
+     * Include (aggregated) relation '{{ relation.name }}'.
+     *
+     * @param mask mask of relation type
+     * @return {@link {{ maskClassName self }} } mask (builder)
+     */
+    public {{ maskClassName self }} with{{ relation.name.firstToUpperCase }}({{ relationTargetBareTypeDefinition relation }}Mask mask) {
+        put({{ referenceClassName self }}.{{ relation.name.camelCaseToSnakeCase }}.getName(), mask);
+        return this;
+    }
+{{/ each }}
+
+    /**
+     * Get empty mask of {{ className self }} for query customizer.
+     *
+     * @return {@link {{ maskClassName self }} } Create builder empty mask instance.
+     */
+    public static {{ maskClassName self }} {{ namedElementVariableName self }}Mask() {
+        return new {{ maskClassName self }}();
+    }
+}
