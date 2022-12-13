@@ -1,30 +1,35 @@
 templates:
 - name: dao.implementation.java
-  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #daoName(#self) + 'Impl.java'"
+  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #daoImplName(#self) + '.java'"
   templateName: dao/impl/dao.implementation.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
 - name: querycustomizer.implementation.java
-  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #queryCustomizerName(#self) + 'Impl.java'"
+  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #queryCustomizerImplName(#self) + '.java'"
   templateName: dao/impl/querycustomizer.implementation.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
 
 - name: querycustomizer.relation.implementation.java
-  pathExpression: "'/' + #namedElementImplParentPath(#self.eContainer()) + '/' + #relationQueryCustomizerName(#self) + 'Impl.java'"
+  pathExpression: "'/' + #namedElementImplParentPath(#self.eContainer()) + '/' + #relationQueryCustomizerImplName(#self) + '.java'"
   templateName: dao/impl/querycustomizer.relation.implementation.java.hbs
   factoryExpression: "#allTransferRelationForQuery(#model)"
 
 - name: static.query.navigation.implementation.java
-  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #staticQueryNavigationName(#self) + 'Impl.java'"
+  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #staticQueryNavigationImplName(#self) + '.java'"
   templateName: dao/impl/static.query.navigation.implementation.java.hbs
   factoryExpression: "#allStaticNavigation(#model)"
 
 - name: static.query.data.implementation.java
-  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #staticQueryDataName(#self) + 'Impl.java'"
+  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #staticQueryDataImplName(#self) + '.java'"
   templateName: dao/impl/static.query.data.implementation.java.hbs
   factoryExpression: "#allStaticData(#model)"
 
 - name: querycustomizer.static.query.navigation.implementation.java
-  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #staticQueryNavigationQueryCustomizerName(#self) + 'Impl.java'"
+  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #staticQueryNavigationQueryCustomizerImplName(#self) + '.java'"
   templateName: dao/impl/querycustomizer.static.query.navigation.implementation.java.hbs
   factoryExpression: "#allStaticNavigation(#model)"
+
+- name: initializer.implementation.java
+  pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #initializerImplName(#self) + '.java'"
+  templateName: dao/impl/initializer.impl.java.hbs
+  factoryExpression: "#allInitializerTransferObjectType(#model)"

@@ -7,6 +7,7 @@ import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper;
+import hu.blackbelt.judo.psm.generator.sdk.core.api.ThreadLocalContextHolder;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -15,9 +16,12 @@ import java.util.Set;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isRelationOptionalType;
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper.getImplPrefixLocal;
 
 public class JavaImplHelper implements ValueResolver {
+
+    public static synchronized String getImplPrefixLocal() {
+        return (String) ThreadLocalContextHolder.getVariable("implPrefix");
+    }
 
     @Override
     public Object resolve(Object context, String name) {
@@ -42,6 +46,13 @@ public class JavaImplHelper implements ValueResolver {
             StaticNavigation staticNavigation = (StaticNavigation) context;
             if ("staticQueryNavigationQueryCustomizerImplFqName".equals(name)) {
                 return staticQueryNavigationQueryCustomizerImplFqName(staticNavigation);
+            }
+        }
+
+        if (context instanceof StaticData) {
+            StaticData staticData = (StaticData) context;
+            if ("staticQueryDataImplName".equals(name)) {
+                return staticQueryDataImplName(staticData);
             }
         }
 
@@ -109,6 +120,10 @@ public class JavaImplHelper implements ValueResolver {
 
     public static String staticQueryDataImplName(StaticData staticData) {
         return staticQueryDataName(staticData) + "Impl";
+    }
+
+    public static String initializerImplName(TransferObjectType initializer) {
+        return initializerClassName(initializer) + "Impl";
     }
 
 }

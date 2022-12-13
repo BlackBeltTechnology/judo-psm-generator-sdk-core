@@ -52,6 +52,9 @@
                         <uris>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-api:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-impl:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-spring:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-osgi:${project.version}</uri>
                         </uris>
                         <helpers>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper</helper>
@@ -59,13 +62,14 @@
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.StringHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper</helper>
-                            <helper>hu.blackbelt.judo.psm.generator.sdk.core.impl.JavaImplHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.OperationHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.StaticNavigationHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.StaticDataHelper</helper>
+                            <helper>hu.blackbelt.judo.psm.generator.sdk.core.impl.JavaImplHelper</helper>
+                            <helper>hu.blackbelt.judo.psm.generator.sdk.core.guice.GuiceHelper</helper>
                         </helpers>
 
                         <type>psm-sdk-core</type>
@@ -73,6 +77,8 @@
                         <templateParameters>
                             <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                             <implPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.impl</implPrefix>
+                            <guicePrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.impl</guicePrefix>
+
                             <generateOptionalTypes>true</generateOptionalTypes>
                             <generatePayloadValidator>true</generatePayloadValidator>
                         </templateParameters>

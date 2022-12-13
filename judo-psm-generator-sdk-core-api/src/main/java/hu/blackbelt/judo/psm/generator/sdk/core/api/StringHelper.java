@@ -1,15 +1,10 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
-import com.github.jknack.handlebars.ValueResolver;
 import com.google.common.base.CaseFormat;
-
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
 
 import static com.github.jknack.handlebars.internal.lang3.StringUtils.*;
 
-public class StringHelper implements ValueResolver {
+public class StringHelper extends StaticMethodValueResolver {
 
     @Override
     public Object resolve(Object context, String name) {
@@ -18,30 +13,9 @@ public class StringHelper implements ValueResolver {
                 return capitalize((String) context);
             } else if ("firstToLowerCase".equals(name)) {
                 return uncapitalize((String) context);
-            } else if ("lower".equals(name)) {
-                return lowerCase((String) context);
-            } else if ("upper".equals(name)) {
-                return upperCase((String) context);
-            } else if ("camelCaseToSnakeCase".equals(name)) {
-                return camelCaseToSnakeCase((String) context);
-            } else if ("decorateWithAsterisks".equals(name)) {
-                return decorateWithAsterisks((String) context);
-            } else if ("cleanup".equals(name)) {
-                return cleanup((String) context);
             }
         }
-
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Object resolve(final Object context) {
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Set<Map.Entry<String, Object>> propertySet(Object context) {
-        return new HashSet<>();
+        return super.resolve(context, name);
     }
 
     public static String lowerCase(String string) {

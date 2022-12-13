@@ -1,6 +1,5 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
-import com.github.jknack.handlebars.ValueResolver;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.*;
@@ -15,54 +14,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isPar
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.*;
 
-public class ObjectTypeHelper implements ValueResolver {
-
-    @Override
-    public Object resolve(Object context, String name) {
-        if (context instanceof TransferObjectType) {
-            TransferObjectType transferObjectType = (TransferObjectType) context;
-            if ("container".equals(name)) {
-                return transferObjectType.eContainer();
-            } else if ("isActorType".equals(name)) {
-                return isActorType(transferObjectType);
-            } else if ("isOptional".equals(name)) {
-                return isOptional(transferObjectType);
-            } else if ("isQueryCustomizer".equals(name)) {
-                return isQueryCustomizer(transferObjectType);
-            } else if ("isMetadataType".equals(name)) {
-                return isMetadataType(transferObjectType);
-            } else if ("isGetRangeInputType".equals(name)) {
-                return isGetRangeInputType(transferObjectType);
-            } else if ("isDao".equals(name)) {
-                return isDao(transferObjectType);
-            } else if ("isInitializer".equals(name)) {
-                return isInitializer(transferObjectType);
-            } else if ("isFaultType".equals(name)) {
-                return isFaultType(transferObjectType);
-            } else if ("isMapped".equals(name)) {
-                return isMapped(transferObjectType);
-            } else if ("hasOperation".equals(name)) {
-                return hasOperation(transferObjectType);
-            } else if ("hasAttribute".equals(name)) {
-                return hasAttribute(transferObjectType);
-            } else if ("allOperations".equals(name)) {
-                return allOperations(transferObjectType);
-            } else if ("allParametrizedAttribute".equals(name)) {
-                return allParametrizedAttribute(transferObjectType);
-            } else if ("allAttribute".equals(name)) {
-                return allAttribute(transferObjectType);
-            } else if ("transferRelationsForQuery".equals(name)) {
-                return transferRelationsForQuery(transferObjectType);
-            } else if ("allEmbeddedRelation".equals(name)) {
-                return allEmbeddedRelation(transferObjectType);
-            } else if ("allEmbeddedMappedRelation".equals(name)) {
-                return allEmbeddedMappedRelation(transferObjectType);
-            } else if ("allParametrizedRelation".equals(name)) {
-                return allParametrizedRelation(transferObjectType);
-            }
-        }
-        return UNRESOLVED;
-    }
+public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     @Override
     public Object resolve(final Object context) {

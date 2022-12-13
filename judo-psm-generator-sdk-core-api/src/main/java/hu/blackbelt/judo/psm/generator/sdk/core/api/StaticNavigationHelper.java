@@ -1,6 +1,5 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
-import com.github.jknack.handlebars.ValueResolver;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
@@ -13,24 +12,17 @@ import java.util.Set;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
 
-public class StaticNavigationHelper implements ValueResolver {
+public class StaticNavigationHelper extends StaticMethodValueResolver {
 
     @Override
     public Object resolve(Object context, String name) {
         if (context instanceof StaticNavigation) {
             StaticNavigation staticNavigation = (StaticNavigation) context;
-            if ("staticNavigationTransferObjectType".equals(name)) {
-                return staticNavigationTransferObjectType(staticNavigation);
-            } else if ("staticNavigationParameterType".equals(name)) {
-                return staticNavigationParameterType(staticNavigation);
-            } else if ("isParametrizedStaticNavigation".equals(name)) {
-                return isParametrizedStaticNavigation(staticNavigation);
-            } else if ("hasParam".equals(name)) {
+            if ("hasParam".equals(name)) {
                 return isParametrizedStaticNavigation(staticNavigation);
             }
         }
-
-        return UNRESOLVED;
+        return super.resolve(context, name);
     }
 
     @Override

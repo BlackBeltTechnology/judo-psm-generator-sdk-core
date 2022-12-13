@@ -1,6 +1,5 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
-import com.github.jknack.handlebars.ValueResolver;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
 import hu.blackbelt.judo.meta.psm.data.Relation;
@@ -13,8 +12,7 @@ import java.util.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isMapped;
 
-public class RelationHelper implements ValueResolver {
-
+public class RelationHelper extends StaticMethodValueResolver {
 
     @Override
     public Object resolve(Object context, String name) {
@@ -22,47 +20,10 @@ public class RelationHelper implements ValueResolver {
             TransferObjectRelation transferObjectRelation = (TransferObjectRelation) context;
             if ("container".equals(name)) {
                 return transferObjectRelation.eContainer();
-            } else if ("associationEnd".equals(name)) {
-                return associationEnd(transferObjectRelation);
-            } else if ("opposite".equals(name)) {
-                return opposite(transferObjectRelation);
-            } else if ("isCreateAllowed".equals(name)) {
-                return isCreateAllowed(transferObjectRelation);
-            } else if ("isSetAllowed".equals(name)) {
-                return isSetAllowed(transferObjectRelation);
-            } else if ("isUnsetAllowed".equals(name)) {
-                return isUnsetAllowed(transferObjectRelation);
-            } else if ("isAddAllowed".equals(name)) {
-                return isAddAllowed(transferObjectRelation);
-            } else if ("isRemoveAllowed".equals(name)) {
-                return isRemoveAllowed(transferObjectRelation);
-            } else if ("isDerived".equals(name)) {
-                return isDerived(transferObjectRelation);
-            } else if ("isParametrizedRelation".equals(name)) {
-                return isParametrizedRelation(transferObjectRelation);
-            } else if ("isRelationOptionalType".equals(name)) {
-                return isRelationOptionalType(transferObjectRelation);
-            } else if ("isParameterTypeEmpty".equals(name)) {
-                return isParameterTypeEmpty(transferObjectRelation);
-            } else if ("hasParam".equals(name)) {
-                return !isParameterTypeEmpty(transferObjectRelation);
-            } else if ("relationParameterType".equals(name)) {
-                return relationParameterType(transferObjectRelation);
             }
         }
-        return UNRESOLVED;
+        return super.resolve(context, name);
     }
-
-    @Override
-    public Object resolve(final Object context) {
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Set<Map.Entry<String, Object>> propertySet(Object context) {
-        return new HashSet<>();
-    }
-
 
     public static Optional<AssociationEnd> associationEnd(TransferObjectRelation transferObjectRelation) {
         if (transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof AssociationEnd) {

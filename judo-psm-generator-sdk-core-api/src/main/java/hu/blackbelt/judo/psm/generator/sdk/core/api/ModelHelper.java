@@ -1,13 +1,11 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
-import com.github.jknack.handlebars.ValueResolver;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.service.*;
 import hu.blackbelt.judo.meta.psm.support.PsmModelResourceSupport;
 import hu.blackbelt.judo.meta.psm.type.*;
-import lombok.extern.java.Log;
 import org.eclipse.emf.ecore.EObject;
 
 import java.util.*;
@@ -16,62 +14,7 @@ import java.util.stream.Collectors;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isDao;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isDerived;
 
-@Log
-public class ModelHelper implements ValueResolver {
-
-    @Override
-    public Object resolve(Object context, String name) {
-        if (context instanceof Model) {
-            Model model = (Model) context;
-            if ("allUnmappedTransferObjectType".equals(name)) {
-                return allUnmappedTransferObjectType(model);
-            } else if ("allTransferObjectType".equals(name)) {
-                return allTransferObjectType(model);
-            } else if ("allStaticNavigation".equals(name)) {
-                return allStaticNavigation(model);
-            } else if ("allStaticData".equals(name)) {
-                return allStaticData(model);
-            } else if ("allEnumType".equals(name)) {
-                return allEnumType(model);
-            } else if ("allAttributeTransferObjectType".equals(name)) {
-                return allAttributeTransferObjectType(model);
-            } else if ("allInitializerTransferObjectType".equals(name)) {
-                return allInitializerTransferObjectType(model);
-            } else if ("allFaultTransferObjectType".equals(name)) {
-                return allFaultTransferObjectType(model);
-            } else if ("allMappedTransferObjectType".equals(name)) {
-                return allMappedTransferObjectType(model);
-            } else if ("allTransferRelationForQuery".equals(name)) {
-                return allTransferRelationForQuery(model);
-            } else if ("allRelationTransferObjectType".equals(name)) {
-                return allRelationTransferObjectType(model);
-            }
-        }
-        if (context instanceof NamespaceElement) {
-            NamespaceElement namespaceElement = (NamespaceElement) context;
-            if ("hasDocumentation".equals(name)) {
-                return hasDocumentation(namespaceElement);
-            }
-        }
-        if (context instanceof NamedElement) {
-            NamedElement namedElement = (NamedElement) context;
-            if ("documentation".equals(name)) {
-                return documentation(namedElement);
-            }
-        }
-
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Object resolve(final Object context) {
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Set<Map.Entry<String, Object>> propertySet(Object context) {
-        return new HashSet<>();
-    }
+public class ModelHelper extends StaticMethodValueResolver {
 
     public synchronized static PsmModelResourceSupport modelWrapper(Model model) {
         PsmModelResourceSupport modelWrapper = PsmModelResourceSupport.psmModelResourceSupportBuilder()

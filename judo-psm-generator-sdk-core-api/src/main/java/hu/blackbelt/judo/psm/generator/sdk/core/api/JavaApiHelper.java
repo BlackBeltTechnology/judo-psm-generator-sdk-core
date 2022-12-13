@@ -1,6 +1,5 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
-import com.github.jknack.handlebars.ValueResolver;
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
@@ -25,159 +24,19 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticDataHelper.stat
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticNavigationHelper.staticNavigationParameterType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticNavigationHelper.staticNavigationTransferObjectType;
 
-public class JavaApiHelper implements ValueResolver {
-
-    @Override
-    public Object resolve(Object context, String name) {
-        if (context instanceof Model) {
-            Model model = (Model) context;
-            if ("allDaoTransferObjectType".equals(name)) {
-                return allDaoTransferObjectType(model);
-            } else if ("allTransferObjectType".equals(name)) {
-                return allTransferObjectType(model);
-            } else if ("allStaticNavigation".equals(name)) {
-                return allStaticNavigation(model);
-            } else if ("allStaticData".equals(name)) {
-                return allStaticData(model);
-            } else if ("allEnumType".equals(name)) {
-                return allEnumType(model);
-            }
-        }
-        if (context instanceof TransferObjectType) {
-            TransferObjectType transferObjectType = (TransferObjectType) context;
-            if ("daoName".equals(name)) {
-                return daoName(transferObjectType);
-            } else if ("daoFqName".equals(name)) {
-                return daoFqName(transferObjectType);
-            } else if ("queryCustomizerFqName".equals(name)) {
-                return queryCustomizerFqName(transferObjectType);
-            } else if ("queryCustomizerName".equals(name)) {
-                return queryCustomizerName(transferObjectType);
-//            } else if ("dtoPackageName".equals(name)) {
-//                return dtoPackageName(transferObjectType);
-            } else if ("queryCustomizerPackageName".equals(name)) {
-                return queryCustomizerPackageName(transferObjectType);
-            } else if ("className".equals(name)) {
-                return className(transferObjectType);
-            }
-        }
-        if (context instanceof StaticNavigation) {
-            StaticNavigation staticNavigation = (StaticNavigation) context;
-            if ("staticQueryNavigationName".equals(name)) {
-                return staticQueryNavigationName(staticNavigation);
-            } else if ("staticQueryNavigationFqName".equals(name)) {
-                return staticQueryNavigationFqName(staticNavigation);
-            } else if ("staticQueryNavigationPackageName".equals(name)) {
-                return staticQueryNavigationPackageName(staticNavigation);
-            } else if ("staticQueryNavigationQueryCustomizerName".equals(name)) {
-                return staticQueryNavigationQueryCustomizerName(staticNavigation);
-            } else if ("staticQueryNavigationQueryCustomizerFqName".equals(name)) {
-                return staticQueryNavigationQueryCustomizerFqName(staticNavigation);
-            } else if ("staticQueryNavigationQueryCustomizerPackageName".equals(name)) {
-                return staticQueryNavigationQueryCustomizerPackageName(staticNavigation);
-            } else if ("staticQueryNavigationTargetTypeName".equals(name)) {
-                return staticQueryNavigationTargetTypeName(staticNavigation);
-            } else if ("staticQueryNavigationTargetTypeFqName".equals(name)) {
-                return staticQueryNavigationTargetTypeFqName(staticNavigation);
-            } else if ("staticQueryNavigationParameterTypeName".equals(name)) {
-                return staticQueryNavigationParameterTypeName(staticNavigation);
-            } else if ("staticQueryNavigationParameterTypeFqName".equals(name)) {
-                return staticQueryNavigationParameterTypeFqName(staticNavigation);
-            }
-        }
-        if (context instanceof StaticData) {
-            StaticData staticData = (StaticData) context;
-            if ("staticQueryDataName".equals(name)) {
-                return staticQueryDataName(staticData);
-            } else if ("staticQueryDataFqName".equals(name)) {
-                return staticQueryDataFqName(staticData);
-            } else if ("staticQueryDataPackageName".equals(name)) {
-                return staticQueryDataPackageName(staticData);
-            }
-        }
-        if (context instanceof TransferObjectRelation) {
-            TransferObjectRelation transferObjectRelation = (TransferObjectRelation) context;
-            if ("relationQueryCustomizerName".equals(name)) {
-                return relationQueryCustomizerName(transferObjectRelation);
-            } else if ("relationQueryCustomizerFqName".equals(name)) {
-                return relationQueryCustomizerFqName(transferObjectRelation);
-            } else if ("relationQueryCustomizerPackageName".equals(name)) {
-                return relationQueryCustomizerPackageName(transferObjectRelation);
-            } else if ("relationTargetBareTypeDefinition".equals(name)) {
-                return relationTargetBareTypeDefinition(transferObjectRelation);
-            } else if ("relationTargetTypeDefinition".equals(name)) {
-                return relationTargetTypeDefinition(transferObjectRelation);
-            } else if ("relationParameterTypeFqName".equals(name)) {
-                return relationParameterTypeFqName(transferObjectRelation);
-            }
-        }
-        if (context instanceof EnumerationType) {
-            EnumerationType enumerationType = (EnumerationType) context;
-            if ("enumName".equals(name)) {
-                return enumName(enumerationType);
-            } else if ("enumPackageName".equals(name)) {
-                return enumPackageName(enumerationType);
-            } else if ("enumFqName".equals(name)) {
-                return enumFqName(enumerationType);
-            }
-        }
-        if (context instanceof TransferAttribute) {
-            TransferAttribute transferAttribute = (TransferAttribute) context;
-            if ("attributeFilterTypeName".equals(name)) {
-                return attributeFilterTypeName(transferAttribute);
-            } else if ("attributeParameterTypeName".equals(name)) {
-                return attributeParameterTypeName(transferAttribute);
-            } else if ("attributeTargetTypeDefinition".equals(name)) {
-                return attributeTargetTypeDefinition(transferAttribute);
-            }
-        }
-        if (context instanceof Primitive) {
-            Primitive primitive = (Primitive) context;
-            if ("primitiveDataTypeDefinition".equals(name)) {
-                return primitiveDataTypeDefinition(primitive);
-            }
-        }
-        if (context instanceof NamespaceElement) {
-            NamespaceElement namespaceElement = (NamespaceElement) context;
-            if ("namespaceElementApiFqPath".equals(name)) {
-                return namespaceElementApiFqPath(namespaceElement);
-            }
-        }
-        if (context instanceof NamedElement) {
-            NamedElement namedElement = (NamedElement) context;
-            if ("namedElementApiPackageName".equals(name)) {
-                return namedElementApiPackageName(namedElement);
-            } else if ("namedElementApiParentPath".equals(name)) {
-                return namedElementApiParentPath(namedElement);
-            } else if ("namedElementFqName".equals(name)) {
-                return namedElementFqName(namedElement);
-            } else if ("modelFqName".equals(name)) {
-                return modelFqName(namedElement);
-            } else if ("namedElementApiFqName".equals(name)) {
-                return namedElementApiFqName(namedElement);
-            }
-        }
-
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Object resolve(final Object context) {
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Set<Map.Entry<String, Object>> propertySet(Object context) {
-        return new HashSet<>();
-    }
+public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String namespaceElementApiFqPath(NamespaceElement namespaceElement) {
-        return ((StoredVariableHelper.getApiPrefixLocal().equals("") ? "" : StoredVariableHelper.getApiPrefixLocal() + ".")).replaceAll(".", "/")
+        return ((StoredVariableHelper.getApiPrefixLocal().equals("")
+                    ? ""
+                    : StoredVariableHelper.getApiPrefixLocal() + ".")).replaceAll(".", "/")
                 + fqName(namespaceElement.getNamespace(), "/", true);
     }
 
     public static String apiPackageName() {
-        return (StoredVariableHelper.getApiPrefixLocal().equals("") ? "" : StoredVariableHelper.getApiPrefixLocal() + ".");
+        return (StoredVariableHelper.getApiPrefixLocal().equals("")
+                ? ""
+                : StoredVariableHelper.getApiPrefixLocal() + ".");
     }
 
     public static String namedElementApiPackageName(NamedElement namedElement) {
@@ -185,7 +44,8 @@ public class JavaApiHelper implements ValueResolver {
     }
 
     public static String namedElementApiFqName(NamedElement namedElement) {
-        return apiPackageName() + namedElementPackageName(namedElement) + "." + StringUtils.capitalize(safeName(namedElementOriginalName(namedElement)));
+        return apiPackageName() + namedElementPackageName(namedElement) +
+                "." + StringUtils.capitalize(safeName(namedElementOriginalName(namedElement)));
     }
 
     public static String namedElementApiParentPath(NamedElement namedElement) {
