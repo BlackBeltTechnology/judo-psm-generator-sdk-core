@@ -1,0 +1,27 @@
+{{> fragment.header.hbs }}
+
+package {{ springPackageName }};
+
+@org.springframework.context.annotation.Configuration
+public class {{ springDaoProviderModuleName self }} {
+
+    @org.springframework.beans.factory.annotation.Autowired
+    hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator;
+
+    {{# each self.allDaoTransferObjectType as | dao |}}
+    @org.springframework.context.annotation.Bean
+    {{ daoFqName dao }} {{ springProviderMethodName dao }}() {
+        {{ daoImplFqName dao }} daoImpl = new {{ daoImplFqName dao }}();
+        daoImpl.setDao(dao);
+        daoImpl.setAsmModel(asmModel);
+        daoImpl.setPayloadValidator(payloadValidator);
+        return daoImpl;
+    }
+    {{/ each}}
+}

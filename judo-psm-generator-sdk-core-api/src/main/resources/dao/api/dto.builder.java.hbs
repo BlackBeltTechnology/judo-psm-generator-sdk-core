@@ -1,0 +1,51 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+
+public interface {{ builderClassName self }} {
+    /**
+     * Sets the __identifier of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
+     *
+     * @param __identifier the {@link java.util.UUID} instance to be set
+     * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
+     */
+    {{ builderClassName self }} with__identifier(java.util.UUID __identifier);
+
+{{# each self.attributes as | attribute | }}
+    /**
+     * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
+     *
+     * @param {{ namedElementVariableName attribute }} of the {@link {{ className self }} } to be set
+     * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
+     */
+    {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
+
+{{/ each }}
+
+{{# each self.allEmbeddedMappedRelation as | relation | }}
+    {{# unless relation.isDerived }}
+    /**
+    * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
+    *
+    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+    * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
+    */
+    {{ builderClassName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+
+    {{/ unless }}
+{{/ each }}
+
+    /**
+     * Creates a(n) {@link {{ className self }} } instance based on the {@link {{ builderClassName self }} } instance.
+     *
+     * @return {@link {{ className self }} } instance.
+     */
+    {{ className self }} build();
+
+}
