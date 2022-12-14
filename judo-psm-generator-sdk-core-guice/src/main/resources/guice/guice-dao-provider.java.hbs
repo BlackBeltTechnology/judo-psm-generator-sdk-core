@@ -2,40 +2,23 @@
 
 package {{ guicePackageName }};
 
-public class [%= getGuiceDaoProviderModuleName() %] extends com.google.inject.AbstractModule {
+public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.AbstractModule {
 
     protected void configure() {
     }
 
-    [% for (dto in getAllDTOs()) {
-        if (asmUtils.isMappedTransferObjectType(dto)) {
-            var daoInterfaceName = dto.getClassName() + "Dao";
-    %]
+    {{# each self.allDaoTransferObjectType as | dao |}}
     @com.google.inject.Provides
-    [%= getSdkPrefix() + dto.getDtoTypeName()%].[%= daoInterfaceName%] provide_[%= (getSdkPrefix() + dto.getDtoTypeName() + daoInterfaceName).replaceAll("\\.", "__") %](hu.blackbelt.judo.dao.api.DAO dao, hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
-            [%=  getInternalPrefix() + dto.getDtoTypeName()%]DaoImpl daoImpl = new [%=  getInternalPrefix() + dto.getDtoTypeName()%]DaoImpl();
+    {{ daoFqName dao }} {{ guiceProviderMethodName dao }}(
+            hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao,
+            hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
+            hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+        {{ daoImplFqName dao }} daoImpl = new {{ daoImplFqName dao }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
         daoImpl.setPayloadValidator(payloadValidator);
-
         return daoImpl;
     }
 
-[%        }
-     }%]
-
-     [% for (dto in getAllStaticQueryDTOs()) {
-             var daoInterfaceName = dto.getClassName() + "Dao";
-         %]
-         @com.google.inject.Provides
-         [%= getSdkPrefix() + dto.getDtoTypeName()%].[%= daoInterfaceName%] provide_[%= (getSdkPrefix() + dto.getDtoTypeName() + daoInterfaceName).replaceAll("\\.", "__") %](hu.blackbelt.judo.dao.api.DAO dao, hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
-                 [%=  getInternalPrefix() + dto.getDtoTypeName()%]DaoImpl daoImpl = new [%=  getInternalPrefix() + dto.getDtoTypeName()%]DaoImpl();
-             daoImpl.setDao(dao);
-             daoImpl.setAsmModel(asmModel);
-             daoImpl.setPayloadValidator(payloadValidator);
-
-             return daoImpl;
-         }
-[%
-      }%]
+    {{/ each}}
 }

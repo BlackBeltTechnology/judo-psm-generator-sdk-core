@@ -14,4 +14,16 @@
     <name>JUDO PSM Generator SDK Core Spring</name>
     <description>JUDO PSM Core SDK Generator Spring helpers and templates</description>
 
+    <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-impl</artifactId>
+        </dependency>
+    </dependencies>
+
 </project>

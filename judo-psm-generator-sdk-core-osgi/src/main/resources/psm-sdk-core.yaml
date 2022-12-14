@@ -1,2 +1,6 @@
 templates:
+  - name: osgi-dao-interface.scr.xml
+    pathExpression: "'OSGI-INF/' + #daoImplFqName(#self) + '.scr.xml'"
+    templateName: osgi/osgi-dao-interface.scr.xml.hbs
+    factoryExpression: "#allDaoTransferObjectType(#model)"
 
