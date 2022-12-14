@@ -24,7 +24,21 @@ public interface {{ builderClassName self }} {
      * @param {{ namedElementVariableName attribute }} of the {@link {{ className self }} } to be set
      * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
      */
-    {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetTypeDefinition attribute }} {{ namedElementVariableName attribute }});
+    {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
+
+{{/ each }}
+
+{{# each self.allEmbeddedMappedRelation as | relation | }}
+    {{# unless relation.isDerived }}
+    /**
+    * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
+    *
+    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+    * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
+    */
+    {{ builderClassName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+
+    {{/ unless }}
 {{/ each }}
 
     /**

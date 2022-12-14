@@ -49,12 +49,13 @@ public interface {{ className self }} {
     {{> dao/api/fragment.dto.identifier.java.hbs self=self }}
     {{/ if }}
 
-    {{# each self.embeddedRelations as | relation | }}
+    {{# each self.allEmbeddedMappedRelation as | relation | }}
     /**
      * Get the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
-     * @return {@link {{{ relationTargetTypeDefinition relation }}} }
+     * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetBareTypeDefinition relation }} }
      */
+
     {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
         {{# unless relation.isDerived }}
     /**
@@ -70,7 +71,7 @@ public interface {{ className self }} {
     /**
      * Get the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *
-     * @return The value of {{{ attribute.name }}} attribute
+     * @return The {{# if attribute.isOptionalAttribute }} {@link java.util.Optional} of {{/if}}value of {{{ attribute.name }}} attribute
      */
     {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}();
 

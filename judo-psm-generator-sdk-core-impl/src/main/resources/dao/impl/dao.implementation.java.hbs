@@ -89,11 +89,11 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }
 
-{{# each self.singleRelations as | relation | }}
+{{# each self.allSingleAssociations as | relation | }}
     {{> dao/impl/fragment.dao.single.relation.implementation.java.hbs self=self relation=relation }}
 {{/ each }}
 
-{{# each self.multiRelations as | relation | }}
+{{# each self.allMultiAssocioations as | relation | }}
     {{> dao/impl/fragment.dao.multi.relation.implementation.java.hbs self=self relation=relation }}
 {{/ each }}
 
@@ -105,7 +105,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     }
 {{/ if }}
 
-{{# each self.transferRelationsForQuery as | relation | }}
+{{# each self.allTransferRelationsForQuery as | relation | }}
     {{> dao/impl/fragment.dao.query.relation.implementation.java.hbs self=self relation=relation }}
 {{/ each }}
 }

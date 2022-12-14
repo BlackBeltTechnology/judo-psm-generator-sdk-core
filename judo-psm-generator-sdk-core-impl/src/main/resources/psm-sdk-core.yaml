@@ -12,7 +12,7 @@ templates:
 - name: querycustomizer.relation.implementation.java
   pathExpression: "'/' + #namedElementImplParentPath(#self.eContainer()) + '/' + #relationQueryCustomizerImplName(#self) + '.java'"
   templateName: dao/impl/querycustomizer.relation.implementation.java.hbs
-  factoryExpression: "#allTransferRelationForQuery(#model)"
+  factoryExpression: "#allTransferRelationTypeForQuery(#model)"
 
 - name: static.query.navigation.implementation.java
   pathExpression: "'/' + #namedElementImplParentPath(#self) + '/' + #staticQueryNavigationImplName(#self) + '.java'"

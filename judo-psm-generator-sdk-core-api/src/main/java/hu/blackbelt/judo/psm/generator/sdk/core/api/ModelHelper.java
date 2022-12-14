@@ -62,7 +62,7 @@ public class ModelHelper extends StaticMethodValueResolver {
                 .collect(Collectors.toList());
     }
 
-    public static List<TransferObjectType> allAttributeTransferObjectType(Model model) {
+    public static List<TransferObjectType> allAttributesTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .filter(ObjectTypeHelper::isDao)
                 .filter(t -> t.getAttributes().size() > 0)
@@ -98,7 +98,7 @@ public class ModelHelper extends StaticMethodValueResolver {
         return modelWrapper(model).getStreamOfPsmServiceMappedTransferObjectType().collect(Collectors.toList());
     }
 
-    public static List<TransferObjectRelation> allTransferRelationForQuery(Model model) {
+    public static List<TransferObjectRelation> allTransferRelationTypeForQuery(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectRelation()
                 .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
                 .filter(r -> isDao((TransferObjectType) r.eContainer()))

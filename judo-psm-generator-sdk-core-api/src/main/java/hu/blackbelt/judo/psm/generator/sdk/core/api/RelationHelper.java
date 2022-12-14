@@ -44,7 +44,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (isDerived(transferObjectRelation)) {
             return false;
         }
-        if (isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+        if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
         Optional<Relation> opposite = opposite(transferObjectRelation);
@@ -59,7 +59,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (isDerived(transferObjectRelation)) {
             return false;
         }
-        if (isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+        if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
@@ -78,7 +78,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (isDerived(transferObjectRelation)) {
             return false;
         }
-        if (isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+        if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
@@ -97,7 +97,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (isDerived(transferObjectRelation)) {
             return false;
         }
-        if (isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+        if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
         if (transferObjectRelation.getCardinality().getUpper() == -1) {
@@ -110,7 +110,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (isDerived(transferObjectRelation)) {
             return false;
         }
-        if (isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+        if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
         if (transferObjectRelation.getCardinality().getUpper() == -1) {
@@ -120,7 +120,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isDerived(TransferObjectRelation transferObjectRelation) {
-        return transferObjectRelation.getBinding() != null && !(transferObjectRelation.getBinding() instanceof ReferenceAccessor);
+        return transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof ReferenceAccessor;
     }
 
     public static boolean isParametrizedRelation(TransferObjectRelation transferObjectRelation) {

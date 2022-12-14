@@ -3,36 +3,14 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import com.github.jknack.handlebars.ValueResolver;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
+import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
 import hu.blackbelt.judo.meta.psm.type.*;
 
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-public class AttributeHelper implements ValueResolver {
-
-    @Override
-    public Object resolve(Object context, String name) {
-        if (context instanceof TransferAttribute) {
-            TransferAttribute transferAttribute = (TransferAttribute) context;
-            if ("hasFilterType".equals(name)) {
-                return hasFilterType(transferAttribute);
-            } else if ("allTransferObjectType".equals(name)) {
-                return isParametrizedAttribute(transferAttribute);
-            }
-        }
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Object resolve(final Object context) {
-        return UNRESOLVED;
-    }
-
-    @Override
-    public Set<Map.Entry<String, Object>> propertySet(Object context) {
-        return new HashSet<>();
-    }
+public class AttributeHelper extends StaticMethodValueResolver {
 
     public static boolean hasFilterType(TransferAttribute transferAttribute) {
         if (transferAttribute.getDataType() instanceof NumericType) {
@@ -58,6 +36,10 @@ public class AttributeHelper implements ValueResolver {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getGetterExpression().getParameterType() != null;
+    }
+
+    public static boolean isOptionalAttribute(TransferAttribute transferAttribute) {
+        return StoredVariableHelper.isGenerateOptionalTypes() && !transferAttribute.isRequired();
     }
 
 }

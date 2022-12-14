@@ -32,7 +32,7 @@ templates:
 - name: dto.attribute.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Attribute.java'"
   templateName: dao/api/dto.attribute.java.hbs
-  factoryExpression: "#allAttributeTransferObjectType(#model)"
+  factoryExpression: "#allAttributesTransferObjectType(#model)"
 
 - name: dto.reference.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Reference.java'"
@@ -52,7 +52,7 @@ templates:
 - name: querycustomizer.relation.java
   pathExpression: "'/' + #namedElementApiParentPath(#self.eContainer()) + '/' + #relationQueryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.relation.java.hbs
-  factoryExpression: "#allTransferRelationForQuery(#model)"
+  factoryExpression: "#allTransferRelationTypeForQuery(#model)"
 
 - name: static.query.navigation.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #staticQueryNavigationName(#self) + '.java'"

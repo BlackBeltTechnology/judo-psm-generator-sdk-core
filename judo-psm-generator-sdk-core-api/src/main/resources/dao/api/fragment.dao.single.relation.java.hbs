@@ -4,7 +4,7 @@
 * @param object the {@link {{ className self }} } instance that the {@link  {{{ relationTargetTypeDefinition relation }}} } instance is linked to
 * @return {@link  {{{ relationTargetTypeDefinition relation }}} } instance
 */
-{{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}({{ className self }} object);
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
 
 {{# if relation.isCreateAllowed }}
 /**
@@ -14,7 +14,7 @@
 * @param relatedObject the {@link {{{ relationTargetTypeDefinition relation }}} } instance to create
 * @return created {@link  {{{ relationTargetTypeDefinition relation }}} } instance
 */
-{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject);
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject);
 {{/if}}
 
 {{# if relation.isSetAllowed }}
@@ -24,7 +24,7 @@
 * @param object  the {@link {{ className self }} } instance
 * @param relatedObject  {@link  {{{ relationTargetTypeDefinition relation }}} } instance to be linked to the {@link {{ className self }} } instance
 */
-void set{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject);
+void set{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
 {{/if}}
 
 {{# if relation.isUnsetAllowed }}

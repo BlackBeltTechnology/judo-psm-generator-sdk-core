@@ -1,7 +1,7 @@
 /**
  * {@inheritDoc}
  */
-public {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}");
     final java.util.List<hu.blackbelt.judo.dao.api.Payload> navigationResult = dao.getNavigationResultAt(object.get__identifier(), ref);
     if (navigationResult.isEmpty()) {
@@ -18,7 +18,7 @@ public {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstTo
 /**
  * {@inheritDoc}
  */
-public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject) {
+public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject) {
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(relatedObject));
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ self.name }}");
@@ -37,7 +37,7 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firs
 /**
  * {@inheritDoc}
  */
-public void set{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObject) {
+public void set{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject) {
     dao.setReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}"), object.get__identifier(), java.util.Arrays.asList(relatedObject.get__identifier()));
 }
 {{/if}}

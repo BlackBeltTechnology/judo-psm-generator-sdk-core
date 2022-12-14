@@ -1,6 +1,8 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
+import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
+import hu.blackbelt.judo.meta.psm.data.EntityType;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.*;
 
@@ -67,7 +69,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return !isOptional(transferObjectType)
                 //&& !isActorType(transferObjectType)
                 && !(transferObjectType instanceof AbstractActorType)
-                && (!(transferObjectType instanceof UnmappedTransferObjectType) || transferRelationsForQuery(transferObjectType).size() > 0)
+                && (!(transferObjectType instanceof UnmappedTransferObjectType) || allTransferRelationsForQuery(transferObjectType).size() > 0)
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
@@ -93,7 +95,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isMapped(TransferObjectType transferObjectType) {
-        return  (transferObjectType instanceof MappedTransferObjectType);
+        return (transferObjectType instanceof MappedTransferObjectType);
     }
 
     public static boolean hasOperation(TransferObjectType transferObjectType) {
@@ -104,29 +106,44 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.getAttributes().size() > 0;
     }
 
+/*
+    public static void collectOperations(TransferObjectType transferObjectType, Set<TransferOperation> operations) {
+
+        operations.addAll(transferObjectType.getOperations());
+        if (isMapped(transferObjectType)) {
+            MappedTransferObjectType mappedTransferObjectType = (MappedTransferObjectType) transferObjectType;
+            EntityType entityType = mappedTransferObjectType.getEntityType();
+            for (EntityType superType : entityType.getSuperEntityTypes()) {
+            }
+        }
+        if (transferObjectType.)
+    }
+*/
+    
     public static List<TransferOperation> allOperations(TransferObjectType transferObjectType) {
         return transferObjectType.getOperations().stream()
                 .filter(o -> o.getBehaviour() == null)
                 .collect(Collectors.toList());
     }
 
-    public static List<TransferAttribute> allParametrizedAttribute(TransferObjectType transferObjectType) {
+    public static List<TransferAttribute> allParametrizedAttributes(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream()
                 .filter(a -> isParametrizedAttribute(a))
                 .collect(Collectors.toList());
     }
 
-    public static List<TransferAttribute> allAttribute(TransferObjectType transferObjectType) {
+    public static List<TransferAttribute> allAttributes(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
     }
 
-    public static List<TransferObjectRelation> transferRelationsForQuery(TransferObjectType transferObjectType) {
+    public static List<TransferObjectRelation> allTransferRelationsForQuery(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
                 .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
                 .collect(Collectors.toList());
     }
 
-    public static List<TransferObjectRelation> allEmbeddedRelation(TransferObjectType transferObjectType) {
+    
+    public static List<TransferObjectRelation> allEmbeddedRelations(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
                 .filter(r -> r.isEmbedded()
                         && !isParametrizedRelation(r))
@@ -146,4 +163,23 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
                 .filter(r -> isParametrizedRelation(r))
                 .collect(Collectors.toList());
     }
+
+    public static List<TransferObjectRelation> allSingleAssociations(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> !r.isCollection())
+                .filter(r -> !isParametrizedRelation(r))
+                .filter(r -> isMapped(r.getTarget()))
+                .filter(r -> !r.isEmbedded())
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allMultiAssociations(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isCollection())
+                .filter(r -> !isParametrizedRelation(r))
+                .filter(r -> isMapped(r.getTarget()))
+                .filter(r -> !r.isEmbedded())
+                .collect(Collectors.toList());
+    }
+
 }

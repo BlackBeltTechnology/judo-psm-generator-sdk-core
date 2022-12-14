@@ -15,6 +15,7 @@ import hu.blackbelt.judo.meta.psm.type.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isOptionalAttribute;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isParametrizedAttribute;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
@@ -261,9 +262,18 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         }
     }
 
-    public static String attributeTargetTypeDefinition(TransferAttribute transferAttribute) {
+    public static String attributeTargetBareTypeDefinition(TransferAttribute transferAttribute) {
         return primitiveDataTypeDefinition(transferAttribute.getDataType());
     }
+
+    public static String attributeTargetTypeDefinition(TransferAttribute transferAttribute) {
+        String relatedType = attributeTargetBareTypeDefinition(transferAttribute);
+        if (isOptionalAttribute(transferAttribute)) {
+            relatedType = "java.util.Optional<" + relatedType + ">";
+        }
+        return relatedType;
+    }
+
 
     public static String queryCustomizerName(TransferObjectType transferObjectType) {
         return StringUtils.capitalize(safeName(transferObjectType.getName()) + "QueryCustomizer");

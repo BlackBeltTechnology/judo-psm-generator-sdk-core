@@ -51,7 +51,7 @@ public interface {{ daoName self }} {
      */
     long countAll();
 
-     /**
+    /**
       * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
       *
       * @param id the uuid of a(n) {@link {{ className self }} } instance
@@ -67,11 +67,11 @@ public interface {{ daoName self }} {
      */
     {{ className self }} update({{ className self }} data);
 
-{{# each self.singleRelations as | relation | }}
+{{# each self.allSingleAssociations as | relation | }}
     {{> dao/api/fragment.dao.single.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 
-{{# each self.multiRelations as | relation | }}
+{{# each self.allMultiAssocioations as | relation | }}
     {{> dao/api/fragment.dao.multi.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 
@@ -83,7 +83,7 @@ public interface {{ daoName self }} {
     {{ queryCustomizerName self }} query();
 {{/ if }}
 
-{{# each self.transferRelationsForQuery as | relation | }}
+{{# each self.allTransferRelationsForQuery as | relation | }}
     {{> dao/api/fragment.dao.query.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 }
