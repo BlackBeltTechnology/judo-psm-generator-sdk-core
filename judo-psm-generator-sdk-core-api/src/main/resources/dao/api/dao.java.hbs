@@ -1,0 +1,89 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+/**
+ * Represents basic Data Access functions for {@link {{ className self }} } .
+ *
+{{# if self.hasDocumentation }}
+ * {{ self.documentation.decorateWithAsterisks }}
+{{/ if  }}
+ */
+
+public interface {{ daoName self }} {
+
+{{# if self.isMapped }}
+    {{# unless self.isAbstract }}
+    /**
+     * Creates a new instance of a(n) {@link {{ className self }} }.
+     *
+     * @param data   {@link {{ className self }} } instance to create
+     * @return {@link {{ className self }} } The created instance
+     */
+    {{ className self }} create({{ className self }} data);
+    {{/ unless }}
+
+    /**
+     * Deletes a(n) {@link {{ className self }} } instance.
+     *
+     * @param subject the {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     */
+    void delete({{ className self }} subject);
+
+    /**
+    * Deletes a(n) {@link {{ className self }} } instance.
+    *
+    * @param identifier the identifier of {@link {{ className self }} } instance to delete.
+    */
+    void delete(java.util.UUID identifier);
+
+    /**
+     * Get all {@link {{ className self }} } instances.
+     *
+     * @return immutable list of all {@link {{ className self }} } instances
+     */
+    java.util.List<{{ className self }}> getAll();
+
+    /**
+     * Count all {@link {{ className self }} } instances.
+     *
+     * @return number of all {@link {{ className self }} } instances
+     */
+    long countAll();
+
+     /**
+      * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
+      *
+      * @param id the uuid of a(n) {@link {{ className self }} } instance
+      * @return optional value of {@link {{ className self }} }
+      */
+    java.util.Optional<{{ className self }}> getById(java.util.UUID id);
+
+    /**
+     * Updates a(n) {@link {{ className self }} } instance.
+     *
+     * @param data the {@link {{ className self }} } instance to update
+     * @return {@link {{ className self }} }
+     */
+    {{ className self }} update({{ className self }} data);
+
+{{# each self.singleRelations as | relation | }}
+    {{> dao/api/fragment.dao.single.relation.java.hbs self=self relation=relation }}
+{{/ each }}
+
+{{# each self.multiRelations as | relation | }}
+    {{> dao/api/fragment.dao.multi.relation.java.hbs self=self relation=relation }}
+{{/ each }}
+
+    /**
+     * Query {@link {{ className self }} } instances by filter defined programmatically.
+     *
+     * @return filter builder for searching
+     */
+    {{ queryCustomizerName self }} query();
+{{/ if }}
+
+{{# each self.transferRelationsForQuery as | relation | }}
+    {{> dao/api/fragment.dao.query.relation.java.hbs self=self relation=relation }}
+{{/ each }}
+}

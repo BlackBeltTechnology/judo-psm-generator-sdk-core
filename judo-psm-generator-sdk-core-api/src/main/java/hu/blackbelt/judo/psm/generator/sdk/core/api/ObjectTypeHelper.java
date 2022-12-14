@@ -1,0 +1,149 @@
+package hu.blackbelt.judo.psm.generator.sdk.core.api;
+
+import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
+import hu.blackbelt.judo.meta.psm.namespace.Model;
+import hu.blackbelt.judo.meta.psm.service.*;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isParametrizedAttribute;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.*;
+
+public class ObjectTypeHelper extends StaticMethodValueResolver {
+
+    @Override
+    public Object resolve(final Object context) {
+        return UNRESOLVED;
+    }
+
+    @Override
+    public Set<Map.Entry<String, Object>> propertySet(Object context) {
+        return new HashSet<>();
+    }
+
+    public static boolean isActorType(TransferObjectType transferObjectType) {
+        return transferObjectType.getActorType() != null;
+    }
+
+    public static boolean isOptional(TransferObjectType transferObjectType) {
+        return transferObjectType.isOptional();
+    }
+
+    public static boolean isQueryCustomizer(TransferObjectType transferObjectType) {
+        return transferObjectType.isQueryCustomizer();
+    }
+
+    public static boolean isMetadataType(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model)
+                .getStreamOfPsmServiceTransferOperation()
+                .anyMatch(o ->
+                        o.getBehaviour() != null
+                                && o.getBehaviour().getBehaviourType() == TransferOperationBehaviourType.GET_METADATA
+                                && o.getOutput() != null
+                                && (o.getOutput().getType().equals(transferObjectType)
+                                || o.getOutput().getType().getRelations().stream().anyMatch(r -> r.getTarget().equals(transferObjectType)))
+                );
+    }
+
+    public static boolean isGetRangeInputType(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model)
+                .getStreamOfPsmServiceTransferOperation()
+                .anyMatch(o ->
+                        o.getBehaviour() != null
+                                && o.getBehaviour().getBehaviourType() == TransferOperationBehaviourType.GET_RANGE
+                                && o.getInput() != null
+                                && o.getInput().getType().equals(transferObjectType)
+                );
+    }
+
+    public static boolean isDao(TransferObjectType transferObjectType) {
+        return !isOptional(transferObjectType)
+                //&& !isActorType(transferObjectType)
+                && !(transferObjectType instanceof AbstractActorType)
+                && (!(transferObjectType instanceof UnmappedTransferObjectType) || transferRelationsForQuery(transferObjectType).size() > 0)
+                && !transferObjectType.isQueryCustomizer()
+                && !isMetadataType(transferObjectType)
+                && !isGetRangeInputType(transferObjectType);
+    }
+
+    public static boolean isInitializer(TransferObjectType transferObjectType) {
+        return !isOptional(transferObjectType)
+                //&& !isActorType(transferObjectType)
+                && !(transferObjectType instanceof AbstractActorType)
+                && (!(transferObjectType instanceof UnmappedTransferObjectType)
+                && !transferObjectType.isQueryCustomizer()
+                && !isMetadataType(transferObjectType)
+                && !isGetRangeInputType(transferObjectType));
+    }
+
+    public static boolean isFaultType(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model)
+                .getStreamOfPsmServiceTransferOperation()
+                .anyMatch(o ->
+                        o.getFaults().stream().map(f -> f.getType()).filter(t -> t == transferObjectType).findAny().isPresent()
+                );
+    }
+
+    public static boolean isMapped(TransferObjectType transferObjectType) {
+        return  (transferObjectType instanceof MappedTransferObjectType);
+    }
+
+    public static boolean hasOperation(TransferObjectType transferObjectType) {
+        return transferObjectType.getOperations().size() > 0;
+    }
+
+    public static boolean hasAttribute(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().size() > 0;
+    }
+
+    public static List<TransferOperation> allOperations(TransferObjectType transferObjectType) {
+        return transferObjectType.getOperations().stream()
+                .filter(o -> o.getBehaviour() == null)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferAttribute> allParametrizedAttribute(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().stream()
+                .filter(a -> isParametrizedAttribute(a))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferAttribute> allAttribute(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> transferRelationsForQuery(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allEmbeddedRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isEmbedded()
+                        && !isParametrizedRelation(r))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allEmbeddedMappedRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isEmbedded()
+                        && !isParametrizedRelation(r)
+                        && isMapped(r.getTarget()))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allParametrizedRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> isParametrizedRelation(r))
+                .collect(Collectors.toList());
+    }
+}

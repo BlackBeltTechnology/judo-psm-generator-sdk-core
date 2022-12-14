@@ -1,0 +1,85 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+public interface {{ className self }} {
+
+    /**
+     * Creates an {@link {{ className self }} } instance.
+     *
+     * @return Created {@link {{ className self }} }
+     */
+    static {{ className self }} create() {
+        return hu.blackbelt.structured.map.proxy.MapProxy.builder({{ className self }}.class)
+                .withEnumMappingMethod("getOrdinal")
+                .newInstance();
+    }
+
+    /**
+     * Creates a builder for {@link {{ className self }} }.
+     *
+     * @return A new {@link {{ builderClassName self }} }
+     */
+    static {{ builderClassName self }} builder() {
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderClassName self }}.class, {{ className self }}.class)
+                .withEnumMappingMethod("getOrdinal")
+                .withBuilderMethodPrefix("with")
+                .newInstance();
+    }
+
+    /**
+     * Creates a builder from a(n) {@link {{ className self }} } instance.
+     *
+     * @param instance the {@link {{ className self }} } instance from which the builder is created
+     * @return A crated {@link {{ builderClassName self }} }
+     */
+    static {{ builderClassName self }} builderFrom({{ className self }} instance) {
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderClassName self }}.class, instance)
+                .withEnumMappingMethod("getOrdinal")
+                .withBuilderMethodPrefix("with")
+                .newInstance();
+    }
+
+    {{# if self.isMapped }}
+    {{> dao/api/fragment.dto.identifier.java.hbs self=self }}
+    {{/ if }}
+
+    {{# each self.embeddedRelations as | relation | }}
+    /**
+     * Get the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
+     *
+     * @return {@link {{{ relationTargetTypeDefinition relation }}} }
+     */
+    {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
+        {{# unless relation.isDerived }}
+    /**
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
+     *
+     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     */
+    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+        {{/ unless }}
+    {{/ each }}
+
+    {{# each self.attributes as | attribute | }}
+    /**
+     * Get the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
+     *
+     * @return The value of {{{ attribute.name }}} attribute
+     */
+    {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}();
+
+    /**
+     * Sets the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
+     *
+     * @param {{ namedElementVariableName attribute }} The attribute to be set
+     */
+    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
+
+    {{/ each }}
+}

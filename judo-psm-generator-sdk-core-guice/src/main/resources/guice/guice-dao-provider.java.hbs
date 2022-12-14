@@ -1,0 +1,24 @@
+{{> fragment.header.hbs }}
+
+package {{ guicePackageName }};
+
+public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.AbstractModule {
+
+    protected void configure() {
+    }
+
+    {{# each self.allDaoTransferObjectType as | dao |}}
+    @com.google.inject.Provides
+    {{ daoFqName dao }} {{ guiceProviderMethodName dao }}(
+            hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao,
+            hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
+            hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+        {{ daoImplFqName dao }} daoImpl = new {{ daoImplFqName dao }}();
+        daoImpl.setDao(dao);
+        daoImpl.setAsmModel(asmModel);
+        daoImpl.setPayloadValidator(payloadValidator);
+        return daoImpl;
+    }
+
+    {{/ each}}
+}
