@@ -28,16 +28,16 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticNavigationHelpe
 public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String namespaceElementApiFqPath(NamespaceElement namespaceElement) {
-        return ((StoredVariableHelper.getApiPrefixLocal().equals("")
+        return ((StoredVariableHelper.getApiPrefixLocal(null).equals("")
                     ? ""
-                    : StoredVariableHelper.getApiPrefixLocal() + ".")).replaceAll(".", "/")
+                    : StoredVariableHelper.getApiPrefixLocal(null) + ".")).replaceAll(".", "/")
                 + fqName(namespaceElement.getNamespace(), "/", true);
     }
 
     public static String apiPackageName() {
-        return (StoredVariableHelper.getApiPrefixLocal().equals("")
+        return (StoredVariableHelper.getApiPrefixLocal(null).equals("")
                 ? ""
-                : StoredVariableHelper.getApiPrefixLocal() + ".");
+                : StoredVariableHelper.getApiPrefixLocal(null) + ".");
     }
 
     public static String namedElementApiPackageName(NamedElement namedElement) {
@@ -358,6 +358,22 @@ public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String initializerClassFqName(TransferObjectType transferObjectType) {
         return namedElementApiFqName(transferObjectType) + "Initializer";
+    }
+
+    public static String attachedRelationsForCreateName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "AttachedRelationsForCreate";
+    }
+
+    public static String attachedRelationsForCreateFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "AttachedRelationsForCreate";
+    }
+
+    public static String attachedRelationsForCreateBuilderName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "AttachedRelationsForCreateBuilder";
+    }
+
+    public static String attachedRelationsForCreateBuilderFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "AttachedRelationsForCreateBuilder";
     }
 
 }

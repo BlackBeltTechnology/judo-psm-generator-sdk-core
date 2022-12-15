@@ -100,7 +100,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.getCardinality().getUpper() == -1) {
+        if (transferObjectRelation.getCardinality().getUpper() == -1 || transferObjectRelation.getCardinality().getUpper() > 1) {
             return true;
         }
         return false;
@@ -130,7 +130,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isRelationOptionalType(TransferObjectRelation transferObjectRelation) {
-        return StoredVariableHelper.isGenerateOptionalTypes() && !transferObjectRelation.isRequired();
+        return StoredVariableHelper.isGenerateOptionalTypes(null) && !transferObjectRelation.isRequired();
     }
 
     public static boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {

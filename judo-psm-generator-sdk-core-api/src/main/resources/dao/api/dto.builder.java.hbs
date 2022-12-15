@@ -31,13 +31,16 @@ public interface {{ builderClassName self }} {
 {{# each self.allEmbeddedMappedRelation as | relation | }}
     {{# unless relation.isDerived }}
     /**
-    * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
-    *
-    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
-    * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
-    */
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
+     *
+     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
+     */
+        {{# if relation.collection }}
+    {{ builderClassName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+        {{ else }}
     {{ builderClassName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
-
+        {{/ if }}
     {{/ unless }}
 {{/ each }}
 

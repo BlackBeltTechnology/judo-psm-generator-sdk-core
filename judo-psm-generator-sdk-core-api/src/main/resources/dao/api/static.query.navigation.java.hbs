@@ -4,26 +4,27 @@ package {{ staticQueryNavigationPackageName self }};
 
 {{# if self.hasDocumentation }}
 /**
-* {{ self.documentation.decorateWithAsterisks }}
-*/
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
 {{/ if  }}
 
 public interface {{ staticQueryNavigationName self }} {
 
 {{# if self.hasParam }}
-    /**
-    * Create query customizer instance for query.
-    *
-    * @param parameter query parameter
-    * @return query customizer result
-    */
-    {{{ staticQueryNavigationQueryCustomizerName self }}} query({{ staticQueryNavigationParameterTypeFqName self }} parameter);
+/**
+ * Create query customizer instance for query.
+ *
+ * @param parameter query parameter
+ * @return query customizer result
+ */
+{{{ staticQueryNavigationQueryCustomizerName self }}} query({{ staticQueryNavigationParameterTypeFqName self }} parameter);
 {{/ if }}
-    /**
-    * Query instances defined by query customizer.
-    *
-    * @return query result
-    */
-    {{{  staticQueryNavigationQueryCustomizerName self }}} query();
+
+/**
+ * Query instances defined by query customizer.
+ *
+ * @return query result
+ */
+{{{ staticQueryNavigationQueryCustomizerName self }}} query();
 
 }

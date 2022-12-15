@@ -39,7 +39,7 @@ public class AttributeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isOptionalAttribute(TransferAttribute transferAttribute) {
-        return StoredVariableHelper.isGenerateOptionalTypes() && !transferAttribute.isRequired();
+        return StoredVariableHelper.isGenerateOptionalTypes(null) && !transferAttribute.isRequired();
     }
 
 }

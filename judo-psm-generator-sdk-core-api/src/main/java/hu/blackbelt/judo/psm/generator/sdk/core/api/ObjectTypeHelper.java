@@ -164,22 +164,29 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
                 .collect(Collectors.toList());
     }
 
-    public static List<TransferObjectRelation> allSingleAssociations(TransferObjectType transferObjectType) {
+    public static List<TransferObjectRelation> allAssociations(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
-                .filter(r -> !r.isCollection())
                 .filter(r -> !isParametrizedRelation(r))
                 .filter(r -> isMapped(r.getTarget()))
                 .filter(r -> !r.isEmbedded())
                 .collect(Collectors.toList());
     }
 
-    public static List<TransferObjectRelation> allMultiAssociations(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream()
-                .filter(r -> r.isCollection())
-                .filter(r -> !isParametrizedRelation(r))
-                .filter(r -> isMapped(r.getTarget()))
-                .filter(r -> !r.isEmbedded())
+
+    public static List<TransferObjectRelation> allSingleAssociations(TransferObjectType transferObjectType) {
+        return allAssociations(transferObjectType).stream()
+                .filter(r -> !r.isCollection())
                 .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allMultiAssociations(TransferObjectType transferObjectType) {
+        return allAssociations(transferObjectType).stream()
+                .filter(r -> r.isCollection())
+                .collect(Collectors.toList());
+    }
+
+    public static boolean transferObjectHasAnyAssociation(TransferObjectType transferObjectType) {
+        return allAssociations(transferObjectType).size() > 0;
     }
 
 }

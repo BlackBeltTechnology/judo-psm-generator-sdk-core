@@ -44,6 +44,16 @@ templates:
   templateName: dao/api/dto.operation.java.hbs
   factoryExpression: "#allOperationTransferObjectType(#model)"
 
+- name: dto.relation.for.create.java
+  pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #attachedRelationsForCreateName(#self) + '.java'"
+  templateName: dao/api/dto.attached.relation.for.create.java.hbs
+  factoryExpression: "#allTransferObjectTypesHasAnyAssociations(#model)"
+
+- name: dto.relation.for.create.builder.java
+  pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #attachedRelationsForCreateBuilderName(#self) + '.java'"
+  templateName: dao/api/dto.attached.relation.for.create.builder.java.hbs
+  factoryExpression: "#allTransferObjectTypesHasAnyAssociations(#model)"
+
 - name: querycustomizer.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #queryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.java.hbs

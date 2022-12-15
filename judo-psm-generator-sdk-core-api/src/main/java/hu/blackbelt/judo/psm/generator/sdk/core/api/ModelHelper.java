@@ -11,6 +11,7 @@ import org.eclipse.emf.ecore.EObject;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.allAssociations;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isDao;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isDerived;
 
@@ -109,6 +110,12 @@ public class ModelHelper extends StaticMethodValueResolver {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .filter(ObjectTypeHelper::isDao)
                 .filter(t -> t.getRelations().size() > 0)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectType> allTransferObjectTypesHasAnyAssociations(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
+                .filter(t -> allAssociations(t).size() > 0)
                 .collect(Collectors.toList());
     }
 

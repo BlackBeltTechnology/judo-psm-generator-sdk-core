@@ -9,7 +9,6 @@ package {{ namedElementApiPackageName self }};
  * {{ self.documentation.decorateWithAsterisks }}
 {{/ if  }}
  */
-
 public interface {{ daoName self }} {
 
 {{# if self.isMapped }}
@@ -21,6 +20,17 @@ public interface {{ daoName self }} {
      * @return {@link {{ className self }} } The created instance
      */
     {{ className self }} create({{ className self }} data);
+
+    {{# if self.transferObjectHasAnyAssociation }}
+    /**
+    * Creates a new instance of a(n) {@link {{ className self }} }.
+    *
+    * @param data        {@link {{ className self }} } instance to create
+    * @param attachedRelations   {@link {{ attachedRelationsForCreateName self }} } contains relations to attach with create
+    * @return {@link {{ className self }} } The created instance
+    */
+    {{ className self }} create({{ className self }} data, {{ attachedRelationsForCreateName }} attachedRelations);
+    {{/ if}}
     {{/ unless }}
 
     /**
@@ -31,10 +41,10 @@ public interface {{ daoName self }} {
     void delete({{ className self }} subject);
 
     /**
-    * Deletes a(n) {@link {{ className self }} } instance.
-    *
-    * @param identifier the identifier of {@link {{ className self }} } instance to delete.
-    */
+     * Deletes a(n) {@link {{ className self }} } instance.
+     *
+     * @param identifier the identifier of {@link {{ className self }} } instance to delete.
+     */
     void delete(java.util.UUID identifier);
 
     /**
@@ -52,11 +62,11 @@ public interface {{ daoName self }} {
     long countAll();
 
     /**
-      * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
-      *
-      * @param id the uuid of a(n) {@link {{ className self }} } instance
-      * @return optional value of {@link {{ className self }} }
-      */
+     * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
+     *
+     * @param id the uuid of a(n) {@link {{ className self }} } instance
+     * @return optional value of {@link {{ className self }} }
+     */
     java.util.Optional<{{ className self }}> getById(java.util.UUID id);
 
     /**
@@ -71,7 +81,7 @@ public interface {{ daoName self }} {
     {{> dao/api/fragment.dao.single.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 
-{{# each self.allMultiAssocioations as | relation | }}
+{{# each self.allMultiAssociations as | relation | }}
     {{> dao/api/fragment.dao.multi.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 

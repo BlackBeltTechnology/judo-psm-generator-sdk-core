@@ -55,7 +55,6 @@ public interface {{ className self }} {
      *
      * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetBareTypeDefinition relation }} }
      */
-
     {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
         {{# unless relation.isDerived }}
     /**
@@ -63,7 +62,11 @@ public interface {{ className self }} {
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
+            {{# if relation.collection }}
     void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+            {{ else }}
+    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+            {{/ if}}
         {{/ unless }}
     {{/ each }}
 
@@ -80,7 +83,7 @@ public interface {{ className self }} {
      *
      * @param {{ namedElementVariableName attribute }} The attribute to be set
      */
-    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
+    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
 
     {{/ each }}
 }
