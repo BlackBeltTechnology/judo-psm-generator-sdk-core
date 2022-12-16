@@ -1,0 +1,31 @@
+{{> fragment.header.hbs }}
+
+package {{ staticQueryDataPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+
+public interface {{ staticQueryDataName self }} {
+
+{{# if self.hasParam }}
+/**
+ * Create query customizer instance for query.
+ *
+ * @param parameter query parameter
+ * @return query customizer result
+ */
+{{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ staticQueryDataParameterTypeFqName self }} parameter);
+
+{{ else }}
+/**
+ * Query instances defined by query customizer.
+ *
+ * @return query result
+ */
+{{{ primitiveDataTypeDefinition self.staticDataType }}} execute();
+
+{{/ if }}
+}
