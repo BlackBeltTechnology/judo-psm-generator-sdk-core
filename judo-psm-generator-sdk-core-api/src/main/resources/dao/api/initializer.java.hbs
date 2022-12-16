@@ -1,0 +1,13 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+public interface {{ initializerClassName self }} {
+    {{ builderClassName self }} initBuilder();
+}
+
