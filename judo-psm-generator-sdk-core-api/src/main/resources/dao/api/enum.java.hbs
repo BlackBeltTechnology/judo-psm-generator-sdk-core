@@ -1,0 +1,38 @@
+{{> fragment.header.hbs }}
+
+package {{ enumPackageName self }};
+
+{{# if self.hasDocumentation }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if }}
+public enum {{ enumName self }} implements hu.blackbelt.judo.sdk.Enumeration {
+    {{# each self.members as | member | }}
+        {{# if self.hasDocumentation }}
+    /**
+     * {{ member.documentation.decorateWithAsterisks }}
+     */
+        {{/ if }}
+    {{ member.name }}({{ member.ordinal }}, "{{ member.name }}"){{#unless @last}}, {{/unless}}
+    {{/ each }};
+
+    private int __ordinal;
+    private String __name;
+
+    {{ enumName self }}(int __ordinal, String __name) {
+        this.__ordinal = __ordinal;
+        this.__name = __name;
+    }
+
+    @Override
+    public String getName() { return __name; }
+
+    @Override
+    public int getOrdinal() { return __ordinal; }
+
+    @Override
+    public String getFqName() {
+        return "{{ namedElementLogicalName self }}#" + getName();
+    }
+}

@@ -1,0 +1,5 @@
+templates:
+- name: guice-dao-provider.java
+  pathExpression: "'/' + #guicePath() + '/' + #guiceDaoProviderModuleName(#model) + '.java'"
+  templateName: guice/guice-dao-provider.java.hbs
+  factoryExpression: "#model"
