@@ -1,0 +1,81 @@
+{{# if self.isMapped }}
+    {{# if relation.hasParam }}
+/**
+ * Query derived referenced instances: {{ relation.name }}.
+ *
+ * @param id of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
+ */
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter);
+
+/**
+ * Query derived referenced instances: {{ relation.name }}.
+ *
+ * @param instances of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
+ */
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object, {{ relationParameterTypeFqName relation }} parameter);
+
+/**
+ * Query derived referenced instances: {{ relation.name }}.
+ *
+ * @param id of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
+ */
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
+
+/**
+ * Query derived referenced instances: {{ relation.name }}.
+ *
+ * @param instances of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
+ */
+{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
+
+    {{ else }}
+
+/**
+ * Query {@link {{ className self }} } instances by filter defined programmatically linked to a(n) {@link {{ queryCustomizerFqName relation.target }} } instance by the reference '{{ releation.name }}'.
+ *
+ * @param id of the {@link {{ className self}} } instance where the return is collection of  {@link  {{ namedElementApiFqName relation.target }} } over '{{ relation.name }}' relation
+ * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
+ */
+{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
+
+/**
+ * Query {@link {{ queryCustomizerName self }} } instances by filter defined programmatically linked to a(n) {@link {{ queryCustomizerFqName relation.target }} } instance by the reference '{{ releation.name }}'.
+ *
+ * @param object is instance of the {@link {{ className self }} } where the return is collection of {@link  {{ namedElementApiFqName relation.target }} } over '{{ relation.name }}' relation
+ * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
+ */
+{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
+    {{/ if }}
+{{ else }}
+    {{# if relation.hasParam }}
+/**
+ * Query derived referenced instances: {{ relation.name }}.
+ *
+ * @param id of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
+*/
+{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter);
+
+/**
+ * Query derived referenced instances: {{ relation.name }}.
+ *
+ * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
+ */
+{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}();
+
+    {{ else }}
+
+/**
+ * Query {@link {{ queryCustomizerName self }} } instances by filter defined programmatically linked to a(n) {@link {{ queryCustomizerFqName relation.target }} } instance by the reference {{ releation.name }}.
+ *
+ * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
+ */
+{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}();
+    {{/ if }}
+{{/ if }}
