@@ -29,7 +29,7 @@ public interface {{ daoName self }} {
     * @param attachedRelations   {@link {{ attachedRelationsForCreateName self }} } contains relations to attach with create
     * @return {@link {{ className self }} } The created instance
     */
-    {{ className self }} create({{ className self }} data, {{ attachedRelationsForCreateName }} attachedRelations);
+    {{ className self }} create({{ className self }} data, {{ attachedRelationsForCreateName self }} attachedRelations);
     {{/ if}}
     {{/ unless }}
 

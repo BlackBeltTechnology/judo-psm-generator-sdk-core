@@ -10,7 +10,7 @@ public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.Abs
     {{# each self.allDaoTransferObjectType as | dao |}}
     @com.google.inject.Provides
     {{ daoFqName dao }} {{ guiceProviderMethodName dao }}(
-            hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao,
+            hu.blackbelt.judo.dao.api.DAO dao,
             hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
             hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
         {{ daoImplFqName dao }} daoImpl = new {{ daoImplFqName dao }}();

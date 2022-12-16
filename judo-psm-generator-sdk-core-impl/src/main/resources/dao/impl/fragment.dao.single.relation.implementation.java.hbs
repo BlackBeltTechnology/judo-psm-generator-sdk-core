@@ -2,7 +2,7 @@
  * {@inheritDoc}
  */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}");
+    org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}");
     final java.util.List<hu.blackbelt.judo.dao.api.Payload> navigationResult = dao.getNavigationResultAt(object.get__identifier(), ref);
     if (navigationResult.isEmpty()) {
         return {{ relationTargetTypeEmptyReturnDefinition relation}};
@@ -47,6 +47,6 @@ public void set{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName sel
  * {@inheritDoc}
  */
 public void unset{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    dao.unsetReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ self.name }}"), object.get__identifier());
+    dao.unsetReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}"), object.get__identifier());
 }
 {{/if}}

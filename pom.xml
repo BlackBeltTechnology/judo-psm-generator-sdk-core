@@ -181,14 +181,19 @@
                     <configuration>
                         <source>11</source>
                         <target>11</target>
+                        <!--
                         <compilerId>eclipse</compilerId>
+                        -->
                         <!-- Passing arguments is a trainwreck, see https://issues.apache.org/jira/browse/MCOMPILER-123 -->
+<!--
                         <compilerArguments>
                             <properties>${project.basedir}/.settings/org.eclipse.jdt.core.prefs</properties>
                         </compilerArguments>
                         <showWarnings>true</showWarnings>
                         <showDeprecation>true</showDeprecation>
+                      -->
                     </configuration>
+<!--
                     <dependencies>
                         <dependency>
                             <groupId>org.codehaus.plexus</groupId>
@@ -196,6 +201,7 @@
                             <version>2.12.1</version>
                         </dependency>
                     </dependencies>
+    -->
                 </plugin>
 
                 <plugin>

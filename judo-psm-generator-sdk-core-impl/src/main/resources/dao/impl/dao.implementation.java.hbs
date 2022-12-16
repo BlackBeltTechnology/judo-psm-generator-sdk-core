@@ -33,10 +33,10 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritDoc}
      */
-    public {{ namedElementApiFqName self }} create({{ namedElementApiFqName self }} data, {{ attachedRelationsForCreateName }} attachedRelations) {
+    public {{ namedElementApiFqName self }} create({{ namedElementApiFqName self }} data, {{ attachedRelationsForCreateFqName self }} attachedRelations) {
       org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
-      java.util.Map<String, Object> dataMap = new java.util.HashMap(hu.blackbelt.judo.sdk.SdkUtil.asMap(data))
-      dataMap.putAll(hu.blackbelt.judo.sdk.SdkUtil.asMap(attachedRelaFunctionsTest.javations))
+      java.util.Map<String, Object> dataMap = new java.util.HashMap<String, Object>(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
+      dataMap.putAll(hu.blackbelt.judo.sdk.SdkUtil.asMap(attachedRelations));
       hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(dataMap);
       {{# if self.isGeneratePayloadValidator }}
       final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
