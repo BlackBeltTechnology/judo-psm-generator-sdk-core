@@ -77,11 +77,11 @@ public interface {{ daoName self }} {
      */
     {{ className self }} update({{ className self }} data);
 
-{{# each self.allSingleAssociations as | relation | }}
+{{# each self.allSingleRelations as | relation | }}
     {{> dao/api/fragment.dao.single.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 
-{{# each self.allMultiAssociations as | relation | }}
+{{# each self.allMultiRelations as | relation | }}
     {{> dao/api/fragment.dao.multi.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 
