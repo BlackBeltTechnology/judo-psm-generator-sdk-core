@@ -24,4 +24,27 @@ public class {{ springDaoProviderModuleName self }} {
         return daoImpl;
     }
     {{/ each}}
+
+    {{# each self.allStaticNavigation as | dao |}}
+    @org.springframework.context.annotation.Bean
+    {{ staticQueryNavigationFqName dao }} {{ springProviderMethodName dao }}() {
+        {{ staticQueryNavigationImplFqName dao }} daoImpl = new {{ staticQueryNavigationImplFqName dao }}();
+        daoImpl.setDao(dao);
+        daoImpl.setAsmModel(asmModel);
+        daoImpl.setPayloadValidator(payloadValidator);
+        return daoImpl;
+        }
+    {{/ each}}
+
+    {{# each self.allStaticData as | dao |}}
+    @org.springframework.context.annotation.Bean
+    {{ staticQueryDataFqName dao }} {{ springProviderMethodName dao }}() {
+        {{ staticQueryDataImplFqName dao }} daoImpl = new {{ staticQueryDataImplFqName dao }}();
+        daoImpl.setDao(dao);
+        daoImpl.setAsmModel(asmModel);
+        daoImpl.setPayloadValidator(payloadValidator);
+        return daoImpl;
+        }
+    {{/ each}}
+
 }

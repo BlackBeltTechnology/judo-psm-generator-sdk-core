@@ -27,7 +27,7 @@ public {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter) 
 public {{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute) {
     java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
     orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
-        .attribute(asmUtils.resolveAttribute("{{ queryCustomizerName queryCustomizer }}#" + attribute.getName()).get())
+        .attribute(asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + attribute.getName()).get())
         .descending(false)
         .build());
     return this;
@@ -39,7 +39,7 @@ public {{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCus
 public {{ queryCustomizerRetTypeName }} orderByDescending({{ attributeClassFqName queryCustomizer }} attribute) {
     java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
     orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
-        .attribute(asmUtils.resolveAttribute("{{ queryCustomizerName queryCustomizer }}#" + attribute.getName()).get())
+        .attribute(asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + attribute.getName()).get())
         .descending(true)
         .build());
     return this;

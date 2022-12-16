@@ -299,6 +299,10 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return namedElementApiFqName(staticDataParameterType(staticData)) + "Parameter";
     }
 
+    public static String relationParameterTypeName(TransferObjectRelation transferObjectRelation) {
+        return StringUtils.capitalize(relationParameterType(transferObjectRelation).getName()) + "Parameter";
+    }
+
     public static String relationParameterTypeFqName(TransferObjectRelation transferObjectRelation) {
         return namedElementApiFqName(relationParameterType(transferObjectRelation)) + "Parameter";
     }

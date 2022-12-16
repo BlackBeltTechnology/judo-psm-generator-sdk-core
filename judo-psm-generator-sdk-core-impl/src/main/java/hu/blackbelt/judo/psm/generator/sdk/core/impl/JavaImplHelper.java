@@ -78,8 +78,16 @@ public class JavaImplHelper extends StaticMethodValueResolver {
         return staticQueryNavigationName(staticNavigation) + "Impl";
     }
 
+    public static String staticQueryNavigationImplFqName(StaticNavigation staticNavigation) {
+        return namedElementImplPackageName(staticNavigation) + "." + staticQueryNavigationImplName(staticNavigation);
+    }
+
     public static String staticQueryDataImplName(StaticData staticData) {
         return staticQueryDataName(staticData) + "Impl";
+    }
+
+    public static String staticQueryDataImplFqName(StaticData staticData) {
+        return namedElementImplPackageName(staticData) + "." +  staticQueryDataImplName(staticData);
     }
 
     public static String initializerImplName(TransferObjectType initializer) {

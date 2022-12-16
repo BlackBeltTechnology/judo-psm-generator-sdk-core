@@ -20,6 +20,8 @@ public class RelationHelper extends StaticMethodValueResolver {
             TransferObjectRelation transferObjectRelation = (TransferObjectRelation) context;
             if ("container".equals(name)) {
                 return transferObjectRelation.eContainer();
+            } else if ("hasParam".equals(name)) {
+                return isParametrizedRelation(transferObjectRelation);
             }
         }
         return super.resolve(context, name);
