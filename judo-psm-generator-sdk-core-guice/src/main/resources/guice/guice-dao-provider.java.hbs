@@ -1,0 +1,52 @@
+{{> fragment.header.hbs }}
+
+package {{ guicePackageName }};
+
+public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.AbstractModule {
+
+    protected void configure() {
+    }
+
+    {{# each self.allDaoTransferObjectType as | dao |}}
+    @com.google.inject.Provides
+    {{ daoFqName dao }} {{ guiceProviderMethodName dao }}(
+            hu.blackbelt.judo.dao.api.DAO dao,
+            hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
+            hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+        {{ daoImplFqName dao }} daoImpl = new {{ daoImplFqName dao }}();
+        daoImpl.setDao(dao);
+        daoImpl.setAsmModel(asmModel);
+        daoImpl.setPayloadValidator(payloadValidator);
+        return daoImpl;
+    }
+    {{/ each}}
+
+
+    {{# each self.allStaticNavigation as | dao |}}
+    @com.google.inject.Provides
+    {{ staticQueryNavigationFqName dao }} {{ guiceProviderMethodName dao }}(
+            hu.blackbelt.judo.dao.api.DAO dao,
+            hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
+            hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+        {{ staticQueryNavigationImplFqName dao }} daoImpl = new {{ staticQueryNavigationImplFqName dao }}();
+        daoImpl.setDao(dao);
+        daoImpl.setAsmModel(asmModel);
+        daoImpl.setPayloadValidator(payloadValidator);
+        return daoImpl;
+    }
+    {{/ each}}
+
+    {{# each self.allStaticData as | dao |}}
+    @com.google.inject.Provides
+    {{ staticQueryDataFqName dao }} {{ guiceProviderMethodName dao }}(
+            hu.blackbelt.judo.dao.api.DAO dao,
+            hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
+            hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+        {{ staticQueryDataImplFqName dao }} daoImpl = new {{ staticQueryDataImplFqName dao }}();
+        daoImpl.setDao(dao);
+        daoImpl.setAsmModel(asmModel);
+        daoImpl.setPayloadValidator(payloadValidator);
+        return daoImpl;
+        }
+    {{/ each}}
+}
