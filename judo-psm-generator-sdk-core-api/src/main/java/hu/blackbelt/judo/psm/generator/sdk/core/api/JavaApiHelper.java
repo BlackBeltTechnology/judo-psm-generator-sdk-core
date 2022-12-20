@@ -1,6 +1,8 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
@@ -25,6 +27,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticDataHelper.stat
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticNavigationHelper.staticNavigationParameterType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticNavigationHelper.staticNavigationTransferObjectType;
 
+@TemplateHelper
 public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String namespaceElementApiFqPath(NamespaceElement namespaceElement) {

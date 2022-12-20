@@ -3,6 +3,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.BoundTransferOperation;
@@ -19,6 +20,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.safeName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
 
+@TemplateHelper
 public class OperationHelper {
 
     public static boolean hasReuturn(TransferOperation transferOperation) {

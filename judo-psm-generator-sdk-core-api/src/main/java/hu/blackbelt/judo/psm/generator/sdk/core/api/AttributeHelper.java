@@ -1,15 +1,12 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
-import com.github.jknack.handlebars.ValueResolver;
+import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
 import hu.blackbelt.judo.meta.psm.type.*;
 
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
+@TemplateHelper
 public class AttributeHelper extends StaticMethodValueResolver {
 
     public static boolean hasFilterType(TransferAttribute transferAttribute) {

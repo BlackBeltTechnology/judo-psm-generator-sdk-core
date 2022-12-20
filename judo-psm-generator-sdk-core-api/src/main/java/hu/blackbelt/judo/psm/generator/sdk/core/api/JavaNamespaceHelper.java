@@ -1,6 +1,8 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
@@ -11,6 +13,7 @@ import java.util.*;
 
 import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
 
+@TemplateHelper
 public class JavaNamespaceHelper extends StaticMethodValueResolver {
 
     public static String safeName(String str) {
