@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
+import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
@@ -12,6 +14,7 @@ import java.util.Set;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
 
+@TemplateHelper
 public class StaticNavigationHelper extends StaticMethodValueResolver {
 
     @Override

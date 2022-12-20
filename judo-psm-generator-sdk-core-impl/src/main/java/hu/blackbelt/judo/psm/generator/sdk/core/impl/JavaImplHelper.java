@@ -1,23 +1,19 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.impl;
 
-import com.github.jknack.handlebars.ValueResolver;
+import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
+import hu.blackbelt.judo.generator.commons.ThreadLocalContextHolder;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
-import hu.blackbelt.judo.psm.generator.sdk.core.api.StaticMethodValueResolver;
-import hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper;
-import hu.blackbelt.judo.psm.generator.sdk.core.api.ThreadLocalContextHolder;
-
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isRelationOptionalType;
 
+@TemplateHelper
 public class JavaImplHelper extends StaticMethodValueResolver {
 
     public static synchronized String getImplPrefixLocal() {
