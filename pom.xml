@@ -118,7 +118,7 @@
         <dependency>
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>judo-dao-api</artifactId>
-            <version>1.0.3.20221107_125042_022117fe_develop</version>
+            <version>1.0.3</version>
             <scope>test</scope>
         </dependency>
 
