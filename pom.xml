@@ -40,8 +40,10 @@
         <log4j.configuration>log4j.properties</log4j.configuration>
         <surefire-version>3.0.0-M5</surefire-version>
 
-        <judo-psm-generator-version>1.0.0.20221216_193923_3b109dfb_feature_JNG_4256_AddPsm2SdkCoreTemplates</judo-psm-generator-version>
+        <judo-psm-generator-version>1.0.0.20221220_011244_d4d44280_feature_JNG_4327_AutoscanTemplateHelpers</judo-psm-generator-version>
         <judo-meta-psm-version>1.2.4.20221208_130618_fd953c86_develop</judo-meta-psm-version>
+        <judo-generator-commons-version>1.0.0.20221220_005707_072b438d_feature_JNG_4327_AutoscanTemplateHelpers</judo-generator-commons-version>
+
     </properties>
 
     <url>http://github.com/${project-repositoryId}</url>
@@ -65,6 +67,12 @@
             <groupId>hu.blackbelt.judo.meta</groupId>
             <artifactId>hu.blackbelt.judo.meta.psm.model</artifactId>
             <version>${judo-meta-psm-version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-generator-commons</artifactId>
+            <version>${judo-generator-commons-version}</version>
         </dependency>
 
         <dependency>

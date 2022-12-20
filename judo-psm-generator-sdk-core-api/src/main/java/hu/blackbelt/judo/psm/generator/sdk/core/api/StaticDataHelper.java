@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
+import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
@@ -7,6 +9,7 @@ import hu.blackbelt.judo.meta.psm.type.DataType;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 
+@TemplateHelper
 public class StaticDataHelper extends StaticMethodValueResolver {
     @Override
     public Object resolve(Object context, String name) {
