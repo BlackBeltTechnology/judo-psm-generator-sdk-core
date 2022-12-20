@@ -1,5 +1,7 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
+import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.*;
@@ -15,6 +17,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.allA
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isDao;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isDerived;
 
+@TemplateHelper
 public class ModelHelper extends StaticMethodValueResolver {
 
     public synchronized static PsmModelResourceSupport modelWrapper(Model model) {

@@ -71,6 +71,7 @@
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-spring:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-osgi:${project.version}</uri>
                         </uris>
+                        <!--
                         <helpers>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper</helper>
@@ -87,9 +88,11 @@
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.guice.GuiceHelper</helper>
                             <helper>hu.blackbelt.judo.psm.generator.sdk.core.spring.SpringHelper</helper>
                         </helpers>
-
+                        -->
                         <type>psm-sdk-core</type>
+                        <!--
                         <contextAccessor>hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper</contextAccessor>
+                        -->
                         <templateParameters>
                             <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                             <implPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.impl</implPrefix>

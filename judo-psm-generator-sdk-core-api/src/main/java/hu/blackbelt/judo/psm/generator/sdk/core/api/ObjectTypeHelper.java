@@ -1,8 +1,8 @@
 package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
-import hu.blackbelt.judo.meta.psm.PsmUtils;
+import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
+import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
-import hu.blackbelt.judo.meta.psm.data.EntityType;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.*;
 
@@ -16,6 +16,7 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isPar
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.*;
 
+@TemplateHelper
 public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     @Override
