@@ -1,0 +1,40 @@
+{{> fragment.header.hbs }}
+
+package {{ relationQueryCustomizerPackageName self }};
+
+/**
+ * Query customizer for relation {{ relation.name }}.
+ */
+public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.target }} {
+
+{{# if self.hasParam }}
+    /**
+     * Query instances defined by query customizer.
+     *
+     * @param parameter query parameter
+     * @return query result
+     */
+    {{{ relationTargetTypeDefinition self }}} execute({{ relationParameterTypeFqName self }} parameter);
+
+    /**
+     * Count instances defined by query customizer.
+     *
+     * @param parameter query parameter
+     * @return query result
+     */
+    long count({{ relationParameterTypeFqName self }} parameter);
+{{/ if }}
+    /**
+     * Query instances defined by query customizer.
+     *
+     * @return query result
+     */
+    {{{ relationTargetTypeDefinition self }}} execute();
+
+    /**
+     * Count instances defined by query customizer.
+     *
+     * @return query result
+     */
+    long count();
+}

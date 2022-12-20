@@ -1,0 +1,27 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+/**
+ * References of {{ className self }}
+ */
+public enum {{ referenceClassName self }} implements hu.blackbelt.judo.sdk.NamedElement {
+    {{# each self.relations as | relation | }}
+    {{ relation.name.camelCaseToSnakeCase }}("{{ relation.name }}"){{#unless @last}}, {{/unless}}
+    {{/ each }};
+
+    private java.lang.String name;
+
+    {{ referenceClassName self }}(java.lang.String name) {
+        this.name = name;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.lang.String getName() {
+        return name;
+    }
+}
+
