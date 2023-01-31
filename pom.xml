@@ -40,7 +40,7 @@
         <log4j.configuration>log4j.properties</log4j.configuration>
         <surefire-version>3.0.0-M5</surefire-version>
 
-        <judo-meta-psm-version>1.2.4.20230120_214344_41188201_develop</judo-meta-psm-version>
+        <judo-meta-psm-version>1.2.4.20230131_041716_92193b26_develop</judo-meta-psm-version>
         <judo-generator-commons-version>1.0.0.20230120_203628_b0fbaa8e_develop</judo-generator-commons-version>
 
     </properties>
