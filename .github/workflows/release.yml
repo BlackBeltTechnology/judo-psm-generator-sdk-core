@@ -92,7 +92,7 @@ jobs:
           fi
           echo "Base version from POM: $BASE_VERSION"
           echo "Building version: ${VERSION_NUMBER}"
-          echo ”version=${VERSION_NUMBER}" >> echo ”version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
+          echo ”version=${VERSION_NUMBER}" >> $GITHUB_OUTPUT
           echo ”base-version=${BASE_VERSION}" >> $GITHUB_OUTPUT
 
       - name: 🔀 Merge master branch to release branch
@@ -141,7 +141,7 @@ jobs:
               NEXT_VERSION="${NEXT_VERSION}-SNAPSHOT"
           fi
           echo "Next version is: $NEXT_VERSION"
-          echo ”version=${NEXT_VERSION}" >> $GITHUB_OUTPUT
+          echo "::set-output name=version::${NEXT_VERSION}"
 
       - name: Set next version
         run: |-
