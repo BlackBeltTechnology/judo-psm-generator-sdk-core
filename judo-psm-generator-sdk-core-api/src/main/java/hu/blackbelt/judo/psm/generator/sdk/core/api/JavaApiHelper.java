@@ -197,7 +197,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         } else if (dataType instanceof DateType) {
             return "java.time.LocalDate";
         } else if (dataType instanceof TimestampType) {
-            return "java.time.OffsetDateTime";
+            return "java.time.LocalDateTime";
         } else if (dataType instanceof TimeType) {
             return "java.time.LocalTime";
         } else if (dataType instanceof NumericType) {
