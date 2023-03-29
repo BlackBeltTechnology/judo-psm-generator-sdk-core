@@ -45,7 +45,7 @@ public interface {{ daoName self }} {
      *
      * @param identifier the identifier of {@link {{ className self }} } instance to delete.
      */
-    void delete(java.util.UUID identifier);
+    void delete({{ identifierClassName self }} identifier);
 
     /**
      * Get all {@link {{ className self }} } instances.
@@ -64,10 +64,10 @@ public interface {{ daoName self }} {
     /**
      * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
      *
-     * @param id the uuid of a(n) {@link {{ className self }} } instance
+     * @param id the identifier of a(n) {@link {{ className self }} } instance
      * @return optional value of {@link {{ className self }} }
      */
-    java.util.Optional<{{ className self }}> getById(java.util.UUID id);
+    java.util.Optional<{{ className self }}> getById({{ identifierClassName self }} id);
 
     /**
      * Updates a(n) {@link {{ className self }} } instance.
