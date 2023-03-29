@@ -3,7 +3,7 @@
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter);
 }
 
@@ -11,14 +11,14 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
  * {@inheritDoc}
  */
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.get__identifier(), parameter);
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), parameter);
 }
 
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null);
 }
 
@@ -26,7 +26,7 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
  * {@inheritDoc}
  */
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.get__identifier(), null);
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), null);
 }
 
     {{ else }}
@@ -34,7 +34,7 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id);
 }
 
@@ -42,7 +42,7 @@ public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstTo
  * {@inheritDoc}
  */
 public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.get__identifier());
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier());
 }
     {{/ if }}
 {{ else }}

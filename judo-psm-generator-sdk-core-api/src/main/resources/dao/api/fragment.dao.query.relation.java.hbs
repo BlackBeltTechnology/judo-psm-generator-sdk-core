@@ -7,7 +7,7 @@
  * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
  * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id, {{ relationParameterTypeFqName relation }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
@@ -24,7 +24,7 @@
  * @param id of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
  * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
@@ -42,7 +42,7 @@
  * @param id of the {@link {{ className self}} } instance where the return is collection of  {@link  {{ namedElementApiFqName relation.target }} } over '{{ relation.name }}' relation
  * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
  */
-{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
+{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id);
 
 /**
  * Query {@link {{ queryCustomizerName self }} } instances by filter defined programmatically linked to a(n) {@link {{ queryCustomizerFqName relation.target }} } instance by the reference '{{ releation.name }}'.
