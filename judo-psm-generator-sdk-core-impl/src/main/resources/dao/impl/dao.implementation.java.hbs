@@ -55,14 +55,14 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
      * {@inheritDoc}
      */
     public void delete({{ namedElementApiFqName self }} subject) {
-        dao.delete(getEClass(FQ_NAME), subject.get__identifier());
+        dao.delete(getEClass(FQ_NAME), (java.util.UUID) subject.identifier().getIdentifier());
     }
 
     /**
      * {@inheritDoc}
      */
-    public void delete(java.util.UUID identifier) {
-        dao.delete(getEClass(FQ_NAME), identifier);
+    public void delete({{ identifierClassFqName self }} identifier) {
+        dao.delete(getEClass(FQ_NAME), (java.util.UUID) identifier.getIdentifier());
     }
 
     /**
@@ -83,8 +83,8 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
      /**
       * {@inheritDoc}
       */
-    public java.util.Optional<{{ namedElementApiFqName self }}> getById(java.util.UUID id) {
-        java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.getByIdentifier(getEClass(FQ_NAME), id);
+    public java.util.Optional<{{ namedElementApiFqName self }}> getById({{ identifierClassFqName self }} id) {
+        java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.getByIdentifier(getEClass(FQ_NAME), (java.util.UUID) id.getIdentifier());
         if (payload.isPresent()) {
             return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload.get()));
         } else {
