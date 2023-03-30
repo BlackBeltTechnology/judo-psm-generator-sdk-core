@@ -29,6 +29,11 @@ templates:
   templateName: dao/api/dto.builder.java.hbs
   factoryExpression: "#allTransferObjectType(#model)"
 
+- name: dto.identifier.java
+  pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Identifier.java'"
+  templateName: dao/api/dto.identifier.java.hbs
+  factoryExpression: "#allTransferObjectType(#model)"
+
 - name: dto.attribute.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Attribute.java'"
   templateName: dao/api/dto.attribute.java.hbs

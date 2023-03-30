@@ -1,28 +1,7 @@
 /**
- * Returns the identifier of a(n) {{ className self }} instance.
- *
- * @return java.util.UUID
- */
-java.util.UUID get__identifier();
-
-/**
- * Sets the identifier of a(n) {{ className self }} instance.
- *
- * @param __identifier the java.util.UUID instance to be set as identifier of the {{ className self }} instance
- */
-void set__identifier(java.util.UUID __identifier);
-
-/**
- * Returns the entity type of a(n) {{ className self }} instance as String.
- *
- * @return the String representation of the entity type of a(n) {{ className self }} instance
- */
-String get__entityType();
-
-/**
- * Sets the String representation of the entity type of a(n) {{ className self }} instance.
- *
- * @param __entityType the String to be set
- */
-void set__entityType(String __entityType);
-
+* Returns the identifier of a(n) {{ className self }} instance.
+*
+* @return {{ identifierClassName self }}
+*/
+@hu.blackbelt.structured.map.proxy.annotation.Embedded
+{{ identifierClassName self }} identifier();

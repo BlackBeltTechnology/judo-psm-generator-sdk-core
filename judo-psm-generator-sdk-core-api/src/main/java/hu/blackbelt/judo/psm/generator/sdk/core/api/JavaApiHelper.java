@@ -354,6 +354,13 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return namedElementApiFqName(transferObjectType) + "Builder";
     }
 
+    public static String identifierClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Identifier";
+    }
+
+    public static String identifierClassFqName(TransferObjectType transferObjectType) {
+        return namedElementApiFqName(transferObjectType) + "Identifier";
+    }
 
     public static String attributeClassName(TransferObjectType transferObjectType) {
         return className(transferObjectType) + "Attribute";
