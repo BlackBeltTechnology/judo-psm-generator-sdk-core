@@ -42,9 +42,9 @@
 
         <judo-meta-psm-version>1.3.0.20230310_041352_a2d308a6_develop</judo-meta-psm-version>
         <judo-generator-commons-version>1.0.0.20230228_150329_e38e1c45_develop</judo-generator-commons-version>
-        <structured-map-proxy-version>1.2.1.20230330_130510_b4a40551_feature_JNG_4216_WrapSdkUuid</structured-map-proxy-version>
+        <structured-map-proxy-version>1.2.1.20230328_135757_68586089_develop</structured-map-proxy-version>
         <judo-dao-api-version>1.0.4.20230309_120321_78415dc0_develop</judo-dao-api-version>
-        <judo-sdk-common-version>1.0.4.20230330_140202_8da076a4_feature_JNG_4216_WrapSdkUuid</judo-sdk-common-version>
+        <judo-sdk-common-version>1.0.4.20230330_040727_2a0929ca_develop</judo-sdk-common-version>
         <judo-dispatcher-api-version>1.0.2</judo-dispatcher-api-version>
 
         <!-- Code Quality-->
