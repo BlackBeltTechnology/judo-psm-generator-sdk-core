@@ -44,7 +44,7 @@
         <judo-generator-commons-version>1.0.0.20230228_150329_e38e1c45_develop</judo-generator-commons-version>
         <structured-map-proxy-version>1.2.1.20230330_151904_68586089_develop</structured-map-proxy-version>
         <judo-dao-api-version>1.0.4.20230309_120321_78415dc0_develop</judo-dao-api-version>
-        <judo-sdk-common-version>1.0.4.20230330_152200_3e9f4c0d_develop</judo-sdk-common-version>
+        <judo-sdk-common-version>1.0.4.20230330_152906_4b699b3c_develop</judo-sdk-common-version>
         <judo-dispatcher-api-version>1.0.2</judo-dispatcher-api-version>
 
         <!-- Code Quality-->
