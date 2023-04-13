@@ -3,13 +3,16 @@ templates:
     pathExpression: "'OSGI-INF/' + #daoImplFqName(#self) + '.scr.xml'"
     templateName: osgi/osgi-dao-interface.scr.xml.hbs
     factoryExpression: "#allDaoTransferObjectType(#model)"
+    actorTypeBased: false
 
   - name: osgi-query-static-navigation-interface.scr.xml
     pathExpression: "'OSGI-INF/' + #staticQueryNavigationImplFqName(#self) + '.scr.xml'"
     templateName: osgi/osgi-query-static-navigation-interface.scr.xml.hbs
     factoryExpression: "#allStaticNavigation(#model)"
+    actorTypeBased: false
 
   - name: osgi-query-static-data-interface.scr.xml
     pathExpression: "'OSGI-INF/' + #staticQueryDataImplFqName(#self) + '.scr.xml'"
     templateName: osgi/osgi-query-static-data-interface.scr.xml.hbs
     factoryExpression: "#allStaticData(#model)"
+    actorTypeBased: false

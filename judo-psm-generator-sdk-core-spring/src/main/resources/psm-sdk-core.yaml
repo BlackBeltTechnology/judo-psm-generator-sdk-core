@@ -3,7 +3,10 @@ templates:
     pathExpression: "'/' + #springPath() + '/' + #springDaoProviderModuleName(#model) + '.java'"
     templateName: spring/spring-dao-provider.java.hbs
     factoryExpression: "#model"
+    actorTypeBased: false
+
   - name: spring.factories
     pathExpression: "'/META-INF/spring.factories'"
     templateName: spring/spring.factories.hbs
     factoryExpression: "#model"
+    actorTypeBased: false
