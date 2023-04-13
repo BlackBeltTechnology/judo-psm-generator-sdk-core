@@ -3,3 +3,4 @@ templates:
   pathExpression: "'/' + #guicePath() + '/' + #guiceDaoProviderModuleName(#model) + '.java'"
   templateName: guice/guice-dao-provider.java.hbs
   factoryExpression: "#model"
+  actorTypeBased: false

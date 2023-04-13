@@ -3,88 +3,106 @@ templates:
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #daoName(#self) + '.java'"
   templateName: dao/api/dao.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: dao.mask.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Mask.java'"
   templateName: dao/api/dao.mask.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: dao.fault.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Exception.java'"
   templateName: dao/api/dao.fault.java.hbs
   factoryExpression: "#allFaultTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: dto.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + '.java'"
   templateName: dao/api/dto.java.hbs
   factoryExpression: "#allTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: enum.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #enumName(#self) + '.java'"
   templateName: dao/api/enum.java.hbs
   factoryExpression: "#allEnumType(#model)"
+  actorTypeBased: false
 
 - name: dto.builder.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Builder.java'"
   templateName: dao/api/dto.builder.java.hbs
   factoryExpression: "#allTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: dto.identifier.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Identifier.java'"
   templateName: dao/api/dto.identifier.java.hbs
   factoryExpression: "#allTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: dto.attribute.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Attribute.java'"
   templateName: dao/api/dto.attribute.java.hbs
   factoryExpression: "#allAttributesTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: dto.reference.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Reference.java'"
   templateName: dao/api/dto.reference.java.hbs
   factoryExpression: "#allRelationTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: dto.operation.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Operation.java'"
   templateName: dao/api/dto.operation.java.hbs
   factoryExpression: "#allOperationTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: dto.relation.for.create.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #attachedRelationsForCreateName(#self) + '.java'"
   templateName: dao/api/dto.attached.relation.for.create.java.hbs
   factoryExpression: "#allTransferObjectTypesHasAnyAssociations(#model)"
+  actorTypeBased: false
 
 - name: dto.relation.for.create.builder.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #attachedRelationsForCreateBuilderName(#self) + '.java'"
   templateName: dao/api/dto.attached.relation.for.create.builder.java.hbs
   factoryExpression: "#allTransferObjectTypesHasAnyAssociations(#model)"
+  actorTypeBased: false
 
 - name: querycustomizer.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #queryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.java.hbs
   factoryExpression: "#allDaoTransferObjectType(#model)"
+  actorTypeBased: false
 
 - name: querycustomizer.relation.java
   pathExpression: "'/' + #namedElementApiParentPath(#self.eContainer()) + '/' + #relationQueryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.relation.java.hbs
   factoryExpression: "#allTransferRelationTypeForQuery(#model)"
+  actorTypeBased: false
 
 - name: static.query.navigation.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #staticQueryNavigationName(#self) + '.java'"
   templateName: dao/api/static.query.navigation.java.hbs
   factoryExpression: "#allStaticNavigation(#model)"
+  actorTypeBased: false
 
 - name: querycustomizer.static.query.navigation.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #staticQueryNavigationQueryCustomizerName(#self) + '.java'"
   templateName: dao/api/querycustomizer.static.query.navigation.java.hbs
   factoryExpression: "#allStaticNavigation(#model)"
+  actorTypeBased: false
 
 - name: static.query.data.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #staticQueryDataName(#self) + '.java'"
   templateName: dao/api/static.query.data.java.hbs
   factoryExpression: "#allStaticData(#model)"
+  actorTypeBased: false
 
 - name: initializer.java
   pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #className(#self) + 'Initializer.java'"
   templateName: dao/api/initializer.java.hbs
   factoryExpression: "#allInitializerTransferObjectType(#model)"
+  actorTypeBased: false
