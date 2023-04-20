@@ -1,0 +1,86 @@
+{{> fragment.header.hbs }}
+
+package [%= getCustomOperationsPrefix() + dto.getClassifierPackageName() %];
+
+[% if (dtoDoc <> "") {%]
+/**
+ * [%= dtoDoc %]
+ */
+[% } %]
+public interface [%= dto.getClassName() %] {
+
+    [% for (op in dto.getCustomizableOperations()) { %]
+        [% var map = getOperationGenerationData(dto, op);
+          var opDoc = op.getDocumentation(); %]
+
+    [% if (opDoc <> "") {%]
+    /**
+     * [%= opDoc %]
+     *
+    [% for (param in op.eParameters) {
+       var paramDoc = param.getDocumentation(); %]
+        [% if (paramDoc <> "") { %]
+     * @param [%= asmUtils.safeName(param.name) %] [%= paramDoc %]
+        [% } else { %]
+     * @param [%= asmUtils.safeName(param.name) %] [%= getSdkPrefix() + param.eType.getDtoTypeName() %]
+        [% } %]
+    [% } %]
+
+    [% if (op.eType.isDefined()) {
+        var paramDoc = op.getOutputDocumentation(); %]
+        [% if (paramDoc <> "") {%]
+     * @return [%= paramDoc %]
+        [% } else { %]
+     * @return [%= getSdkPrefix() + op.eType.getDtoTypeName() %]
+        [% } %]
+    [% } %]
+     */
+    [% } %]
+    @FunctionalInterface
+    interface [%= asmUtils.safeName(op.name.firstToUpperCase()) %] {
+
+        [%= map.get("extendedMethod") %][%
+        if (not op.eExceptions.isEmpty()) {
+        %] throws [%= op.eExceptions.collect(ex | ex.getBareTypeDefinition() + ".Exception").concat(",") %][%
+        } %];
+    }
+    [% } %] 
+
+}
+
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if self.hasDocumentation }}
+    /**
+    * {{ self.documentation.decorateWithAsterisks }}
+    */
+{{/ if  }}
+public interface {{ operationClassName self }} {
+
+{{# each self.allOperations as | operation | }}
+    /**
+    * {{ operation.documentation.decorateWithAsterisks }}
+    *
+    {{# if operation.hasParam }}
+        * @param {{ operation.input.name ~}}
+        {{# if operation.input.hasDocumentation }}
+            {{ operation.input.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName operation.input.type }}
+        {{/ if }}
+    {{/ if }}
+    {{# if operation.hasReturn }}
+        * @return
+        {{~# if operation.output.hasDocumentation }}
+            {{ operation.output.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName operation.output.type }}
+        {{/ if }}
+    {{/ if }}
+    */
+    {{{ operation.operationInfo.operationMethod }}}{{ operationThrows operation }};
+
+{{/ each }}
+}

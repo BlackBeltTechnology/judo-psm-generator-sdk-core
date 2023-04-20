@@ -189,6 +189,12 @@
 
             <dependency>
                 <groupId>hu.blackbelt.judo.generator</groupId>
+                <artifactId>judo-psm-generator-sdk-core-operation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>hu.blackbelt.judo.generator</groupId>
                 <artifactId>judo-psm-generator-sdk-core-test</artifactId>
                 <version>${project.version}</version>
             </dependency>
@@ -449,6 +455,7 @@
                 <module>judo-psm-generator-sdk-core-impl</module>
                 <module>judo-psm-generator-sdk-core-guice</module>
                 <module>judo-psm-generator-sdk-core-spring</module>
+                <module>judo-psm-generator-sdk-core-operation</module>
                 <module>judo-psm-generator-sdk-core-osgi</module>
                 <module>judo-psm-generator-sdk-core-test</module>
             </modules>
