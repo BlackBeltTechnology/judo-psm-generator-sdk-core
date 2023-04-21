@@ -365,6 +365,20 @@
                         </configuration>
                     </execution>
 
+                    <execution>
+                        <id>execute-psm-test-model-from-artifact-Northwind-Esm</id>
+                        <phase>generate-test-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/northwind-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-test-sources/psm/sdk-core/Northwind-Esm</destination>
+                        </configuration>
+                    </execution>
+
                 </executions>
             </plugin>
 
@@ -419,6 +433,7 @@
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModelContract</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/TaskModel</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/TernaryTest</source>
+                                <source>${basedir}/target/generated-test-sources/psm/sdk-core/Northwind-Esm</source>
                             </sources>
                         </configuration>
                     </execution>

@@ -43,11 +43,15 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
 @TemplateHelper
 public class OperationHelper {
 
-    public static boolean hasReuturn(TransferOperation transferOperation) {
+    public static Boolean hasReturn(TransferOperation transferOperation) {
         return transferOperation.getOutput() != null;
     }
 
-    public static boolean isBoundOperation(TransferOperation transferOperation) {
+    public static String operationName(TransferOperation transferOperation) {
+        return transferOperation.getName();
+    }
+
+    public static Boolean isBoundOperation(TransferOperation transferOperation) {
         return transferOperation instanceof BoundTransferOperation;
     }
 
@@ -55,13 +59,13 @@ public class OperationHelper {
         return transferOperation.getInput() != null;
     }
 
-    public static boolean hasFaults(TransferOperation transferOperation) {
+    public static Boolean hasFaults(TransferOperation transferOperation) {
         return transferOperation.getFaults().size() > 0;
     }
 
     public static String operationThrows(TransferOperation transferOperation) {
         if (hasFaults(transferOperation)) {
-            return "throws " + transferOperation.getFaults().stream().map(f ->  namedElementFqName(f.getType()) + "Exception").collect(Collectors.joining(", "));
+            return "throws " + transferOperation.getFaults().stream().map(f ->  namedElementApiFqName(f.getType()) + "Exception").collect(Collectors.joining(", "));
         } else {
             return "";
         }
@@ -99,7 +103,7 @@ public class OperationHelper {
                 || transferOperation.getOutput().getCardinality().getUpper() > 1);
 
         if (opHasParam) {
-            String inputType = namedElementFqName(transferOperation.getInput().getType());
+            String inputType = namedElementApiFqName(transferOperation.getInput().getType());
             map.put("InputTypeSingle", inputType);
             if (opHasParamMany) {
                 inputType = "java.util.Collection<" + inputType + ">";
@@ -108,7 +112,7 @@ public class OperationHelper {
             map.put("InputName", safeName(transferOperation.getInput().getName()));
         }
         if (opHasReturn) {
-            String returnTypeName = namedElementFqName(transferOperation.getOutput().getType());
+            String returnTypeName = namedElementApiFqName(transferOperation.getOutput().getType());
             map.put("ReturnTypeSingle", returnTypeName);
             if (opIsMany) {
                 returnTypeName = "java.util.Collection<" + returnTypeName + ">";
@@ -272,4 +276,34 @@ public class OperationHelper {
             throw new RuntimeException(e);
         }
     }
+
+
+    public static String operationMethod(TransferOperation transferOperation) {
+        return operationInfo(transferOperation).get("operationMethod");
+    }
+
+    public static String operation(TransferOperation transferOperation) {
+        return operationInfo(transferOperation).get("operation");
+    }
+
+    public static String packageName(TransferOperation transferOperation) {
+        return operationInfo(transferOperation).get("packageName");
+    }
+
+    public static String extendedInterface(TransferOperation transferOperation) {
+        return operationInfo(transferOperation).get("extendedInterface");
+    }
+
+    public static String extendedMethod(TransferOperation transferOperation) {
+        return operationInfo(transferOperation).get("extendedMethod");
+    }
+
+    public static String wrapperImpl(TransferOperation transferOperation) {
+        return operationInfo(transferOperation).get("wrapperImpl");
+    }
+
+    public static String exchangeFunctionImpl(TransferOperation transferOperation) {
+        return operationInfo(transferOperation).get("exchangeFunctionImpl");
+    }
+
 }
