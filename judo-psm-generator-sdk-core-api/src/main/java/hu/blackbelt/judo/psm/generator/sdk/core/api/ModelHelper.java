@@ -113,8 +113,7 @@ public class ModelHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectType> allFaultTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(ObjectTypeHelper::isDao)
-                .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() == null).count() > 0)
+                .filter(ObjectTypeHelper::isFaultType)
                 .collect(Collectors.toList());
     }
 

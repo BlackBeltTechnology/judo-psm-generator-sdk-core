@@ -24,10 +24,14 @@ import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
+import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
+import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.DataType;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.getSpecifiedContainer;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.modelWrapper;
 
 @TemplateHelper
 public class StaticDataHelper extends StaticMethodValueResolver {

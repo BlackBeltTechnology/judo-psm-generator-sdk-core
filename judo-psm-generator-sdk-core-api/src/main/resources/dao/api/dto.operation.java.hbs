@@ -16,7 +16,7 @@ public interface {{ operationClassName self }} {
             {{ namedElementApiFqName operation.input.type }}
         {{/ if }}
     {{/ if }}
-    {{# if operation.hasReturn }}
+    {{# if operation.hasReturn}}
      * @return
         {{~# if operation.output.hasDocumentation }}
             {{ operation.output.documentation }}
@@ -25,7 +25,7 @@ public interface {{ operationClassName self }} {
         {{/ if }}
     {{/ if }}
      */
-    {{{ operation.operationInfo.operationMethod }}}{{ operationThrows operation }};
+    {{{ operationMethod operation }}} {{ operationThrows operation }};
 
 {{/ each }}
 }
