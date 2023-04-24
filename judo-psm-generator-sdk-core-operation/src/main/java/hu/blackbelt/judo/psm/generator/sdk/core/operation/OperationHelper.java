@@ -24,68 +24,51 @@ import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.ThreadLocalContextHolder;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
-import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
+import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
+import hu.blackbelt.judo.meta.psm.service.TransferOperation;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.namedElementApiFqName;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.*;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.safeName;
 
 @TemplateHelper
 public class OperationHelper extends StaticMethodValueResolver {
 
-    public static synchronized String getCustomOperationPrefixLocal() {
-        return (String) ThreadLocalContextHolder.getVariable("customOperationPrefix");
-    }
-
-    public static String customOperationPath() {
-        return customOperationPackageName().replaceAll("\\.", "/" );
-    }
-
-    public static String customOperationPackageName() {
-        return (getCustomOperationPrefixLocal().equals("") ? "" : getCustomOperationPrefixLocal());
-    }
-
-    /*
-        public static EList<EOperation> getAllOperationDeclarations(final EClass clazz, boolean ignoreOverrides) {
-        final EList<EOperation> allOperationDeclarations = new UniqueEList<>();
-        allOperationDeclarations.addAll(getAllOperationNames(clazz).stream()
-                .flatMap(operationName -> getOperationDeclarationsByName(clazz, operationName).stream())
-                .collect(Collectors.toSet()));
-        if (ignoreOverrides) {
-            return ECollections.asEList(allOperationDeclarations.stream().filter(o -> !allOperationDeclarations.stream().anyMatch(sup -> !equals(o, sup) && o.isOverrideOf(sup))).collect(Collectors.toList()));
-        } else {
-            return allOperationDeclarations;
+    @Override
+    public Object resolve(Object context, String name) {
+        if (context instanceof TransferOperation) {
+            TransferOperation transferOperation = (TransferOperation) context;
+            if ("container".equals(name)) {
+                return transferOperation.eContainer();
+            } else if ("hasParam".equals(name)) {
+                return hu.blackbelt.judo.psm.generator.sdk.core.api.OperationHelper.hasParam(transferOperation);
+            }
         }
+        return super.resolve(context, name);
     }
 
-
-
-
-    @cached
-operation ASM!EClass getSdkOperations() {
-    return asmUtils.getAllOperationDeclarations(self, true)
-        .select(op | not asmUtils.getBehaviour(op).isPresent());
-}
-
-@cached
-operation ASM!EClass getCustomizableOperations() {
-        return self.getSdkOperations()
-            .select(op | ((asmUtils.isEntityType(self) and asmUtils.isBound(op))
-            or ((not asmUtils.isEntityType(self)) and asmUtils.isUnbound(op))));
-}
-
-     */
-
-    /*
-    public static String springDaoProviderModuleName(Model model) {
-        return StringUtils.capitalize(model.getName()) + "DaoModules";
+    public static synchronized String getOperationPrefixLocal() {
+        return (String) ThreadLocalContextHolder.getVariable("operationPrefix");
     }
 
-    public static String springDaoProviderModuleImplName(Model model) {
-        return customOperationPackageName() + "." + StringUtils.capitalize(model.getName()) + "DaoModules";
+    public static String operationPackageName() {
+        return (getOperationPrefixLocal().equals("") ? "" : getOperationPrefixLocal() + ".");
     }
 
-    public static String springProviderMethodName(NamedElement namedElement) {
-        return "provide__" + namedElementApiFqName(namedElement).replaceAll("\\.", "__");
+    public static String transferOperationParentPath(TransferOperation transferOperation) {
+        return operationPackageName().replaceAll("\\.", "/" ) +
+                namedElementParentPath((NamedElement) transferOperation.eContainer());
     }
-     */
+
+    public static String transferOperationPackageName(TransferOperation transferOperation) {
+        return operationPackageName() + namedElementPackageName((NamedElement) transferOperation.eContainer());
+    }
+
+    public static String transferOperationFqName(TransferOperation transferOperation) {
+        return transferOperationPackageName(transferOperation) + "." + safeName(transferOperation.getName());
+    }
+
+    public static String customOperationName(TransferOperation transferOperation) {
+        return StringUtils.capitalize(safeName(transferOperation.getName()));
+    }
 }

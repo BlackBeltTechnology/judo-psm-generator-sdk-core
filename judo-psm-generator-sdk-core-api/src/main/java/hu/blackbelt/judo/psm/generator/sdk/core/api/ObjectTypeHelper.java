@@ -127,6 +127,12 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.getAttributes().size() > 0;
     }
 
+
+    public static boolean hasCustomOperation(TransferObjectType transferObjectType) {
+        return transferObjectType.getOperations().stream().filter(OperationHelper::isCustomOperation).count() > 0;
+    }
+
+
 /*
     public static void collectOperations(TransferObjectType transferObjectType, Set<TransferOperation> operations) {
 
