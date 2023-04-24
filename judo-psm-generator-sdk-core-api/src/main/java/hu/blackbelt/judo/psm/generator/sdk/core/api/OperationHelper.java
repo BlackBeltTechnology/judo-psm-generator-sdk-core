@@ -29,6 +29,7 @@ import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.BoundTransferOperation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.service.TransferOperation;
+import hu.blackbelt.judo.meta.psm.service.UnboundOperation;
 
 import java.util.HashMap;
 import java.util.List;
@@ -55,7 +56,20 @@ public class OperationHelper {
         return transferOperation instanceof BoundTransferOperation;
     }
 
-    public static boolean hasParam(TransferOperation transferOperation) {
+    public static Boolean isUnboundOperation(TransferOperation transferOperation) {
+        return transferOperation instanceof UnboundOperation;
+    }
+
+    public static Boolean isCustomOperation(TransferOperation transferOperation) {
+        if (transferOperation.getImplementation() != null) {
+            return  transferOperation.getImplementation().isCustomImplementation();
+        } else {
+            return false;
+        }
+    }
+
+
+    public static Boolean hasParam(TransferOperation transferOperation) {
         return transferOperation.getInput() != null;
     }
 
@@ -120,7 +134,7 @@ public class OperationHelper {
             map.put("ReturnType", returnTypeName);
             map.put("ReturnName", safeName(transferOperation.getOutput().getName()));
         }
-        map.put("ThisType", className((TransferObjectType) transferOperation.eContainer()));
+        map.put("ThisType", namedElementApiFqName((TransferObjectType) transferOperation.eContainer()));
 
         String opReturnTemplate = "";
         if (opIsMany) {
@@ -305,5 +319,6 @@ public class OperationHelper {
     public static String exchangeFunctionImpl(TransferOperation transferOperation) {
         return operationInfo(transferOperation).get("exchangeFunctionImpl");
     }
+
 
 }

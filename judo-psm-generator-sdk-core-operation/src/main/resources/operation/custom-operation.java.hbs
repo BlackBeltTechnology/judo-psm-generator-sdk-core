@@ -1,0 +1,35 @@
+{{> fragment.header.hbs }}
+
+package {{ transferOperationPackageName self }};
+
+{{# if self.hasDocumentation }}
+    /**
+    * {{ self.documentation.decorateWithAsterisks }}
+    */
+{{/ if  }}
+@java.lang.FunctionalInterface
+public interface {{ customOperationName self }} {
+
+    /**
+    * {{ self.documentation.decorateWithAsterisks }}
+    *
+    {{# if self.hasParam }}
+        * @param {{ self.input.name ~}}
+        {{# if self.input.hasDocumentation }}
+            {{ self.input.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName self.input.type }}
+        {{/ if }}
+    {{/ if }}
+    {{# if self.hasReturn }}
+        * @return
+        {{~# if self.output.hasDocumentation }}
+            {{ self.output.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName self.output.type }}
+        {{/ if }}
+    {{/ if }}
+    */
+    {{{ extendedMethod self }}}{{ operationThrows self }};
+
+}
