@@ -97,12 +97,12 @@ public class ModelHelper extends StaticMethodValueResolver {
         return namedElement.getDocumentation();
     }
 
-    public static boolean hasDocumentation(NamespaceElement namespaceElement) {
-        if (namespaceElement == null) {
+    public static boolean hasDocumentation(NamedElement namedElement) {
+        if (namedElement == null) {
             return false;
         }
-        return namespaceElement.getDocumentation() != null &&
-                namespaceElement.getDocumentation().trim().length() > 0;
+        return namedElement.getDocumentation() != null &&
+                namedElement.getDocumentation().trim().length() > 0;
     }
 
     public static List<TransferObjectType> allInitializerTransferObjectType(Model model) {

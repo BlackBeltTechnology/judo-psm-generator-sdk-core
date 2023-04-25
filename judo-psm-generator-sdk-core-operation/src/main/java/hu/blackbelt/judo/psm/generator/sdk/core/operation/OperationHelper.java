@@ -65,7 +65,7 @@ public class OperationHelper extends StaticMethodValueResolver {
     }
 
     public static String transferOperationFqName(TransferOperation transferOperation) {
-        return transferOperationPackageName(transferOperation) + "." + safeName(transferOperation.getName());
+        return transferOperationPackageName(transferOperation) + "." + customOperationName(transferOperation);
     }
 
     public static String customOperationName(TransferOperation transferOperation) {

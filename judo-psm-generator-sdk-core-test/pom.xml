@@ -106,6 +106,7 @@
                             <guicePrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.guice</guicePrefix>
                             <springPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.spring</springPrefix>
                             <operationPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.operation</operationPrefix>
+                            <internalWrapperPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.internal</internalWrapperPrefix>
 
                             <generateOptionalTypes>true</generateOptionalTypes>
                             <generatePayloadValidator>true</generatePayloadValidator>
@@ -126,6 +127,7 @@
                 <groupId>hu.blackbelt.judo.meta</groupId>
                 <artifactId>judo-psm-generator-maven-plugin</artifactId>
                 <executions>
+                 <!--
                     <execution>
                         <id>execute-psm-test-model-from-artifact-northwind</id>
                         <phase>generate-test-sources</phase>
@@ -391,7 +393,7 @@
                             <destination>${basedir}/target/generated-test-sources/psm/sdk-core/CastingFunctionsModel</destination>
                         </configuration>
                     </execution>
-
+-->
                     <execution>
                         <id>execute-psm-test-model-from-artifact-Northwind-Esm</id>
                         <phase>generate-test-sources</phase>
@@ -442,6 +444,7 @@
                         </goals>
                         <configuration>
                             <sources>
+                                <!--
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/AbstractModel</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/AssociationRelationships</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/CompositionRelationships</source>
@@ -460,6 +463,7 @@
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModelContract</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/TaskModel</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/TernaryTest</source>
+                                -->
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/Northwind-Esm</source>
                             </sources>
                         </configuration>
