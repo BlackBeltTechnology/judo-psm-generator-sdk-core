@@ -2,7 +2,7 @@
 
 package {{ transferOperationPackageName self }};
 
-{{# if self.hasDocumentation }}
+{{# if (hasDocumentation self) }}
     /**
     * {{ self.documentation.decorateWithAsterisks }}
     */
@@ -13,23 +13,23 @@ public interface {{ customOperationName self }} {
     /**
     * {{ self.documentation.decorateWithAsterisks }}
     *
-    {{# if self.hasParam }}
+    {{# if (hasParam self) }}
         * @param {{ self.input.name ~}}
-        {{# if self.input.hasDocumentation }}
+        {{# if (hasDocumentation self.input) }}
             {{ self.input.documentation }}
         {{ else }}
             {{ namedElementApiFqName self.input.type }}
         {{/ if }}
     {{/ if }}
-    {{# if self.hasReturn }}
+    {{# if (hasReturn self) }}
         * @return
-        {{~# if self.output.hasDocumentation }}
+        {{~# if (hasDocumentation self.output) }}
             {{ self.output.documentation }}
         {{ else }}
             {{ namedElementApiFqName self.output.type }}
         {{/ if }}
     {{/ if }}
     */
-    {{{ extendedMethod self }}}{{ operationThrows self }};
+    {{{ extendedMethod self }}} {{ operationThrows self }};
 
 }

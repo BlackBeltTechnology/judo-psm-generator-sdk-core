@@ -8,17 +8,17 @@ public interface {{ operationClassName self }} {
     /**
      * {{ operation.documentation.decorateWithAsterisks }}
      *
-    {{# if operation.hasParam }}
+    {{# if (hasParam operation) }}
      * @param {{ operation.input.name ~}}
-        {{# if operation.input.hasDocumentation }}
+        {{# if (hasDocumentation operation.input) }}
             {{ operation.input.documentation }}
         {{ else }}
             {{ namedElementApiFqName operation.input.type }}
         {{/ if }}
     {{/ if }}
-    {{# if operation.hasReturn}}
+    {{# if (hasReturn operation)}}
      * @return
-        {{~# if operation.output.hasDocumentation }}
+        {{~# if (hasDocumentation operation.output) }}
             {{ operation.output.documentation }}
         {{ else }}
             {{ namedElementApiFqName operation.output.type }}

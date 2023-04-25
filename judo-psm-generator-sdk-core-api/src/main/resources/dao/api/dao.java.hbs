@@ -5,7 +5,7 @@ package {{ namedElementApiPackageName self }};
 /**
  * Represents basic Data Access functions for {@link {{ className self }} } .
  *
-{{# if self.hasDocumentation }}
+{{# if (hasDocumentation self) }}
  * {{ self.documentation.decorateWithAsterisks }}
 {{/ if  }}
  */
