@@ -97,12 +97,12 @@ public class ModelHelper extends StaticMethodValueResolver {
         return namedElement.getDocumentation();
     }
 
-    public static boolean hasDocumentation(NamespaceElement namespaceElement) {
-        if (namespaceElement == null) {
+    public static boolean hasDocumentation(NamedElement namedElement) {
+        if (namedElement == null) {
             return false;
         }
-        return namespaceElement.getDocumentation() != null &&
-                namespaceElement.getDocumentation().trim().length() > 0;
+        return namedElement.getDocumentation() != null &&
+                namedElement.getDocumentation().trim().length() > 0;
     }
 
     public static List<TransferObjectType> allInitializerTransferObjectType(Model model) {
@@ -113,8 +113,7 @@ public class ModelHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectType> allFaultTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(ObjectTypeHelper::isDao)
-                .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() == null).count() > 0)
+                .filter(ObjectTypeHelper::isFaultType)
                 .collect(Collectors.toList());
     }
 
@@ -139,6 +138,13 @@ public class ModelHelper extends StaticMethodValueResolver {
     public static List<TransferObjectType> allTransferObjectTypesHasAnyAssociations(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .filter(t -> allAssociations(t).size() > 0)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferOperation> allCustomOperations(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferOperation()
+//                .filter(OperationHelper::isCustomOperation)
+                .filter(o -> o.getBehaviour() == null)
                 .collect(Collectors.toList());
     }
 
