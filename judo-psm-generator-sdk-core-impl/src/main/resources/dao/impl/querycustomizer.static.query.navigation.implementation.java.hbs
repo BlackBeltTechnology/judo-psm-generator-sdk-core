@@ -51,6 +51,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
     }
     {{/ if }}
 
+    {{# if debugPrint }}// include: dao/impl/fragment.querycustomizer.builder.implementation.java.hbs{{/ if }}
     {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.staticQueryNavigationQueryCustomizerFqName queryCustomizer=self.staticNavigationTransferObjectType }}
 
     /**

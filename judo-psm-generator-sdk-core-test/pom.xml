@@ -15,6 +15,12 @@
     <description>JUDO PSM Core SDK Generator test</description>
 
     <dependencies>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-common</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>hu.blackbelt.judo.generator</groupId>
             <artifactId>judo-psm-generator-sdk-core-api</artifactId>
@@ -64,6 +70,7 @@
                     <artifactId>judo-psm-generator-maven-plugin</artifactId>
                     <configuration>
                         <uris>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-common:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-api:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-impl:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice:${project.version}</uri>
@@ -75,6 +82,7 @@
                         <contextAccessor>hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper</contextAccessor>
                         -->
                         <templateParameters>
+                            <debugPrint>true</debugPrint>
                             <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
                             <implPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.impl</implPrefix>
                             <guicePrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.guice</guicePrefix>

@@ -6,7 +6,7 @@ package {{ queryCustomizerPackageName self }};
  * Query customizer for searching {@link {{ className self }} } instances.
  */
 public interface {{ queryCustomizerName self }} {
-
+    {{# if debugPrint }}// include: dao/api/fragment.querycustomizer.builder.java.hbs{{/ if }}
     {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetTypeName=self.queryCustomizerName queryCustomizer=self }}
 
     /**

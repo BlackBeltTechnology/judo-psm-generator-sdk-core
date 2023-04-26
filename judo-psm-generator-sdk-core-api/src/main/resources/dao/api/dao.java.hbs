@@ -78,10 +78,12 @@ public interface {{ daoName self }} {
     {{ className self }} update({{ className self }} data);
 
 {{# each self.allSingleRelations as | relation | }}
+    {{# if debugPrint }}// include: dao/api/fragment.dao.single.relation.java.hbs{{/ if }}
     {{> dao/api/fragment.dao.single.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 
 {{# each self.allMultiRelations as | relation | }}
+    {{# if debugPrint }}// include: dao/api/fragment.dao.multi.relation.java.hbs{{/ if }}
     {{> dao/api/fragment.dao.multi.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 
@@ -94,6 +96,7 @@ public interface {{ daoName self }} {
 {{/ if }}
 
 {{# each self.allTransferRelationsForQuery as | relation | }}
+    {{# if debugPrint }}// include: dao/api/fragment.dao.query.relation.java.hbs{{/ if }}
     {{> dao/api/fragment.dao.query.relation.java.hbs self=self relation=relation }}
 {{/ each }}
 }
