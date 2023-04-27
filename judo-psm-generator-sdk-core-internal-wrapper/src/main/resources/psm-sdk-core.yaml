@@ -1,0 +1,12 @@
+templates:
+  - name: dto.dispatcher.wrapper.java
+    pathExpression: "'/' + #internalWrapperParentPath(#self) + '/' + #operationsDispatcherWrapperName(#self) + '.java'"
+    templateName: internal/dto.dispatcher.wrapper.java.hbs
+    factoryExpression: "#allOperationTransferObjectType(#model)"
+    actorTypeBased: false
+
+  - name: operation.exchange.functions.java
+    pathExpression: "'/' + #operationsExchangeFunctionsParentPath(#self) + '/' + #operationsExchangeFunctionsName(#self) + '.java'"
+    templateName: internal/operation.exchange.functions.java.hbs
+    factoryExpression: "#allCustomOperations(#model)"
+    actorTypeBased: false
