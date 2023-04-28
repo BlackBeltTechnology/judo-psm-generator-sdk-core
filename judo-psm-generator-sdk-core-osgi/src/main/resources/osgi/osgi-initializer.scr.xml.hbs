@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="{{ initializerClassImplFqName self }}" immediate="true">
-    <implementation class="{{ initializerClassImplFqName self }}"/>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="{{ initializerImplFqName self }}" immediate="true">
+    <implementation class="{{ initializerImplFqName self }}"/>
     <service>
         <provide interface="{{ initializerClassFqName self }}"/>
     </service>
