@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isParametrizedAttribute;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.*;
 
@@ -90,7 +90,9 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return !isOptional(transferObjectType)
                 //&& !isActorType(transferObjectType)
                 && !(transferObjectType instanceof AbstractActorType)
-                && (!(transferObjectType instanceof UnmappedTransferObjectType) || allTransferRelationsForQuery(transferObjectType).size() > 0)
+                && (!(transferObjectType instanceof UnmappedTransferObjectType)
+                    || allTransferAttributesForQuery(transferObjectType).size() > 0
+                    || allTransferRelationsForQuery(transferObjectType).size() > 0)
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
@@ -165,7 +167,13 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectRelation> allTransferRelationsForQuery(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
-                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
+                .filter(r -> (!r.isEmbedded() || isDerivedRelation(r)) && r.isCollection())
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferAttribute> allTransferAttributesForQuery(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().stream()
+                .filter(a -> isDerivedAttribute(a))
                 .collect(Collectors.toList());
     }
 

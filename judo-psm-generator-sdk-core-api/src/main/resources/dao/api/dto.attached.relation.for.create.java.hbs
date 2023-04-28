@@ -47,7 +47,7 @@ public interface {{ attachedRelationsForCreateName self }} {
     }
 
     {{# each self.allSingleAssociations as | relation | }}
-        {{# unless relation.isDerived }}
+        {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ attachedRelationsForCreateName self }} } instance.
      *
@@ -58,7 +58,7 @@ public interface {{ attachedRelationsForCreateName self }} {
     {{/ each }}
 
     {{# each self.allMultiAssociations as | relation | }}
-        {{# unless relation.isDerived }}
+        {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ attachedRelationsForCreateName self }} } instance.
      *

@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.allAssociations;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isDao;
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isDerived;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isDerivedRelation;
 
 @TemplateHelper
 public class ModelHelper extends StaticMethodValueResolver {
@@ -123,7 +123,7 @@ public class ModelHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectRelation> allTransferRelationTypeForQuery(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectRelation()
-                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
+                .filter(r -> (!r.isEmbedded() || isDerivedRelation(r)) && r.isCollection())
                 .filter(r -> isDao((TransferObjectType) r.eContainer()))
                 .collect(Collectors.toList());
     }
