@@ -23,6 +23,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
+import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
@@ -42,6 +43,11 @@ public class StaticDataHelper extends StaticMethodValueResolver {
             if ("hasParam".equals(name)) {
                 return isParametrizedStaticData(staticData);
             }
+        } else if (context instanceof ReferenceAccessor) {
+            ReferenceAccessor referenceAccessor = (ReferenceAccessor) context;
+            if ("hasParam".equals(name)) {
+                return isParametrizedReferenceAccessor(referenceAccessor);
+            }
         }
         return super.resolve(context, name);
     }
@@ -59,6 +65,10 @@ public class StaticDataHelper extends StaticMethodValueResolver {
 
     public static boolean isParametrizedStaticData(StaticData staticData) {
         return staticData.getGetterExpression().getParameterType() != null;
+    }
+
+    public static boolean isParametrizedReferenceAccessor(ReferenceAccessor referenceAccessor) {
+        return referenceAccessor.getGetterExpression().getParameterType() != null;
     }
 
     public static DataType staticDataType(StaticData staticData) {

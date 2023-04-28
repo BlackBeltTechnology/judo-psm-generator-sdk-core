@@ -129,4 +129,10 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
 {{# each self.allTransferRelationsForQuery as | relation | }}
     {{> dao/impl/fragment.dao.query.relation.implementation.java.hbs self=self relation=relation }}
 {{/ each }}
+
+{{# each self.allTransferAttributesForQuery as | attribute | }}
+    {{# if debugPrint }}// include: dao/impl/fragment.dao.query.attribute.implementation.java.hbs{{/ if }}
+    {{> dao/impl/fragment.dao.query.attribute.implementation.java.hbs self=attribute }}
+{{/ each }}
+
 }

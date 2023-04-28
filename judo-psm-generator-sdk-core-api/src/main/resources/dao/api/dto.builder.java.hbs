@@ -29,7 +29,7 @@ public interface {{ builderClassName self }} {
 {{/ each }}
 
 {{# each self.allEmbeddedMappedRelation as | relation | }}
-    {{# unless relation.isDerived }}
+    {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
