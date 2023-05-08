@@ -1,0 +1,52 @@
+{{> fragment.header.hbs }}
+
+package {{ operationsExchangeFunctionsOsgiPackageName self }};
+
+{{# if (hasDocumentation self) }}
+/**
+* {{ self.documentation.decorateWithAsterisks }}
+*/
+{{/ if  }}
+
+@org.osgi.service.component.annotations.Component(immediate = true,
+property = {
+        "judo.model.name={{ model.name }}",
+        "operation.name={{ namedElementAsmName self.container }}#{{ self.name }}",
+        "script=false"}
+)
+public class {{ operationsExchangeFunctionsOsgiName self }} {
+
+    private {{ operationsExchangeFunctionsFqName self }} impl;
+
+    private org.osgi.framework.ServiceRegistration serviceRegistration = null;
+
+    @org.osgi.service.component.annotations.Activate
+    public void activate(org.osgi.service.component.ComponentContext componentContext) {
+        impl = new {{ operationsExchangeFunctionsFqName self }}();
+        serviceRegistration = componentContext.getBundleContext().registerService(
+                java.util.function.Function.class,
+                impl,
+                componentContext.getProperties());
+    }
+
+    @org.osgi.service.component.annotations.Deactivate
+    public void deactivate() {
+        if (serviceRegistration != null) {
+            try {
+                serviceRegistration.unregister();
+            } catch (Exception e) {
+            }
+        }
+    }
+    @org.osgi.service.component.annotations.Reference(
+        policyOption = org.osgi.service.component.annotations.ReferencePolicyOption.GREEDY,
+        bind = "setOperation"
+    )
+    public void setOperation({{ transferOperationFqName self }} operation) {
+        impl.bindOperation(operation);
+    }
+
+    public void unsetOperation({{ transferOperationFqName self }} operation) {
+        impl.bindOperation(null);
+    }
+}

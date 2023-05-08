@@ -31,6 +31,10 @@ public class {{ operationsExchangeFunctionsName self }} implements java.util.fun
         {{{ exchangeFunctionImpl self }}}
         {{/ if }}
     }
+
+    public void bindOperation({{ transferOperationFqName self }} operation) {
+        this.operation = operation;
+    }
 }
 
 

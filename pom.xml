@@ -131,20 +131,17 @@
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>judo-sdk-common</artifactId>
             <version>${judo-sdk-common-version}</version>
-            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>judo-dao-api</artifactId>
             <version>${judo-dao-api-version}</version>
-            <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>judo-dispatcher-api</artifactId>
             <version>${judo-dispatcher-api-version}</version>
-            <scope>test</scope>
         </dependency>
 
     </dependencies>

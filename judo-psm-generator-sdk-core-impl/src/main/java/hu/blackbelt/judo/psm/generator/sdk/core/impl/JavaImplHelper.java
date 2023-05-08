@@ -111,7 +111,7 @@ public class JavaImplHelper extends StaticMethodValueResolver {
     }
 
     public static String initializerImplFqName(TransferObjectType initializer) {
-        return namedElementImplPackageName(initializer) + "." + initializerClassName(initializer) + "Impl";
+        return namedElementImplPackageName(initializer) + "." + initializerImplName(initializer);
     }
 
 }

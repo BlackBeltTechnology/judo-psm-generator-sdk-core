@@ -60,4 +60,9 @@ public class {{ operationsDispatcherWrapperName self }} implements {{ operationC
         }
     }
 {{/ each }}
+
+    public void bindDispatcher(hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher) {
+        this.dispatcher = dispatcher;
+    }
+
 }

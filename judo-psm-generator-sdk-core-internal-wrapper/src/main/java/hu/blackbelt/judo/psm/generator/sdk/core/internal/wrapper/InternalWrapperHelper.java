@@ -73,7 +73,7 @@ public class InternalWrapperHelper extends StaticMethodValueResolver {
     }
 
     public static String operationsExchangeFunctionsFqName(TransferOperation transferOperation) {
-        return operationsExchangeFunctionsPackageName(transferOperation) + "." + StringUtils.capitalize(safeName(transferOperation.getName()));
+        return operationsExchangeFunctionsPackageName(transferOperation) + "." + operationsExchangeFunctionsName(transferOperation);
     }
 
 }

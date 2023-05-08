@@ -1,36 +1,36 @@
 templates:
-  - name: osgi-dao-interface.scr.xml
-    pathExpression: "'OSGI-INF/' + #daoImplFqName(#self) + '.scr.xml'"
-    templateName: osgi/osgi-dao-interface.scr.xml.hbs
+  - name: osgi-dao-component.java
+    pathExpression: "'/' + #namedElementOsgiParentPath(#self) + '/' + #daoOsgiName(#self) + '.java'"
+    templateName: osgi/osgi-dao-component.java.hbs
     factoryExpression: "#allDaoTransferObjectType(#model)"
     actorTypeBased: false
 
-  - name: osgi-query-static-navigation-interface.scr.xml
-    pathExpression: "'OSGI-INF/' + #staticQueryNavigationImplFqName(#self) + '.scr.xml'"
-    templateName: osgi/osgi-query-static-navigation-interface.scr.xml.hbs
+  - name: osgi-query-static-navigation-interface-component.java
+    pathExpression: "'/' + #namedElementOsgiParentPath(#self) + '/' + #staticQueryNavigationOsgiName(#self) + '.java'"
+    templateName: osgi/osgi-query-static-navigation-interface-component.java.hbs
     factoryExpression: "#allStaticNavigation(#model)"
     actorTypeBased: false
 
-  - name: osgi-query-static-data-interface.scr.xml
-    pathExpression: "'OSGI-INF/' + #staticQueryDataImplFqName(#self) + '.scr.xml'"
-    templateName: osgi/osgi-query-static-data-interface.scr.xml.hbs
+  - name: osgi-query-static-data-interface-component.java
+    pathExpression: "'/' + #namedElementOsgiParentPath(#self) + '/' + #staticQueryDataOsgiName(#self) + '.java'"
+    templateName: osgi/osgi-query-static-data-interface-component.java.hbs
     factoryExpression: "#allStaticData(#model)"
     actorTypeBased: false
 
-  - name: osgi-initializer.scr.xml
-    pathExpression: "'OSGI-INF/' + #initializerImplFqName(#self) + '.scr.xml'"
-    templateName: osgi/osgi-initializer.scr.xml.hbs
+  - name: osgi-initializer-component.java
+    pathExpression: "'/' + #namedElementOsgiParentPath(#self) + '/' + #initializerOsgiName(#self) + '.java'"
+    templateName: osgi/osgi-initializer-component.java.hbs
     factoryExpression: "#allInitializerTransferObjectType(#model)"
     actorTypeBased: false
 
-  - name: osgi-dispatcher-wrapper.scr.xml
-    pathExpression: "'OSGI-INF/' + #operationsDispatcherWrapperFqName(#self) + '.scr.xml'"
-    templateName: osgi/osgi-dispatcher-wrapper.scr.xml.hbs
+  - name: osgi-dispatcher-wrapper-component.java
+    pathExpression: "'/' + #namedElementOsgiParentPath(#self) + '/' + #operationsDispatcherWrapperOsgiName(#self) + '.java'"
+    templateName: osgi/osgi-dispatcher-wrapper-component.java.hbs
     factoryExpression: "#allOperationTransferObjectType(#model)"
     actorTypeBased: false
 
-  - name: osgi-exchange-functions.scr.xml
-    pathExpression: "'OSGI-INF/' + #operationsExchangeFunctionsFqName(#self) + '.scr.xml'"
-    templateName: osgi/osgi-exchange-functions.scr.xml.hbs
+  - name: osgi-exchange-functions-component.java
+    pathExpression: "'/' + #operationsExchangeFunctionsOsgiParentPath(#self) + '/' + #operationsExchangeFunctionsOsgiName(#self) + '.java'"
+    templateName: osgi/osgi-exchange-functions-component.java.hbs
     factoryExpression: "#allCustomOperations(#model)"
     actorTypeBased: false
