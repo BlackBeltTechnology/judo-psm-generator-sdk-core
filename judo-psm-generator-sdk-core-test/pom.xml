@@ -58,6 +58,11 @@
 
         <dependency>
             <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-empty-custom-operation-osgi</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
             <artifactId>judo-generator-commons</artifactId>
             <version>${judo-generator-commons-version}</version>
         </dependency>
@@ -77,21 +82,35 @@
         <dependency>
             <groupId>org.osgi</groupId>
             <artifactId>osgi.core</artifactId>
-            <version>6.0.0</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.osgi</groupId>
-            <artifactId>osgi.cmpn</artifactId>
-            <version>6.0.0</version>
+            <version>8.0.0</version>
             <scope>provided</scope>
         </dependency>
 
         <dependency>
             <groupId>org.osgi</groupId>
             <artifactId>osgi.annotation</artifactId>
-            <version>6.0.1</version>
+            <version>8.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.service.component.annotations</artifactId>
+            <version>1.5.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.namespace.service</artifactId>
+            <version>1.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>osgi.cmpn</artifactId>
+            <version>7.0.0</version>
             <scope>provided</scope>
         </dependency>
 
@@ -112,6 +131,7 @@
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-osgi:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-operation:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-internal-wrapper:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-empty-custom-operation-osgi:${project.version}</uri>
                         </uris>
                         <type>psm-sdk-core</type>
                         <!--
@@ -126,6 +146,7 @@
                             <operationPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.operation</operationPrefix>
                             <internalWrapperPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.internal</internalWrapperPrefix>
                             <osgiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.osgi</osgiPrefix>
+                            <emptyCustomOperationOsgiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.custom</emptyCustomOperationOsgiPrefix>
 
                             <generateOptionalTypes>true</generateOptionalTypes>
                             <generatePayloadValidator>true</generatePayloadValidator>

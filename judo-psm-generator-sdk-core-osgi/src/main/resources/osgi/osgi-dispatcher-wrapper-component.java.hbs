@@ -9,15 +9,21 @@ package {{ namedElementOsgiPackageName self }};
 {{/ if  }}
 
 @org.osgi.service.component.annotations.Component(immediate = true)
+@org.osgi.annotation.bundle.Capability(
+    namespace=org.osgi.namespace.service.ServiceNamespace.SERVICE_NAMESPACE,
+    attribute="objectClass={{ operationClassFqName self }}")
 public class {{ operationsDispatcherWrapperOsgiName self }} {
 
-    private {{ operationsDispatcherWrapperFqName self }} impl;
+    private volatile {{ operationsDispatcherWrapperFqName self }} impl;
+    private volatile hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher = null;
 
     private org.osgi.framework.ServiceRegistration serviceRegistration = null;
 
     @org.osgi.service.component.annotations.Activate
     public void activate(org.osgi.service.component.ComponentContext componentContext) {
         impl = new {{ operationsDispatcherWrapperFqName self }}();
+        impl.bindDispatcher(dispatcher);
+
         serviceRegistration = componentContext.getBundleContext().registerService(
                 {{ operationClassFqName self }}.class,
                 impl,
@@ -40,11 +46,17 @@ public class {{ operationsDispatcherWrapperOsgiName self }} {
         unbind = "unsetDispatcher"
     )
     public void setDispatcher(hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher) {
-        impl.bindDispatcher(dispatcher);
+        this.dispatcher = dispatcher;
+        if (impl != null) {
+            impl.bindDispatcher(dispatcher);
+        }
     }
 
     public void unsetDispatcher(hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher) {
-        impl.bindDispatcher(null);
+        this.dispatcher = null;
+        if (impl != null) {
+            impl.bindDispatcher(null);
+        }
     }
 
 }

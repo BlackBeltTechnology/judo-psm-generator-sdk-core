@@ -134,4 +134,21 @@ public class JavaOsgiHelper extends StaticMethodValueResolver {
         return namedElementOsgiPackageName(transferOperation) + "." + operationsExchangeFunctionsOsgiName(transferOperation);
     }
 
+    public static String operationsCapabilityOsgiPackageName(TransferOperation transferOperation) {
+        return osgiPackageName() + namedElementPackageName((NamedElement) transferOperation.eContainer());
+    }
+    public static String operationsCapabilityOsgiParentPath(TransferOperation transferOperation) {
+        return osgiPackageName().replaceAll("\\.", "/" ) +
+                namedElementParentPath((NamedElement) transferOperation.eContainer());
+    }
+
+    public static String operationsCapabilityOsgiName(TransferOperation transferObjectType) {
+        return StringUtils.capitalize(safeName(namedElementOriginalName(transferObjectType)) + "Capability");
+    }
+
+    public static String operationsCapabilityOsgiFqName(TransferOperation transferOperation) {
+        return namedElementOsgiPackageName(transferOperation) + "." + operationsCapabilityOsgiName(transferOperation);
+    }
+
+
 }

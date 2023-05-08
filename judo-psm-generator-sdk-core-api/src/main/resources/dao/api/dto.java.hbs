@@ -87,4 +87,9 @@ public interface {{ className self }} {
     void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
 
     {{/ each }}
+
+    /**
+     * @param target The interface or bean adaptTo.
+     */
+    <T> T adaptTo(Class<T> target);
 }

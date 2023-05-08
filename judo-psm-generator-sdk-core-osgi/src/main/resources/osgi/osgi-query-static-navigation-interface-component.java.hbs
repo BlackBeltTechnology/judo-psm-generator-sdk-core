@@ -9,15 +9,27 @@ package {{ namedElementOsgiPackageName self }};
 {{/ if  }}
 
 @org.osgi.service.component.annotations.Component(immediate = true)
+@org.osgi.annotation.bundle.Capability(
+    namespace=org.osgi.namespace.service.ServiceNamespace.SERVICE_NAMESPACE,
+    attribute="objectClass={{ staticQueryNavigationFqName self }}")
 public class {{ staticQueryNavigationOsgiName self }} {
 
-    private {{ staticQueryNavigationImplFqName self }} impl;
+    private volatile {{ staticQueryNavigationImplFqName self }} impl;
+    private volatile hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator = null;
+    private volatile hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao = null;
+    private volatile hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel = null;
 
     private org.osgi.framework.ServiceRegistration serviceRegistration = null;
 
     @org.osgi.service.component.annotations.Activate
     public void activate(org.osgi.service.component.ComponentContext componentContext) {
         impl = new {{ staticQueryNavigationImplFqName self }}();
+        impl.setDao(dao);
+        if (asmModel != null) {
+            impl.setAsmModel(asmModel);
+        }
+        impl.setPayloadValidator(payloadValidator);
+
         serviceRegistration = componentContext.getBundleContext().registerService(
                 {{ staticQueryNavigationFqName self }}.class,
                 impl,
@@ -33,17 +45,24 @@ public class {{ staticQueryNavigationOsgiName self }} {
             }
         }
     }
+
     @org.osgi.service.component.annotations.Reference(
         policyOption = org.osgi.service.component.annotations.ReferencePolicyOption.GREEDY,
         target = "(&(judo.model.name={{ model.name }})(type=composite))",
         bind = "setDao"
     )
     public void setDao(hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao) {
-        impl.setDao(dao);
+        this.dao = dao;
+        if (impl != null) {
+            impl.setDao(dao);
+        }
     }
 
     public void unsetDao(hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao) {
-        impl.setDao(null);
+        this.dao = null;
+        if (impl != null) {
+            impl.setDao(null);
+        }
     }
 
     @org.osgi.service.component.annotations.Reference(
@@ -52,11 +71,17 @@ public class {{ staticQueryNavigationOsgiName self }} {
         bind = "setAsmModel"
     )
     public void setAsmModel(hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel) {
-        impl.setAsmModel(asmModel);
+        this.asmModel = asmModel;
+        if (impl != null) {
+            impl.setAsmModel(asmModel);
+        }
     }
 
     public void unsetAsmModel(hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel) {
-        impl.setAsmModel(null);
+        this.asmModel = null;
+        // if (impl != null) {
+        //    impl.setAsmModel(null);
+        // }
     }
 
     @org.osgi.service.component.annotations.Reference(
@@ -66,10 +91,16 @@ public class {{ staticQueryNavigationOsgiName self }} {
         bind = "setPayloadValidator"
     )
     public void setPayloadValidator(hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
-        impl.setPayloadValidator(payloadValidator);
+        this.payloadValidator = payloadValidator;
+        if (impl != null) {
+            impl.setPayloadValidator(payloadValidator);
+        }
     }
 
     public void unsetPayloadValidator(hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
-        impl.setPayloadValidator(null);
+        this.payloadValidator = null;
+        if (impl != null) {
+            impl.setPayloadValidator(null);
+        }
     }
 }

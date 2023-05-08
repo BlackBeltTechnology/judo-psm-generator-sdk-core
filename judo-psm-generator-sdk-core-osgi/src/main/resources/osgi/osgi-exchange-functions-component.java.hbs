@@ -16,13 +16,16 @@ property = {
 )
 public class {{ operationsExchangeFunctionsOsgiName self }} {
 
-    private {{ operationsExchangeFunctionsFqName self }} impl;
+    private volatile {{ operationsExchangeFunctionsFqName self }} impl;
+    private volatile {{ transferOperationFqName self }} operation = null;
 
     private org.osgi.framework.ServiceRegistration serviceRegistration = null;
 
     @org.osgi.service.component.annotations.Activate
     public void activate(org.osgi.service.component.ComponentContext componentContext) {
         impl = new {{ operationsExchangeFunctionsFqName self }}();
+        impl.bindOperation(operation);
+
         serviceRegistration = componentContext.getBundleContext().registerService(
                 java.util.function.Function.class,
                 impl,
@@ -43,10 +46,16 @@ public class {{ operationsExchangeFunctionsOsgiName self }} {
         bind = "setOperation"
     )
     public void setOperation({{ transferOperationFqName self }} operation) {
-        impl.bindOperation(operation);
+        this.operation = operation;
+        if (impl != null) {
+            impl.bindOperation(operation);
+        }
     }
 
     public void unsetOperation({{ transferOperationFqName self }} operation) {
-        impl.bindOperation(null);
+        this.operation = null;
+        if (impl != null) {
+            impl.bindOperation(null);
+        }
     }
 }

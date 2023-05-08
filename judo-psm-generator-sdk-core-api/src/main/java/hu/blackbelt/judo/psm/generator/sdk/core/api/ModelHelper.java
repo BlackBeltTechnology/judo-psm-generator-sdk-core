@@ -141,10 +141,17 @@ public class ModelHelper extends StaticMethodValueResolver {
                 .collect(Collectors.toList());
     }
 
-    public static List<TransferOperation> allCustomOperations(Model model) {
+    public static List<TransferOperation> allCustomizableOperations(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferOperation()
 //                .filter(OperationHelper::isCustomOperation)
                 .filter(o -> o.getBehaviour() == null)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferOperation> allCustomOperations(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferOperation()
+                .filter(o -> o.getBehaviour() == null)
+                .filter(OperationHelper::isCustomOperation)
                 .collect(Collectors.toList());
     }
 

@@ -32,5 +32,11 @@ templates:
   - name: osgi-exchange-functions-component.java
     pathExpression: "'/' + #operationsExchangeFunctionsOsgiParentPath(#self) + '/' + #operationsExchangeFunctionsOsgiName(#self) + '.java'"
     templateName: osgi/osgi-exchange-functions-component.java.hbs
-    factoryExpression: "#allCustomOperations(#model)"
+    factoryExpression: "#allCustomizableOperations(#model)"
+    actorTypeBased: false
+
+  - name: osgi-operation-capability.java
+    pathExpression: "'/' + #operationsCapabilityOsgiParentPath(#self) + '/' + #operationsCapabilityOsgiName(#self) + '.java'"
+    templateName: osgi/osgi-operation-capability.java.hbs
+    factoryExpression: "#allCustomizableOperations(#model)"
     actorTypeBased: false
