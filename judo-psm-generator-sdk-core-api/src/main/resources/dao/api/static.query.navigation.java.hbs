@@ -2,7 +2,7 @@
 
 package {{ staticQueryNavigationPackageName self }};
 
-{{# if self.hasDocumentation }}
+{{# if (hasDocumentation self) }}
 /**
  * {{ self.documentation.decorateWithAsterisks }}
  */

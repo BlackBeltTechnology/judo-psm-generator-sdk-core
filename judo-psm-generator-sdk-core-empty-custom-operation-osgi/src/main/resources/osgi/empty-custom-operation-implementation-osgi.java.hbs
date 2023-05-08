@@ -1,0 +1,21 @@
+{{> fragment.header.hbs }}
+
+package {{ emptyCustomOperationOsgiPackageName self }};
+
+{{# if (hasDocumentation self) }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ *
+ * To make it work:
+ * Implement this class and put this file .generator-ignore file.
+ */
+{{/ if  }}
+
+@org.osgi.service.component.annotations.Component(immediate = true, service = {{ transferOperationFqName self }}.class)
+public class {{ emptyCustomOperationOsgiName self }} implements {{ transferOperationFqName self }} {
+
+    public {{{ operationMethod operation }}} {{ operationThrows operation }} {
+        throw new java.lang.UnsupportedOperationException("Operation not implemented: {{ operationsExchangeFunctionsOsgiPackageName self }}.{{ operationsExchangeFunctionsOsgiName self }}");
+    }
+
+}

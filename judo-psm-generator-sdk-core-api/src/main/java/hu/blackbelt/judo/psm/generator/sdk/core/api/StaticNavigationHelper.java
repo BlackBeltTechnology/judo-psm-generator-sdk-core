@@ -58,7 +58,7 @@ public class StaticNavigationHelper extends StaticMethodValueResolver {
         return new HashSet<>();
     }
 
-    public static TransferObjectType staticNavigationTransferObjectType(StaticNavigation staticNavigation) {
+    public static TransferObjectType staticNavigationTargetTransferObjectType(StaticNavigation staticNavigation) {
         Model model = getSpecifiedContainer(staticNavigation, Model.class);
         return modelWrapper(model)
                 .getStreamOfPsmServiceMappedTransferObjectType()
