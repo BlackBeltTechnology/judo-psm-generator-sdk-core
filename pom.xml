@@ -131,20 +131,17 @@
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>judo-sdk-common</artifactId>
             <version>${judo-sdk-common-version}</version>
-            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>judo-dao-api</artifactId>
             <version>${judo-dao-api-version}</version>
-            <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>hu.blackbelt.judo</groupId>
             <artifactId>judo-dispatcher-api</artifactId>
             <version>${judo-dispatcher-api-version}</version>
-            <scope>test</scope>
         </dependency>
 
     </dependencies>
@@ -184,6 +181,18 @@
             <dependency>
                 <groupId>hu.blackbelt.judo.generator</groupId>
                 <artifactId>judo-psm-generator-sdk-core-spring</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>hu.blackbelt.judo.generator</groupId>
+                <artifactId>judo-psm-generator-sdk-core-operation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>hu.blackbelt.judo.generator</groupId>
+                <artifactId>judo-psm-generator-sdk-core-internal-wrapper</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
@@ -449,6 +458,8 @@
                 <module>judo-psm-generator-sdk-core-impl</module>
                 <module>judo-psm-generator-sdk-core-guice</module>
                 <module>judo-psm-generator-sdk-core-spring</module>
+                <module>judo-psm-generator-sdk-core-operation</module>
+                <module>judo-psm-generator-sdk-core-internal-wrapper</module>
                 <module>judo-psm-generator-sdk-core-osgi</module>
                 <module>judo-psm-generator-sdk-core-test</module>
             </modules>

@@ -1,0 +1,68 @@
+{{> fragment.header.hbs }}
+
+package {{ operationsDispatcherWrapperPackageName self }};
+
+import static hu.blackbelt.judo.sdk.SdkUtil.*;
+
+{{# if (hasDocumentation self) }}
+    /**
+    * {{ self.documentation.decorateWithAsterisks }}
+    */
+{{/ if  }}
+public class {{ operationsDispatcherWrapperName self }} implements {{ operationClassFqName self }} {
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger({{ operationsDispatcherWrapperName self }}.class);
+
+	private hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher;
+
+{{# each self.allOperations as | operation | }}
+    /**
+     * {{ operation.documentation.decorateWithAsterisks }}
+     *
+    {{# if (hasParam operation) }}
+     * @param {{ operation.input.name ~}}
+        {{# if (hasDocumentation operation.input) }}
+            {{ operation.input.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName operation.input.type }}
+        {{/ if }}
+    {{/ if }}
+    {{# if (hasReturn operation)}}
+     * @return
+        {{~# if (hasDocumentation operation.output) }}
+            {{ operation.output.documentation }}
+        {{ else }}
+            {{ namedElementApiFqName operation.output.type }}
+        {{/ if }}
+    {{/ if }}
+     */
+    public {{{ operationMethod operation }}} {{ operationThrows operation }} {
+        String fqName = "{{ namedElementAsmName operation.container }}#{{ operation.name }}";
+        try {
+            {{{ wrapperImpl operation }}}
+        {{# if (hasFaults operation) }}
+        } catch (hu.blackbelt.judo.dispatcher.api.BusinessException ex) {
+            if (log.isDebugEnabled()) {
+                log.debug("Business exception thrown by operation {}", fqName, ex);
+            }
+            {{# each operation.faults as | fault | }}
+            if ("{{ namedElementAsmName fault.type }}".equals(ex.getType())) {
+                throw new {{ exceptionClassFqName fault.type }}(ex.getErrorCode(), fromPayload({{ namedElementApiFqName fault.type }}.class, ex.getDetails()), ex.getCause());
+            }
+            {{/ each }}
+            throw new java.lang.IllegalStateException(ex);
+        {{/ if }}
+        } catch (java.lang.RuntimeException ex) {
+            if (log.isInfoEnabled()) {
+                log.info("Runtime exception thrown by operation {}", fqName, ex);
+            }
+            throw ex;
+        }
+    }
+{{/ each }}
+
+    public void bindDispatcher(hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher) {
+        this.dispatcher = dispatcher;
+    }
+
+}

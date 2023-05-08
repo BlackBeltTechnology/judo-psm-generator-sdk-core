@@ -1,0 +1,6 @@
+templates:
+  - name: operation.custom.java
+    pathExpression: "'/' + #transferOperationParentPath(#self) + '/' + #customOperationName(#self) + '.java'"
+    templateName: operation/operation.custom.java.hbs
+    factoryExpression: "#allCustomOperations(#model)"
+    actorTypeBased: false

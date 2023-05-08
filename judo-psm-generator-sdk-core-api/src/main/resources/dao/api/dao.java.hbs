@@ -5,7 +5,7 @@ package {{ namedElementApiPackageName self }};
 /**
  * Represents basic Data Access functions for {@link {{ className self }} } .
  *
-{{# if self.hasDocumentation }}
+{{# if (hasDocumentation self) }}
  * {{ self.documentation.decorateWithAsterisks }}
 {{/ if  }}
  */
@@ -98,5 +98,10 @@ public interface {{ daoName self }} {
 {{# each self.allTransferRelationsForQuery as | relation | }}
     {{# if debugPrint }}// include: dao/api/fragment.dao.query.relation.java.hbs{{/ if }}
     {{> dao/api/fragment.dao.query.relation.java.hbs self=self relation=relation }}
+{{/ each }}
+
+{{# each self.allTransferAttributesForQuery as | attribute | }}
+    {{# if debugPrint }}// include: dao/api/fragment.dao.query.attribute.java.hbs{{/ if }}
+    {{> dao/api/fragment.dao.query.attribute.java.hbs self=attribute }}
 {{/ each }}
 }
