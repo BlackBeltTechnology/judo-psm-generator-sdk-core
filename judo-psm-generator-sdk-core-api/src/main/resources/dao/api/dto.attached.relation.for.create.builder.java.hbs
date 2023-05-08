@@ -2,7 +2,7 @@
 
 package {{ namedElementApiPackageName self }};
 
-{{# if self.hasDocumentation }}
+{{# if (hasDocumentation self) }}
 /**
  * {{ self.documentation.decorateWithAsterisks }}
  */
@@ -11,7 +11,7 @@ package {{ namedElementApiPackageName self }};
 public interface {{ attachedRelationsForCreateBuilderName self }} {
 
 {{# each self.allSingleAssociations as | relation | }}
-    {{# unless relation.isDerived }}
+    {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ attachedRelationsForCreateName self }} } instance.
      *
@@ -24,7 +24,7 @@ public interface {{ attachedRelationsForCreateBuilderName self }} {
 {{/ each }}
 
 {{# each self.allMultiAssociations as | relation | }}
-    {{# unless relation.isDerived }}
+    {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ attachedRelationsForCreateName self }} } instance.
      *

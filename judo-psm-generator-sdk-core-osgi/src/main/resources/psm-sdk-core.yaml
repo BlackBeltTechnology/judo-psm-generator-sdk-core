@@ -16,3 +16,21 @@ templates:
     templateName: osgi/osgi-query-static-data-interface.scr.xml.hbs
     factoryExpression: "#allStaticData(#model)"
     actorTypeBased: false
+
+  - name: osgi-initializer.scr.xml
+    pathExpression: "'OSGI-INF/' + #initializerImplFqName(#self) + '.scr.xml'"
+    templateName: osgi/osgi-initializer.scr.xml.hbs
+    factoryExpression: "#allInitializerTransferObjectType(#model)"
+    actorTypeBased: false
+
+  - name: osgi-dispatcher-wrapper.scr.xml
+    pathExpression: "'OSGI-INF/' + #operationsDispatcherWrapperFqName(#self) + '.scr.xml'"
+    templateName: osgi/osgi-dispatcher-wrapper.scr.xml.hbs
+    factoryExpression: "#allOperationTransferObjectType(#model)"
+    actorTypeBased: false
+
+  - name: osgi-exchange-functions.scr.xml
+    pathExpression: "'OSGI-INF/' + #operationsExchangeFunctionsFqName(#self) + '.scr.xml'"
+    templateName: osgi/osgi-exchange-functions.scr.xml.hbs
+    factoryExpression: "#allCustomOperations(#model)"
+    actorTypeBased: false

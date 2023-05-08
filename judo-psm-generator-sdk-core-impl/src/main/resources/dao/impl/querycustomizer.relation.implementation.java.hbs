@@ -6,24 +6,29 @@ package {{ namedElementImplPackageName self.container }};
 * Query customizer implementation for relation {{ self.name }}.
 */
 public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementImplPackageName self.target }}.{{ queryCustomizerImplName self.target }} implements {{ relationQueryCustomizerFqName self }} {
+    {{# if self.container.isMapped }}
     private {{ identifierClassFqName self.container }} id;
-
+    {{/ if }}
     {{# if self.hasParam }}
     private {{ relationParameterTypeFqName self }} parameter = null;
 
-    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{ identifierClassFqName self.container }} id) {
+    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator{{# if self.container.isMapped }}, {{ identifierClassFqName self.container }} id{{/ if}}) {
         this(asmUtils, dao, payloadValidator, id, null);
     }
 
-    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{ identifierClassFqName self.container }} id, {{ relationParameterTypeFqName self }} parameter) {
+    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{# if self.container.isMapped }}{{ identifierClassFqName self.container }} id, {{/ if}}{{ relationParameterTypeFqName self }} parameter) {
         super(asmUtils, dao, payloadValidator);
+        {{# if self.container.isMapped }}
         this.id = id;
+        {{/ if }}
         this.parameter = parameter;
     }
     {{ else }}
-    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{ identifierClassFqName self.container }} id) {
+    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator{{# if self.container.isMapped }}, {{ identifierClassFqName self.container }} id{{/ if}}) {
         super(asmUtils, dao, payloadValidator);
+        {{# if self.container.isMapped }}
         this.id = id;
+        {{/ if }}
     }
     {{/ if }}
 
@@ -32,6 +37,10 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      */
     @Override
     public {{{ relationTargetTypeDefinition self }}} execute({{# if self.hasParam }}{{ relationParameterTypeFqName self }} parameter{{/ if }}) {
+        {{# unless self.container.isMapped }}
+        org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get();
+        {{/ unless }}
+
         {{# if self.hasParam }}
         {{ relationParameterTypeFqName self }} effectiveParams = parameter;
         if (effectiveParams == null) {
@@ -48,7 +57,12 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
         if (seekBuilder != null && offset != null) {
             seekBuilder.offset(offset);
         }
-        return java.util.Collections.unmodifiableList(dao.searchNavigationResultAt((java.util.UUID) id.getIdentifier(), asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+        return java.util.Collections.unmodifiableList(
+            {{# if self.container.isMapped }}
+            dao.searchNavigationResultAt((java.util.UUID) id.getIdentifier(), asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+            {{ else }}
+            dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+            {{/ if }}
             .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
             .orderByList(orderByList)
             .mask(mask)
@@ -67,6 +81,10 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      */
     @Override
     public long count({{# if self.hasParam }}{{ relationParameterTypeFqName self }} parameter{{/ if }}) {
+        {{# unless self.container.isMapped }}
+        org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get();
+        {{/ unless }}
+
         {{# if self.hasParam }}
         {{ relationParameterTypeFqName self }} effectiveParams = parameter;
         if (effectiveParams == null) {
@@ -76,7 +94,11 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
             effectiveParams = {{ relationParameterTypeFqName self }}.create();
         }
         {{/ if }}
+        {{# if self.container.isMapped }}
         return dao.countNavigationResultAt((java.util.UUID) id.getIdentifier(), asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+        {{ else }}
+        return dao.countReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+        {{/ if }}
             .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
             {{# if self.hasParam }}
             .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))

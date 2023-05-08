@@ -22,12 +22,33 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
+import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
+import hu.blackbelt.judo.meta.psm.derived.StaticData;
+import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
+import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.*;
+
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.className;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.namedElementApiPackageName;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 
 @TemplateHelper
 public class AttributeHelper extends StaticMethodValueResolver {
+
+    @Override
+    public Object resolve(Object context, String name) {
+        if (context instanceof TransferAttribute) {
+            TransferAttribute transferAttribute = (TransferAttribute) context;
+            if ("container".equals(name)) {
+                return transferAttribute.eContainer();
+            } else if ("hasParam".equals(name)) {
+                return isParametrizedAttribute(transferAttribute);
+            }
+        }
+        return super.resolve(context, name);
+    }
 
     public static boolean hasFilterType(TransferAttribute transferAttribute) {
         if (transferAttribute.getDataType() instanceof NumericType) {
@@ -55,8 +76,36 @@ public class AttributeHelper extends StaticMethodValueResolver {
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
+    public static boolean isDerivedAttribute(TransferAttribute transferAttribute) {
+        return transferAttribute.getBinding() != null
+                && (transferAttribute.getBinding() instanceof PrimitiveAccessor);
+    }
+
+    public static boolean isStaticData(TransferAttribute transferAttribute) {
+        return transferAttribute.getBinding() != null
+                && (transferAttribute.getBinding() instanceof StaticData);
+    }
+
     public static boolean isOptionalAttribute(TransferAttribute transferAttribute) {
         return StoredVariableHelper.isGenerateOptionalTypes(null) && !transferAttribute.isRequired();
     }
+
+    public static String attributeParameterTypeFqName(TransferAttribute transferAttribute) {
+        return namedElementApiPackageName((NamedElement) attributeParameterType(transferAttribute)) + "." +
+                className(attributeParameterType(transferAttribute));
+    }
+
+    public static TransferObjectType attributeParameterType(TransferAttribute transferAttribute) {
+        if (isParametrizedAttribute(transferAttribute)) {
+            TransferObjectType parameterType = ((PrimitiveAccessor) transferAttribute.getBinding())
+                    .getGetterExpression().getParameterType();
+            return parameterType;
+        } else {
+            throw new IllegalArgumentException("<ILLEGAL PARAMETER TYPE - "
+                    + fqName(((TransferObjectType) transferAttribute.eContainer()).getNamespace(), PsmUtils.NAMESPACE_SEPARATOR, false)
+                    + PsmUtils.NAMESPACE_SEPARATOR + transferAttribute.getName());
+        }
+    }
+
 
 }

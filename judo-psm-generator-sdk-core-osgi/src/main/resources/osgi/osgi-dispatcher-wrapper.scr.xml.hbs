@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="{{ operationsDispatcherWrapperFqName self }}" immediate="true">
+  <implementation class="{{ operationsDispatcherWrapperFqName self }}"/>
+  <service>
+    <provide interface="{{ operationClassFqName self }}"/>
+  </service>
+  <reference name="dispatcher" interface="hu.blackbelt.judo.dispatcher.api.Dispatcher" field="dispatcher"/>
+</scr:component>

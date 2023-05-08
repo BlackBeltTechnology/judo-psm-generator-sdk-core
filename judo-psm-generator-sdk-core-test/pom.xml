@@ -47,6 +47,22 @@
         </dependency>
 
         <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-operation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-internal-wrapper</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-generator-commons</artifactId>
+            <version>${judo-generator-commons-version}</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-beans</artifactId>
             <version>5.0.0.RELEASE</version>
@@ -76,6 +92,8 @@
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-spring:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-osgi:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-operation:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-internal-wrapper:${project.version}</uri>
                         </uris>
                         <type>psm-sdk-core</type>
                         <!--
@@ -87,6 +105,8 @@
                             <implPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.impl</implPrefix>
                             <guicePrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.guice</guicePrefix>
                             <springPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.spring</springPrefix>
+                            <operationPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.operation</operationPrefix>
+                            <internalWrapperPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.internal</internalWrapperPrefix>
 
                             <generateOptionalTypes>true</generateOptionalTypes>
                             <generatePayloadValidator>true</generatePayloadValidator>
@@ -107,6 +127,7 @@
                 <groupId>hu.blackbelt.judo.meta</groupId>
                 <artifactId>judo-psm-generator-maven-plugin</artifactId>
                 <executions>
+                 <!--
                     <execution>
                         <id>execute-psm-test-model-from-artifact-northwind</id>
                         <phase>generate-test-sources</phase>
@@ -372,6 +393,20 @@
                             <destination>${basedir}/target/generated-test-sources/psm/sdk-core/CastingFunctionsModel</destination>
                         </configuration>
                     </execution>
+-->
+                    <execution>
+                        <id>execute-psm-test-model-from-artifact-Northwind-Esm</id>
+                        <phase>generate-test-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/northwind-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-test-sources/psm/sdk-core/Northwind-Esm</destination>
+                        </configuration>
+                    </execution>
 
                 </executions>
             </plugin>
@@ -409,6 +444,7 @@
                         </goals>
                         <configuration>
                             <sources>
+                                <!--
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/AbstractModel</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/AssociationRelationships</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/CompositionRelationships</source>
@@ -427,6 +463,8 @@
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/SalesModelContract</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/TaskModel</source>
                                 <source>${basedir}/target/generated-test-sources/psm/sdk-core/TernaryTest</source>
+                                -->
+                                <source>${basedir}/target/generated-test-sources/psm/sdk-core/Northwind-Esm</source>
                             </sources>
                         </configuration>
                     </execution>
