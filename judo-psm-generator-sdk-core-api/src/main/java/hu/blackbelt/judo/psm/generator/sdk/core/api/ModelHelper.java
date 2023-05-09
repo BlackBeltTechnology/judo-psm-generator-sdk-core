@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.allAssociations;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isDao;
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isDerived;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isDerivedRelation;
 
 @TemplateHelper
 public class ModelHelper extends StaticMethodValueResolver {
@@ -97,12 +97,12 @@ public class ModelHelper extends StaticMethodValueResolver {
         return namedElement.getDocumentation();
     }
 
-    public static boolean hasDocumentation(NamespaceElement namespaceElement) {
-        if (namespaceElement == null) {
+    public static boolean hasDocumentation(NamedElement namedElement) {
+        if (namedElement == null) {
             return false;
         }
-        return namespaceElement.getDocumentation() != null &&
-                namespaceElement.getDocumentation().trim().length() > 0;
+        return namedElement.getDocumentation() != null &&
+                namedElement.getDocumentation().trim().length() > 0;
     }
 
     public static List<TransferObjectType> allInitializerTransferObjectType(Model model) {
@@ -113,8 +113,7 @@ public class ModelHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectType> allFaultTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
-                .filter(ObjectTypeHelper::isDao)
-                .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() == null).count() > 0)
+                .filter(ObjectTypeHelper::isFaultType)
                 .collect(Collectors.toList());
     }
 
@@ -124,7 +123,7 @@ public class ModelHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectRelation> allTransferRelationTypeForQuery(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectRelation()
-                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
+                .filter(r -> (!r.isEmbedded() || isDerivedRelation(r)) && r.isCollection())
                 .filter(r -> isDao((TransferObjectType) r.eContainer()))
                 .collect(Collectors.toList());
     }
@@ -139,6 +138,19 @@ public class ModelHelper extends StaticMethodValueResolver {
     public static List<TransferObjectType> allTransferObjectTypesHasAnyAssociations(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .filter(t -> allAssociations(t).size() > 0)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferOperation> allCustomizableOperations(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferOperation()
+                .filter(o -> o.getBehaviour() == null)
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferOperation> allCustomOperations(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferOperation()
+                .filter(o -> o.getBehaviour() == null)
+                .filter(OperationHelper::isCustomOperation)
                 .collect(Collectors.toList());
     }
 

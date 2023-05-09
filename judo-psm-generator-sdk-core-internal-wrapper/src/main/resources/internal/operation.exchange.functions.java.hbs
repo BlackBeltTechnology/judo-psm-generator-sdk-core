@@ -1,0 +1,40 @@
+{{> fragment.header.hbs }}
+
+package {{ operationsExchangeFunctionsPackageName self }};
+
+import static hu.blackbelt.judo.sdk.SdkUtil.*;
+
+{{# if (hasDocumentation self) }}
+    /**
+    * {{ self.documentation.decorateWithAsterisks }}
+    */
+{{/ if  }}
+public class {{ operationsExchangeFunctionsName self }} implements java.util.function.Function<hu.blackbelt.judo.dao.api.Payload, hu.blackbelt.judo.dao.api.Payload> {
+
+    private {{ transferOperationFqName self }} operation;
+
+    @Override
+    public hu.blackbelt.judo.dao.api.Payload apply(hu.blackbelt.judo.dao.api.Payload exchange) {
+        {{# if (hasFaults self) }}
+        try {
+            {{{ exchangeFunctionImpl self }}}
+        {{# each self.faults as | fault | }}
+        } catch ({{ exceptionClassFqName fault.type }} ex) {
+            java.util.Map<String, Object> map = asMap(ex.getDetails());
+            map.put("_errorCode", ex.getErrorCode());
+            map.put("_cause", ex.getCause());
+            map.put("_type", "{{ namedElementAsmName fault.type  }}");
+            return hu.blackbelt.judo.dao.api.Payload.map("_fault", map);
+        {{/ each }}
+        }
+        {{ else }}
+        {{{ exchangeFunctionImpl self }}}
+        {{/ if }}
+    }
+
+    public void bindOperation({{ transferOperationFqName self }} operation) {
+        this.operation = operation;
+    }
+}
+
+

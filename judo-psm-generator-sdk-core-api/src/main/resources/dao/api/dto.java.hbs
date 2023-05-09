@@ -2,7 +2,7 @@
 
 package {{ namedElementApiPackageName self }};
 
-{{# if self.hasDocumentation }}
+{{# if (hasDocumentation self) }}
 /**
  * {{ self.documentation.decorateWithAsterisks }}
  */
@@ -57,7 +57,7 @@ public interface {{ className self }} {
      * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetBareTypeDefinition relation }} }
      */
     {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
-        {{# unless relation.isDerived }}
+        {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
@@ -87,4 +87,9 @@ public interface {{ className self }} {
     void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
 
     {{/ each }}
+
+    /**
+     * @param target The interface or bean adaptTo.
+     */
+    <T> T adaptTo(Class<T> target);
 }
