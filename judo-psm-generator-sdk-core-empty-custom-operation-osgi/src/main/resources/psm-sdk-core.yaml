@@ -1,0 +1,6 @@
+templates:
+  - name: empty-custom-operation-implementation-osgi.java
+    pathExpression: "'/' + #emptyCustomOperationOsgiParentPath(#self) + '/' + #emptyCustomOperationOsgiName(#self) + '.java.default'"
+    templateName: osgi/empty-custom-operation-implementation-osgi.java.hbs
+    factoryExpression: "#allCustomizableOperations(#model)"
+    actorTypeBased: false
