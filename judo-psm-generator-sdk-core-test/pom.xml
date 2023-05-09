@@ -167,7 +167,6 @@
                 <groupId>hu.blackbelt.judo.meta</groupId>
                 <artifactId>judo-psm-generator-maven-plugin</artifactId>
                 <executions>
-                 <!--
                     <execution>
                         <id>execute-psm-test-model-from-artifact-northwind</id>
                         <phase>generate-sources</phase>
@@ -433,7 +432,6 @@
                             <destination>${basedir}/target/generated-sources/psm/sdk-core/CastingFunctionsModel</destination>
                         </configuration>
                     </execution>
--->
                     <execution>
                         <id>execute-psm-test-model-from-artifact-Northwind-Esm</id>
                         <phase>generate-sources</phase>
@@ -484,7 +482,6 @@
                         </goals>
                         <configuration>
                             <sources>
-                                <!--
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/AbstractModel</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/AssociationRelationships</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/CompositionRelationships</source>
@@ -503,7 +500,6 @@
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/SalesModelContract</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/TaskModel</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/TernaryTest</source>
-                                -->
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/Northwind-Esm</source>
                             </sources>
                         </configuration>

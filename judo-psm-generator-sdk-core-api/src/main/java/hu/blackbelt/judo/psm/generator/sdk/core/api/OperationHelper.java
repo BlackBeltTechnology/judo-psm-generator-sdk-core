@@ -66,11 +66,8 @@ public class OperationHelper {
     }
 
     public static Boolean isCustomOperation(TransferOperation transferOperation) {
-        if (transferOperation.getImplementation() != null) {
-            return  transferOperation.getImplementation().isCustomImplementation();
-        } else {
-            return false;
-        }
+        return transferOperation.getImplementation() != null &&
+                transferOperation.getImplementation().isCustomImplementation();
     }
 
 
