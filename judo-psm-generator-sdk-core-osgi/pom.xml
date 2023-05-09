@@ -14,4 +14,20 @@
     <name>JUDO PSM Generator SDK Core API</name>
     <description>JUDO PSM Core SDK Generator OSGi descriptor, helpers and templates</description>
 
+    <dependencies>
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-impl</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-internal-wrapper</artifactId>
+        </dependency>
+
+    </dependencies>
+
 </project>
