@@ -24,11 +24,24 @@ import com.github.jknack.handlebars.internal.lang3.StringUtils;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.ThreadLocalContextHolder;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
+import hu.blackbelt.judo.meta.psm.derived.StaticData;
+import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
+import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
+import hu.blackbelt.judo.meta.psm.namespace.Namespace;
+import hu.blackbelt.judo.meta.psm.service.MappedTransferObjectType;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.service.TransferOperation;
+import hu.blackbelt.judo.meta.psm.service.UnboundOperation;
+import hu.blackbelt.judo.psm.generator.sdk.core.api.OperationHelper;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.*;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.modelWrapper;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.*;
 
 @TemplateHelper
 public class InternalWrapperHelper extends StaticMethodValueResolver {
@@ -74,6 +87,14 @@ public class InternalWrapperHelper extends StaticMethodValueResolver {
 
     public static String operationsExchangeFunctionsFqName(TransferOperation transferOperation) {
         return operationsExchangeFunctionsPackageName(transferOperation) + "." + operationsExchangeFunctionsName(transferOperation);
+    }
+
+    public static List<TransferOperation> allExchangeOperations(Model model) {
+        return modelWrapper(model).getStreamOfPsmServiceTransferOperation()
+                .filter(o -> (isMapped((TransferObjectType) o.eContainer()) && isEntity((MappedTransferObjectType) o.eContainer())
+                        || (o instanceof UnboundOperation)))
+                .filter(o -> o.getBehaviour() == null)
+                .collect(Collectors.toList());
     }
 
 }

@@ -10,6 +10,5 @@ public {{{ attributeTargetTypeDefinition self }}} query{{ self.name.firstToUpper
         {{ else }}
             dao.getStaticData(attribute))
         {{/ if }}
-            .map(r -> ({{{ attributeTargetTypeDefinition self }}}) r.get("{{ self.name }}"))
-            .orElse(null);
+            .map(r -> ({{{ attributeTargetBareTypeDefinition self }}}) r.get("{{ self.name }}"));
 }

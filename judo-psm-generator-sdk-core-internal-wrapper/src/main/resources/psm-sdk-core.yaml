@@ -8,5 +8,5 @@ templates:
   - name: operation.exchange.functions.java
     pathExpression: "'/' + #operationsExchangeFunctionsParentPath(#self) + '/' + #operationsExchangeFunctionsName(#self) + '.java'"
     templateName: internal/operation.exchange.functions.java.hbs
-    factoryExpression: "#allCustomizableOperations(#model)"
+    factoryExpression: "#allExchangeOperations(#model)"
     actorTypeBased: false

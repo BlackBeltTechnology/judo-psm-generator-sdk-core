@@ -23,7 +23,7 @@ public class {{ operationsExchangeFunctionsName self }} implements java.util.fun
             java.util.Map<String, Object> map = asMap(ex.getDetails());
             map.put("_errorCode", ex.getErrorCode());
             map.put("_cause", ex.getCause());
-            map.put("_type", "{{ namedElementAsmName self.container }}#{{ self.name }}");
+            map.put("_type", "{{ namedElementAsmName fault.type  }}");
             return hu.blackbelt.judo.dao.api.Payload.map("_fault", map);
         {{/ each }}
         }

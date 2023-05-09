@@ -26,6 +26,8 @@ import com.google.common.cache.LoadingCache;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
+import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
+import hu.blackbelt.judo.meta.psm.namespace.Namespace;
 import hu.blackbelt.judo.meta.psm.service.BoundTransferOperation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.service.TransferOperation;
@@ -38,8 +40,11 @@ import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.*;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.safeName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.getEntity;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isEntity;
 
 @TemplateHelper
 public class OperationHelper {
@@ -320,5 +325,14 @@ public class OperationHelper {
         return operationInfo(transferOperation).get("exchangeFunctionImpl");
     }
 
+    public static String operationAsmFqName(TransferOperation transferOperation) {
+        TransferObjectType transferObjectType = (TransferObjectType) transferOperation.eContainer();
+        NamedElement namedElement = transferObjectType;
+        if (isEntity(transferObjectType)) {
+            namedElement = getEntity(transferObjectType);
+        }
+        return fqName((Namespace) namedElement.eContainer(), ".", false) + '.' + namedElement.getName() + "#" + transferOperation.getName();
+
+    }
 
 }

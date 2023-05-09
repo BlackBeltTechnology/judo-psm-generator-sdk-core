@@ -23,6 +23,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
+import hu.blackbelt.judo.meta.psm.data.EntityType;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.*;
 
@@ -96,6 +97,19 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
+    }
+
+    public static EntityType getEntity(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model).getStreamOfPsmDataEntityType()
+                .filter(e -> e.getDefaultRepresentation() == transferObjectType).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Entity representation not found: " + transferObjectType.getName()));
+    }
+
+    public static boolean isEntity(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model).getStreamOfPsmDataEntityType()
+                .filter(e -> e.getDefaultRepresentation() == transferObjectType).findFirst().isPresent();
     }
 
     public static boolean isInitializer(TransferObjectType transferObjectType) {

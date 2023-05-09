@@ -11,7 +11,7 @@ package {{ operationsExchangeFunctionsOsgiPackageName self }};
 @org.osgi.service.component.annotations.Component(immediate = true,
 property = {
         "judo.model.name={{ model.name }}",
-        "operation.name={{ namedElementAsmName self.container }}#{{ self.name }}",
+        "operation.name={{ operationAsmFqName self }}",
         "script=false"}
 )
 public class {{ operationsExchangeFunctionsOsgiName self }} {
