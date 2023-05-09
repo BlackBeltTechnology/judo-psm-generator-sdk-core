@@ -26,6 +26,7 @@ import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
 import hu.blackbelt.judo.meta.psm.data.Relation;
 import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
+import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 
@@ -66,7 +67,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isCreateAllowed(TransferObjectRelation transferObjectRelation) {
-        if (isDerived(transferObjectRelation)) {
+        if (isDerivedRelation(transferObjectRelation)) {
             return false;
         }
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
@@ -81,7 +82,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isSetAllowed(TransferObjectRelation transferObjectRelation) {
-        if (isDerived(transferObjectRelation)) {
+        if (isDerivedRelation(transferObjectRelation)) {
             return false;
         }
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
@@ -100,7 +101,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isUnsetAllowed(TransferObjectRelation transferObjectRelation) {
-        if (isDerived(transferObjectRelation)) {
+        if (isDerivedRelation(transferObjectRelation)) {
             return false;
         }
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
@@ -119,7 +120,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isAddAllowed(TransferObjectRelation transferObjectRelation) {
-        if (isDerived(transferObjectRelation)) {
+        if (isDerivedRelation(transferObjectRelation)) {
             return false;
         }
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
@@ -132,7 +133,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isRemoveAllowed(TransferObjectRelation transferObjectRelation) {
-        if (isDerived(transferObjectRelation)) {
+        if (isDerivedRelation(transferObjectRelation)) {
             return false;
         }
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
@@ -144,8 +145,12 @@ public class RelationHelper extends StaticMethodValueResolver {
         return false;
     }
 
-    public static boolean isDerived(TransferObjectRelation transferObjectRelation) {
+    public static boolean isDerivedRelation(TransferObjectRelation transferObjectRelation) {
         return transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof ReferenceAccessor;
+    }
+
+    public static boolean isStaticNavigation(TransferObjectRelation transferObjectRelation) {
+        return transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof StaticNavigation;
     }
 
     public static boolean isParametrizedRelation(TransferObjectRelation transferObjectRelation) {

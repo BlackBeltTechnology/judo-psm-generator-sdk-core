@@ -23,6 +23,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
+import hu.blackbelt.judo.meta.psm.data.EntityType;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.service.*;
 
@@ -32,7 +33,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isParametrizedAttribute;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.*;
 
@@ -90,10 +91,25 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return !isOptional(transferObjectType)
                 //&& !isActorType(transferObjectType)
                 && !(transferObjectType instanceof AbstractActorType)
-                && (!(transferObjectType instanceof UnmappedTransferObjectType) || allTransferRelationsForQuery(transferObjectType).size() > 0)
+                && (!(transferObjectType instanceof UnmappedTransferObjectType)
+                    || allTransferAttributesForQuery(transferObjectType).size() > 0
+                    || allTransferRelationsForQuery(transferObjectType).size() > 0)
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
+    }
+
+    public static EntityType getEntity(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model).getStreamOfPsmDataEntityType()
+                .filter(e -> e.getDefaultRepresentation() == transferObjectType).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Entity representation not found: " + transferObjectType.getName()));
+    }
+
+    public static boolean isEntity(TransferObjectType transferObjectType) {
+        Model model = getSpecifiedContainer(transferObjectType, Model.class);
+        return modelWrapper(model).getStreamOfPsmDataEntityType()
+                .filter(e -> e.getDefaultRepresentation() == transferObjectType).findFirst().isPresent();
     }
 
     public static boolean isInitializer(TransferObjectType transferObjectType) {
@@ -127,6 +143,12 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.getAttributes().size() > 0;
     }
 
+
+    public static boolean hasCustomOperation(TransferObjectType transferObjectType) {
+        return transferObjectType.getOperations().stream().filter(OperationHelper::isCustomOperation).count() > 0;
+    }
+
+
 /*
     public static void collectOperations(TransferObjectType transferObjectType, Set<TransferOperation> operations) {
 
@@ -159,7 +181,13 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectRelation> allTransferRelationsForQuery(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
-                .filter(r -> (!r.isEmbedded() || isDerived(r)) && r.isCollection())
+                .filter(r -> (!r.isEmbedded() || isDerivedRelation(r)) && r.isCollection())
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferAttribute> allTransferAttributesForQuery(TransferObjectType transferObjectType) {
+        return transferObjectType.getAttributes().stream()
+                .filter(a -> isDerivedAttribute(a))
                 .collect(Collectors.toList());
     }
 

@@ -1,0 +1,15 @@
+{{> fragment.header.hbs }}
+
+package {{ operationsCapabilityOsgiPackageName self }};
+
+{{# if (hasDocumentation self) }}
+/**
+* {{ self.documentation.decorateWithAsterisks }}
+*/
+{{/ if  }}
+
+@org.osgi.annotation.bundle.Capability(
+    namespace=org.osgi.namespace.service.ServiceNamespace.SERVICE_NAMESPACE,
+    attribute="objectClass={{ transferOperationFqName self }}")
+public class {{ operationsCapabilityOsgiName self }} {
+}
