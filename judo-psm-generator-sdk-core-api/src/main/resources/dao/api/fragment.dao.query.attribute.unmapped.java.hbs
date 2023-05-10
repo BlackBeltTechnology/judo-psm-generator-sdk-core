@@ -1,0 +1,25 @@
+ {{# if attribute.hasParam }}
+/**
+ * Query {{ attribute.name }} with parameter
+ *
+ * @param parameter query parameters
+ * @return value
+ */
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter);
+
+/**
+ * Query {{ attribute.name }} with default parameter
+ *
+ * @return value
+ */
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}();
+
+{{ else }}
+/**
+ * Query {{ attribute.name }}
+ *
+ * @return value
+ */
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}();
+
+{{/ if }}

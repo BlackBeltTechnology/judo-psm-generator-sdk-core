@@ -1,0 +1,32 @@
+{{# if attribute.hasParam }}
+/**
+ * {@inheritDoc}
+ */
+@Override
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter) {
+    org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName attribute.container }}#{{ attribute.name }}").get();
+    return java.util.Optional.ofNullable(
+            dao.getParameterizedStaticData(attribute, hu.blackbelt.judo.sdk.SdkUtil.asMap(parameter)))
+            .map(r -> ({{{ attributeTargetBareTypeDefinition attribute }}}) r.get("{{ attribute.name }}")){{# unless isOptionalAttribute self }}.orElse(null){{/ unless}};
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}() {
+    return query{{ attribute.name.firstToUpperCase }}(null);
+}
+
+{{ else }}
+
+/**
+ * {@inheritDoc}
+ */
+@Override
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}() {
+    org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName attribute.container }}#{{ attribute.name }}").get();
+    return java.util.Optional.ofNullable(
+            dao.getStaticData(attribute))
+            .map(r -> ({{{ attributeTargetBareTypeDefinition attribute }}}) r.get("{{ attribute.name }}")){{# unless isOptionalAttribute self }}.orElse(null){{/ unless}};
+}
+{{/ if }}
