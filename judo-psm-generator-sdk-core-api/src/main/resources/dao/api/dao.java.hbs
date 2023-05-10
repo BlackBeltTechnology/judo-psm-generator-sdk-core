@@ -96,12 +96,22 @@ public interface {{ daoName self }} {
 {{/ if }}
 
 {{# each self.allTransferRelationsForQuery as | relation | }}
-    {{# if debugPrint }}// include: dao/api/fragment.dao.query.relation.java.hbs{{/ if }}
-    {{> dao/api/fragment.dao.query.relation.java.hbs self=self relation=relation }}
+    {{# if self.isMapped }}
+        {{# if debugPrint }}// include: dao/api/fragment.dao.query.relation.mapped.java.hbs{{/ if }}
+        {{> dao/api/fragment.dao.query.relation.mapped.java.hbs self=self relation=relation }}
+    {{ else }}
+        {{# if debugPrint }}// include: dao/api/fragment.dao.query.relation.unmapped.java.hbs{{/ if }}
+        {{> dao/api/fragment.dao.query.relation.unmapped.java.hbs self=self relation=relation }}
+    {{/ if }}
 {{/ each }}
 
 {{# each self.allTransferAttributesForQuery as | attribute | }}
-    {{# if debugPrint }}// include: dao/api/fragment.dao.query.attribute.java.hbs{{/ if }}
-    {{> dao/api/fragment.dao.query.attribute.java.hbs self=attribute }}
+    {{# if self.isMapped }}
+        {{# if debugPrint }}// include: dao/api/fragment.dao.query.attribute.mapped..java.hbs{{/ if }}
+        {{> dao/api/fragment.dao.query.attribute.mapped.java.hbs self=self attribute=attribute }}
+    {{ else }}
+        {{# if debugPrint }}// include: dao/api/fragment.dao.query.attribute.unmapped.java.hbs{{/ if }}
+        {{> dao/api/fragment.dao.query.attribute.unmapped.java.hbs self=self attribute=attribute }}
+    {{/ if }}
 {{/ each }}
 }
