@@ -25,6 +25,7 @@ import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.EntityType;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
+import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.*;
 
 import java.util.HashSet;
@@ -276,6 +277,16 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static boolean transferObjectHasAnyAssociation(TransferObjectType transferObjectType) {
         return allAssociations(transferObjectType).size() > 0;
+    }
+
+    public static Boolean isAbstract(NamedElement namedElement) {
+        if (namedElement instanceof EntityType) {
+            return ((EntityType) namedElement).isAbstract();
+        } else if (namedElement instanceof MappedTransferObjectType) {
+            return ((MappedTransferObjectType) namedElement).getEntityType().isAbstract();
+        } else {
+            return false;
+        }
     }
 
 }
