@@ -1,0 +1,25 @@
+{{# if relation.hasParam }}
+/**
+ * {@inheritDoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter);
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}() {
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator);
+}
+
+{{ else }}
+
+/**
+ * {@inheritDoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}() {
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator);
+}
+
+{{/ if }}
