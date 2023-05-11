@@ -23,14 +23,11 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
-import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
-import hu.blackbelt.judo.meta.psm.data.Relation;
-import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
-import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
+import hu.blackbelt.judo.meta.psm.data.*;
+import hu.blackbelt.judo.meta.psm.derived.*;
+import hu.blackbelt.judo.meta.psm.service.*;
 
-import java.util.*;
+import java.util.Optional;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isMapped;
@@ -71,6 +68,9 @@ public class RelationHelper extends StaticMethodValueResolver {
             return false;
         }
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+            return false;
+        }
+        if (transferObjectRelation.getTarget() instanceof MappedTransferObjectType && ((MappedTransferObjectType) transferObjectRelation.getTarget()).isAbstract()) {
             return false;
         }
         Optional<Relation> opposite = opposite(transferObjectRelation);
