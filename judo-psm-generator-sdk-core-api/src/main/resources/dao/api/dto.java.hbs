@@ -46,7 +46,7 @@ public interface {{ className self }} {
     }
 
     {{# if self.isMapped }}
-    {{# if debugPrint }}// include: dao/api/fragment.dto.identifier.java.hbs{{/ if }}
+    {{# if isDebugPrint }}// include: dao/api/fragment.dto.identifier.java.hbs{{/ if }}
     {{> dao/api/fragment.dto.identifier.java.hbs self=self }}
     {{/ if }}
 
