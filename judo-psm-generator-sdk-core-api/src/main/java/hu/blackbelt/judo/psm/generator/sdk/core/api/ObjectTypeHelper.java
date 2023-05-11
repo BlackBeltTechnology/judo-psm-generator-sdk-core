@@ -24,14 +24,10 @@ import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.EntityType;
-import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.*;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.*;
@@ -275,13 +271,13 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static Boolean isAbstract(NamedElement namedElement) {
+        boolean result = false;
         if (namedElement instanceof EntityType) {
-            return ((EntityType) namedElement).isAbstract();
+            result = ((EntityType) namedElement).isAbstract();
         } else if (namedElement instanceof MappedTransferObjectType) {
-            return ((MappedTransferObjectType) namedElement).getEntityType().isAbstract();
-        } else {
-            return false;
+            result = ((MappedTransferObjectType) namedElement).getEntityType().isAbstract();
         }
+        return result;
     }
 
 }
