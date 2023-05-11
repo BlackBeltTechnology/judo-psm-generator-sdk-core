@@ -64,8 +64,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isMetadataType(TransferObjectType transferObjectType) {
-        Model model = getSpecifiedContainer(transferObjectType, Model.class);
-        return modelWrapper(model)
+        return modelWrapper(getModelContainer(transferObjectType))
                 .getStreamOfPsmServiceTransferOperation()
                 .anyMatch(o ->
                         o.getBehaviour() != null
@@ -77,8 +76,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isGetRangeInputType(TransferObjectType transferObjectType) {
-        Model model = getSpecifiedContainer(transferObjectType, Model.class);
-        return modelWrapper(model)
+        return modelWrapper(getModelContainer(transferObjectType))
                 .getStreamOfPsmServiceTransferOperation()
                 .anyMatch(o ->
                         o.getBehaviour() != null
@@ -101,15 +99,13 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static EntityType getEntity(TransferObjectType transferObjectType) {
-        Model model = getSpecifiedContainer(transferObjectType, Model.class);
-        return modelWrapper(model).getStreamOfPsmDataEntityType()
+        return modelWrapper(getModelContainer(transferObjectType)).getStreamOfPsmDataEntityType()
                 .filter(e -> e.getDefaultRepresentation() == transferObjectType).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Entity representation not found: " + transferObjectType.getName()));
     }
 
     public static boolean isEntity(TransferObjectType transferObjectType) {
-        Model model = getSpecifiedContainer(transferObjectType, Model.class);
-        return modelWrapper(model).getStreamOfPsmDataEntityType()
+        return modelWrapper(getModelContainer(transferObjectType)).getStreamOfPsmDataEntityType()
                 .filter(e -> e.getDefaultRepresentation() == transferObjectType).findFirst().isPresent();
     }
 
@@ -124,8 +120,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isFaultType(TransferObjectType transferObjectType) {
-        Model model = getSpecifiedContainer(transferObjectType, Model.class);
-        return modelWrapper(model)
+        return modelWrapper(getModelContainer(transferObjectType))
                 .getStreamOfPsmServiceTransferOperation()
                 .anyMatch(o ->
                         o.getFaults().stream().map(f -> f.getType()).filter(t -> t == transferObjectType).findAny().isPresent()
