@@ -39,6 +39,14 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      * {@inheritDoc}
      */
     @Override
+    public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> get() {
+        return this.get(null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public long count() {
         return this.count(null);
     }
@@ -88,6 +96,18 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
                 .stream()
                 .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ staticQueryNavigationTargetTypeFqName self }}.class, payload))
                 .collect(java.util.stream.Collectors.toList()));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> get({{# if self.hasParam }}{{ staticQueryNavigationParameterTypeFqName self }} parameter{{/ if }}) {
+        java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> executionResult = this.execute({{# if self.hasParam }}parameter{{/ if }});
+        if (executionResult.isEmpty()) {
+            return java.util.Optional.empty();
+        }
+        return java.util.Optional.ofNullable(executionResult.get(0));
     }
 
     /**

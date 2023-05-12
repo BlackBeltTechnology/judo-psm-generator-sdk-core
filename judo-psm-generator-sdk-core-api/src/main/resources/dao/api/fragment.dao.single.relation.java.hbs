@@ -1,11 +1,3 @@
-/**
- * Get a(n) {@link {{{ relationTargetBareTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
- *
- * @param object the {@link {{ className self }} } instance that the {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance is linked to
- * @return {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance
- */
-{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
-
 {{# if relation.isCreateAllowed }}
 /**
  * Creates a(n) {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.

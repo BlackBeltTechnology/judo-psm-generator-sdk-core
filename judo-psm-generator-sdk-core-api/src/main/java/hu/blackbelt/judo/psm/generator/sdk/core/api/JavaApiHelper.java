@@ -273,6 +273,17 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return StringUtils.capitalize(safeName(name));
     }
 
+    public static String classFqName(TransferObjectType transferObjectType) {
+        String name = namedElementApiFqName(transferObjectType);
+        Optional<Annotation> parameterObject = transferObjectType.getAnnotations().stream()
+                .filter(a -> a.getName().equals("ParameterObject")).findFirst();
+        if (parameterObject.isPresent()) {
+            name = name + "Parameter";
+        }
+
+        return safeName(name);
+    }
+
     public static String attributeParameterTypeName(TransferAttribute transferAttribute) {
         if (isParametrizedAttribute(transferAttribute)) {
             TransferObjectType parameterType = ((PrimitiveAccessor) transferAttribute.getBinding())
@@ -343,7 +354,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String exceptionClassFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "Exception";
+        return classFqName(transferObjectType) + "Exception";
     }
 
     public static String maskClassName(TransferObjectType transferObjectType) {
@@ -351,7 +362,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String maskClassFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "Mask";
+        return classFqName(transferObjectType) + "Mask";
     }
 
     public static String builderClassName(TransferObjectType transferObjectType) {
@@ -359,7 +370,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String builderClassFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "Builder";
+        return classFqName(transferObjectType) + "Builder";
     }
 
     public static String identifierClassName(TransferObjectType transferObjectType) {
@@ -367,7 +378,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String identifierClassFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "Identifier";
+        return classFqName(transferObjectType) + "Identifier";
     }
 
     public static String attributeClassName(TransferObjectType transferObjectType) {
@@ -375,7 +386,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String attributeClassFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "Attribute";
+        return classFqName(transferObjectType) + "Attribute";
     }
 
     public static String referenceClassName(TransferObjectType transferObjectType) {
@@ -383,7 +394,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String referenceClassFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "Reference";
+        return classFqName(transferObjectType) + "Reference";
     }
 
     public static String operationClassName(TransferObjectType transferObjectType) {
@@ -391,7 +402,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String operationClassFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "Operation";
+        return classFqName(transferObjectType) + "Operation";
     }
 
     public static String initializerClassName(TransferObjectType transferObjectType) {
@@ -399,7 +410,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String initializerClassFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "Initializer";
+        return classFqName(transferObjectType) + "Initializer";
     }
 
     public static String attachedRelationsForCreateName(TransferObjectType transferObjectType) {
@@ -407,7 +418,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String attachedRelationsForCreateFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "AttachedRelationsForCreate";
+        return classFqName(transferObjectType) + "AttachedRelationsForCreate";
     }
 
     public static String attachedRelationsForCreateBuilderName(TransferObjectType transferObjectType) {
@@ -415,7 +426,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String attachedRelationsForCreateBuilderFqName(TransferObjectType transferObjectType) {
-        return namedElementApiFqName(transferObjectType) + "AttachedRelationsForCreateBuilder";
+        return classFqName(transferObjectType) + "AttachedRelationsForCreateBuilder";
     }
 
 }

@@ -14,7 +14,15 @@ public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomiz
      * @param parameter query parameter
      * @return query result
      */
-    {{{ relationTargetTypeDefinition self }}} execute({{ relationParameterTypeFqName self }} parameter);
+    java.util.List<{{ relationTargetBareTypeDefinition self }}> execute({{ relationParameterTypeFqName self }} parameter);
+
+    /**
+     * Query one instance defined by query customizer.
+     *
+     * @param parameter query parameter
+     * @return query result
+     */
+    java.util.Optional<{{ relationTargetBareTypeDefinition self }}> get({{ relationParameterTypeFqName self }} parameter);
 
     /**
      * Count instances defined by query customizer.
@@ -29,7 +37,14 @@ public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomiz
      *
      * @return query result
      */
-    {{{ relationTargetTypeDefinition self }}} execute();
+    java.util.List<{{ relationTargetBareTypeDefinition self }}> execute();
+
+    /**
+     * Query one instance defined by query customizer.
+     *
+     * @return query result
+     */
+    java.util.Optional<{{ relationTargetBareTypeDefinition self }}> get();
 
     /**
      * Count instances defined by query customizer.

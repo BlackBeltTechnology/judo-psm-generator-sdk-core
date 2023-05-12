@@ -24,13 +24,10 @@ import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
 import hu.blackbelt.judo.meta.psm.data.EntityType;
-import hu.blackbelt.judo.meta.psm.namespace.Model;
+import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.service.*;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.*;
@@ -89,11 +86,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static boolean isDao(TransferObjectType transferObjectType) {
         return !isOptional(transferObjectType)
-                //&& !isActorType(transferObjectType)
                 && !(transferObjectType instanceof AbstractActorType)
-                && (!(transferObjectType instanceof UnmappedTransferObjectType)
-                    || allTransferAttributesForQuery(transferObjectType).size() > 0
-                    || allTransferRelationsForQuery(transferObjectType).size() > 0)
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
@@ -177,12 +170,6 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static List<TransferAttribute> allAttributes(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
-    }
-
-    public static List<TransferObjectRelation> allTransferRelationsForQuery(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream()
-                .filter(r -> (!r.isEmbedded() || isDerivedRelation(r)) && r.isCollection())
-                .collect(Collectors.toList());
     }
 
     public static List<TransferAttribute> allTransferAttributesForQuery(TransferObjectType transferObjectType) {
@@ -276,6 +263,16 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static boolean transferObjectHasAnyAssociation(TransferObjectType transferObjectType) {
         return allAssociations(transferObjectType).size() > 0;
+    }
+
+    public static Boolean isAbstract(NamedElement namedElement) {
+        boolean result = false;
+        if (namedElement instanceof EntityType) {
+            result = ((EntityType) namedElement).isAbstract();
+        } else if (namedElement instanceof MappedTransferObjectType) {
+            result = ((MappedTransferObjectType) namedElement).getEntityType().isAbstract();
+        }
+        return result;
     }
 
 }

@@ -33,14 +33,14 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier());
 }
 {{/ if }}

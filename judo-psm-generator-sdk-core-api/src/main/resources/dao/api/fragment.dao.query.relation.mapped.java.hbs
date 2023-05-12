@@ -41,7 +41,7 @@
  * @param id of the {@link {{ className self}} } instance where the return is collection of  {@link  {{ namedElementApiFqName relation.target }} } over '{{ relation.name }}' relation
  * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
  */
-{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id);
+{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id);
 
 /**
  * Query {@link {{ queryCustomizerName self }} } instances by filter defined programmatically linked to a(n) {@link {{ queryCustomizerFqName relation.target }} } instance by the reference '{{ releation.name }}'.
@@ -49,5 +49,5 @@
  * @param object is instance of the {@link {{ className self }} } where the return is collection of {@link  {{ namedElementApiFqName relation.target }} } over '{{ relation.name }}' relation
  * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
  */
-{{ queryCustomizerFqName relation.target }} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
+{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
 {{/ if }}
