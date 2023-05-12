@@ -59,7 +59,8 @@ public class StaticNavigationHelper extends StaticMethodValueResolver {
     }
 
     public static TransferObjectType staticNavigationTargetTransferObjectType(StaticNavigation staticNavigation) {
-        return modelWrapper(getModelContainer(staticNavigation))
+        Model model = getSpecifiedContainer(staticNavigation, Model.class);
+        return modelWrapper(model)
                 .getStreamOfPsmServiceMappedTransferObjectType()
                 .filter(o -> o.getEntityType() == staticNavigation.getTarget())
                 .findAny().orElseThrow(() -> new IllegalArgumentException("Could not find TransferObjectType for " + staticNavigation.getName()));

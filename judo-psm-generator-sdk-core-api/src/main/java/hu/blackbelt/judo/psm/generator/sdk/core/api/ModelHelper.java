@@ -62,10 +62,6 @@ public class ModelHelper extends StaticMethodValueResolver {
         return null;
     }
 
-    public static Model getModelContainer(EObject object) {
-        return getSpecifiedContainer(object, Model.class);
-    }
-
     public static List<TransferObjectType> allUnmappedTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceUnmappedTransferObjectType().collect(Collectors.toList());
     }
