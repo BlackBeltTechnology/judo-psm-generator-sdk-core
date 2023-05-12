@@ -21,7 +21,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
         this.payloadValidator = payloadValidator;
     }
 
-    {{# if debugPrint }}// include: dao/impl/fragment.querycustomizer.builder.implementation.java.hbs{{/ if }}
+    {{# if isDebugPrint }}// include: dao/impl/fragment.querycustomizer.builder.implementation.java.hbs{{/ if }}
     {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.queryCustomizerFqName queryCustomizer=self }}
 
     /**
