@@ -7,9 +7,12 @@ public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.Abs
     protected void configure() {
     }
 
+    ////////////////////////////
+    // allDaoTransferObjectType
     {{# each self.allDaoTransferObjectType as | dao |}}
     @com.google.inject.Provides
-    {{ daoFqName dao }} {{ guiceProviderMethodName dao }}(
+    // !!! {{ namedElementApiFqName dao }}
+    {{ daoFqName dao }} {{ guiceProviderMethodName (daoFqName dao) }}(
             hu.blackbelt.judo.dao.api.DAO dao,
             hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
             hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
@@ -21,14 +24,16 @@ public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.Abs
     }
     {{/ each}}
 
-
-    {{# each self.allStaticNavigation as | dao |}}
+    ///////////////////////
+    // allStaticNavigation
+    {{# each self.allStaticNavigation as | staticNavigation |}}
     @com.google.inject.Provides
-    {{ staticQueryNavigationFqName dao }} {{ guiceProviderMethodName dao }}(
+    // !!! {{ namedElementApiFqName staticNavigation }}
+    {{ staticQueryNavigationFqName staticNavigation }} {{ guiceProviderMethodName (staticQueryNavigationFqName staticNavigation) }}(
             hu.blackbelt.judo.dao.api.DAO dao,
             hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
             hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
-        {{ staticQueryNavigationImplFqName dao }} daoImpl = new {{ staticQueryNavigationImplFqName dao }}();
+        {{ staticQueryNavigationImplFqName staticNavigation }} daoImpl = new {{ staticQueryNavigationImplFqName staticNavigation }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
         daoImpl.setPayloadValidator(payloadValidator);
@@ -36,13 +41,15 @@ public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.Abs
     }
     {{/ each}}
 
-    {{# each self.allStaticData as | dao |}}
+    /////////////////
+    // allStaticData
+    {{# each self.allStaticData as | staticData |}}
     @com.google.inject.Provides
-    {{ staticQueryDataFqName dao }} {{ guiceProviderMethodName dao }}(
+    {{ staticQueryDataFqName staticData }} {{ guiceProviderMethodName (staticQueryDataFqName staticData) }}(
             hu.blackbelt.judo.dao.api.DAO dao,
             hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
             hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
-        {{ staticQueryDataImplFqName dao }} daoImpl = new {{ staticQueryDataImplFqName dao }}();
+        {{ staticQueryDataImplFqName staticData }} daoImpl = new {{ staticQueryDataImplFqName staticData }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
         daoImpl.setPayloadValidator(payloadValidator);

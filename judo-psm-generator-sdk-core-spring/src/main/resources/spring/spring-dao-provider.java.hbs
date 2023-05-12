@@ -16,7 +16,7 @@ public class {{ springDaoProviderModuleName self }} {
 
     {{# each self.allDaoTransferObjectType as | dao |}}
     @org.springframework.context.annotation.Bean
-    {{ daoFqName dao }} {{ springProviderMethodName dao }}() {
+    {{ daoFqName dao }} {{ springProviderMethodName (daoFqName dao) }}() {
         {{ daoImplFqName dao }} daoImpl = new {{ daoImplFqName dao }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
@@ -25,10 +25,10 @@ public class {{ springDaoProviderModuleName self }} {
     }
     {{/ each}}
 
-    {{# each self.allStaticNavigation as | dao |}}
+    {{# each self.allStaticNavigation as | staticNavigation |}}
     @org.springframework.context.annotation.Bean
-    {{ staticQueryNavigationFqName dao }} {{ springProviderMethodName dao }}() {
-        {{ staticQueryNavigationImplFqName dao }} daoImpl = new {{ staticQueryNavigationImplFqName dao }}();
+    {{ staticQueryNavigationFqName staticNavigation }} {{ springProviderMethodName (staticQueryNavigationFqName staticNavigation) }}() {
+        {{ staticQueryNavigationImplFqName staticNavigation }} daoImpl = new {{ staticQueryNavigationImplFqName staticNavigation }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
         daoImpl.setPayloadValidator(payloadValidator);
@@ -36,10 +36,10 @@ public class {{ springDaoProviderModuleName self }} {
         }
     {{/ each}}
 
-    {{# each self.allStaticData as | dao |}}
+    {{# each self.allStaticData as | staticData |}}
     @org.springframework.context.annotation.Bean
-    {{ staticQueryDataFqName dao }} {{ springProviderMethodName dao }}() {
-        {{ staticQueryDataImplFqName dao }} daoImpl = new {{ staticQueryDataImplFqName dao }}();
+    {{ staticQueryDataFqName staticData }} {{ springProviderMethodName (staticQueryDataFqName staticData) }}() {
+        {{ staticQueryDataImplFqName staticData }} daoImpl = new {{ staticQueryDataImplFqName staticData }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
         daoImpl.setPayloadValidator(payloadValidator);
