@@ -84,11 +84,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static boolean isDao(TransferObjectType transferObjectType) {
         return !isOptional(transferObjectType)
-                //&& !isActorType(transferObjectType)
                 && !(transferObjectType instanceof AbstractActorType)
-                && (!(transferObjectType instanceof UnmappedTransferObjectType)
-                    || allTransferAttributesForQuery(transferObjectType).size() > 0
-                    || allTransferRelationsForQuery(transferObjectType).size() > 0)
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
@@ -169,12 +165,6 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static List<TransferAttribute> allAttributes(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
-    }
-
-    public static List<TransferObjectRelation> allTransferRelationsForQuery(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream()
-                .filter(r -> (!r.isEmbedded() || isDerivedRelation(r)) && r.isCollection())
-                .collect(Collectors.toList());
     }
 
     public static List<TransferAttribute> allTransferAttributesForQuery(TransferObjectType transferObjectType) {

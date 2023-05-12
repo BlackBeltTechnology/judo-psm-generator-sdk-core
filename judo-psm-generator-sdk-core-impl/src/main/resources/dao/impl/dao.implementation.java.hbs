@@ -126,7 +126,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     }
 {{/ if }}
 
-{{# each self.allTransferRelationsForQuery as | relation | }}
+{{# each self.relations as | relation | }}
     {{# if self.isMapped }}
     {{# if debugPrint }}// include: dao/impl/fragment.dao.query.relation.implementation.mapped.java.hbs{{/ if }}
     {{> dao/impl/fragment.dao.query.relation.implementation.mapped.java.hbs self=self relation=relation }}
