@@ -25,10 +25,10 @@ public class {{ springDaoProviderModuleName self }} {
     }
     {{/ each}}
 
-    {{# each self.allStaticNavigation as | staticNavigation |}}
+    {{# each self.allStaticNavigation as | dao |}}
     @org.springframework.context.annotation.Bean
-    {{ staticQueryNavigationFqName staticNavigation }} {{ springProviderMethodName (staticQueryNavigationFqName staticNavigation) }}() {
-        {{ staticQueryNavigationImplFqName staticNavigation }} daoImpl = new {{ staticQueryNavigationImplFqName staticNavigation }}();
+    {{ staticQueryNavigationFqName dao }} {{ springProviderMethodName (staticQueryNavigationFqName dao) }}() {
+        {{ staticQueryNavigationImplFqName dao }} daoImpl = new {{ staticQueryNavigationImplFqName dao }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
         daoImpl.setPayloadValidator(payloadValidator);
@@ -36,10 +36,10 @@ public class {{ springDaoProviderModuleName self }} {
         }
     {{/ each}}
 
-    {{# each self.allStaticData as | staticData |}}
+    {{# each self.allStaticData as | dao |}}
     @org.springframework.context.annotation.Bean
-    {{ staticQueryDataFqName staticData }} {{ springProviderMethodName (staticQueryDataFqName staticData) }}() {
-        {{ staticQueryDataImplFqName staticData }} daoImpl = new {{ staticQueryDataImplFqName staticData }}();
+    {{ staticQueryDataFqName dao }} {{ springProviderMethodName (staticQueryDataFqName dao) }}() {
+        {{ staticQueryDataImplFqName dao }} daoImpl = new {{ staticQueryDataImplFqName dao }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
         daoImpl.setPayloadValidator(payloadValidator);
