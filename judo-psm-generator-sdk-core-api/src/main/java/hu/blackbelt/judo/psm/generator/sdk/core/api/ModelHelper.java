@@ -62,6 +62,10 @@ public class ModelHelper extends StaticMethodValueResolver {
         return null;
     }
 
+    public static Model getModelContainer(EObject object) {
+        return getSpecifiedContainer(object, Model.class);
+    }
+
     public static List<TransferObjectType> allUnmappedTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceUnmappedTransferObjectType().collect(Collectors.toList());
     }
@@ -123,7 +127,6 @@ public class ModelHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectRelation> allTransferRelationTypeForQuery(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectRelation()
-                .filter(r -> (!r.isEmbedded() || isDerivedRelation(r)) && r.isCollection())
                 .filter(r -> isDao((TransferObjectType) r.eContainer()))
                 .collect(Collectors.toList());
     }

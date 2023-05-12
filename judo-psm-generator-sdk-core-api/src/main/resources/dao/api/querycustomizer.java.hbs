@@ -3,7 +3,7 @@
 package {{ queryCustomizerPackageName self }};
 
 /**
- * Query customizer for searching {@link {{ className self }} } instances.
+ * Query customizer for searching {@link {{ classFqName self }} } instances.
  */
 public interface {{ queryCustomizerName self }} {
     {{# if debugPrint }}// include: dao/api/fragment.querycustomizer.builder.java.hbs{{/ if }}
@@ -14,7 +14,7 @@ public interface {{ queryCustomizerName self }} {
      *
      * @return search result
      */
-    java.util.List<{{ className self }}> execute();
+    java.util.List<{{ classFqName self }}> execute();
 
     /**
      * Count instances defined by query customizer.
