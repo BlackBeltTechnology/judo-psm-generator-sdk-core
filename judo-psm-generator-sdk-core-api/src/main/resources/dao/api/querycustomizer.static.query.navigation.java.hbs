@@ -9,6 +9,8 @@ public interface {{ staticQueryNavigationQueryCustomizerName self }} extends {{ 
     {{# if self.hasParam }}
     public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute({{ staticQueryNavigationParameterTypeFqName self }} parameter);
 
+    public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> get({{ staticQueryNavigationParameterTypeFqName self }} parameter);
+
     public long count({{ staticQueryNavigationParameterTypeFqName self }} parameter);
     {{/ if }}
 }

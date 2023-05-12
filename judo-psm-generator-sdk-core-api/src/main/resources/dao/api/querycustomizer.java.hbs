@@ -17,6 +17,13 @@ public interface {{ queryCustomizerName self }} {
     java.util.List<{{ classFqName self }}> execute();
 
     /**
+     * Get instance defined by query customizer.
+     *
+     * @return One of search result
+     */
+    java.util.Optional<{{ classFqName self }}> get();
+
+    /**
      * Count instances defined by query customizer.
      *
      * @return number of search result
