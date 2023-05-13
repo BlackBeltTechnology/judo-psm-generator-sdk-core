@@ -87,11 +87,11 @@ public class AttributeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isOptionalAttribute(TransferAttribute transferAttribute) {
-        return StoredVariableHelper.isGenerateOptionalTypes(null) && !transferAttribute.isRequired();
+        return StoredVariableHelper.isGenerateOptionalTypes() && !transferAttribute.isRequired();
     }
 
     public static String attributeParameterTypeFqName(TransferAttribute transferAttribute) {
-        return namedElementApiPackageName((NamedElement) attributeParameterType(transferAttribute)) + "." +
+        return namedElementApiPackageName(attributeParameterType(transferAttribute)) + "." +
                 className(attributeParameterType(transferAttribute));
     }
 
