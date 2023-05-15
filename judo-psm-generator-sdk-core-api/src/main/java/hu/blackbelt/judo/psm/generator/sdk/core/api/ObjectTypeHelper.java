@@ -271,14 +271,4 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return allAssociations(transferObjectType).size() > 0;
     }
 
-    public static Boolean isAbstract(NamedElement namedElement) {
-        boolean result = false;
-        if (namedElement instanceof EntityType) {
-            result = ((EntityType) namedElement).isAbstract();
-        } else if (namedElement instanceof MappedTransferObjectType) {
-            result = ((MappedTransferObjectType) namedElement).getEntityType().isAbstract();
-        }
-        return result;
-    }
-
 }

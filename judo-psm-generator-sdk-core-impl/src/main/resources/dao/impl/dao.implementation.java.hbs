@@ -12,7 +12,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     private final static String FQ_NAME = "{{ namedElementAsmName self }}";
 
 {{# if self.isMapped }}
-    {{# unless self.isAbstract }}
+    {{# unless self.abstract }}
     /**
      * {@inheritDoc}
      */

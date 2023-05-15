@@ -12,7 +12,7 @@ package {{ namedElementApiPackageName self }};
 public interface {{ daoName self }} {
 
 {{# if self.isMapped }}
-    {{# unless self.isAbstract }}
+    {{# unless self.abstract }}
     /**
      * Creates a new instance of a(n) {@link {{ className self }} }.
      *
