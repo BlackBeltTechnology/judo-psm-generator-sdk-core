@@ -1,0 +1,19 @@
+{{# if relation.hasParam }}
+/**
+* Query derived referenced instance: {{ relation.name }}.
+*
+* @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+* @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter);
+
+{{ else }}
+
+/**
+* Query derived referenced instance: {{ relation.name }}.
+*
+* @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}();
+
+{{/ if }}

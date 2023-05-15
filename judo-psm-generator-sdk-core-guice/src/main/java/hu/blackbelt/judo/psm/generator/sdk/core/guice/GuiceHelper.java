@@ -48,8 +48,8 @@ public class GuiceHelper extends StaticMethodValueResolver {
         return StringUtils.capitalize(model.getName()) + "DaoModules";
     }
 
-    public static String guiceProviderMethodName(NamedElement namedElement) {
-        return "provide__" + namedElementApiFqName(namedElement).replaceAll("\\.", "__");
+    public static String guiceProviderMethodName(String fqName) {
+        return "provide__" + fqName.replaceAll("\\.", "__");
     }
 
 }

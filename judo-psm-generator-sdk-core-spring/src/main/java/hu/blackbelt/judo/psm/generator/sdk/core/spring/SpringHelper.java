@@ -52,8 +52,8 @@ public class SpringHelper extends StaticMethodValueResolver {
         return springPackageName() + "." + StringUtils.capitalize(model.getName()) + "DaoModules";
     }
 
-    public static String springProviderMethodName(NamedElement namedElement) {
-        return "provide__" + namedElementApiFqName(namedElement).replaceAll("\\.", "__");
+    public static String springProviderMethodName(String fqName) {
+        return "provide__" + fqName.replaceAll("\\.", "__");
     }
 
 }

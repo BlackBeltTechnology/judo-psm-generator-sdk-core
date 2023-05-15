@@ -1,0 +1,83 @@
+{{# if relation.hasParam }}
+/**
+* Query derived referenced instance: {{ relation.name }}.
+*
+* @param id of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+* @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id, {{ relationParameterTypeFqName relation }} parameter);
+
+/**
+* Query derived referenced instance: {{ relation.name }}.
+*
+* @param instance of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+* @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ className self }} object, {{ relationParameterTypeFqName relation }} parameter);
+
+/**
+* Query derived referenced instance: {{ relation.name }}.
+*
+* @param id of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id);
+
+/**
+* Query derived referenced instance: {{ relation.name }}.
+*
+* @param instance of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
+
+{{ else }}
+
+/**
+* Query {@link {{ className self }} } instance linked to a(n) {@link {{ className relation.target }} } instance by the reference '{{ releation.name }}'.
+*
+* @param id of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id);
+
+/**
+* Query {@link {{ queryCustomizerName self }} } instance linked to a(n) {@link {{ className relation.target }} } instance by the reference '{{ releation.name }}'.
+*
+* @param instance of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
+{{/ if }}
+
+{{# if relation.isCreateAllowed }}
+/**
+ * Creates a(n) {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+ *
+ * @param object the {@link {{ className self }} } that the new instance will be linked to
+ * @param relatedObject the {@link {{{ relationTargetBareTypeDefinition relation }}} } instance to create
+ * @return created {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance
+ */
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
+{{/if}}
+
+{{# if relation.isSetAllowed }}
+/**
+ * Sets {{ relation.name.firstToUpperCase }} reference of a(n) {@link {{ className self }} } instance.
+ *
+ * @param object  the {@link {{ className self }} } instance
+ * @param relatedObject  {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance to be linked to the {@link {{ className self }} } instance
+ */
+void set{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
+{{/if}}
+
+{{# if relation.isUnsetAllowed }}
+/**
+ * Unsets {{ relation.name.firstToUpperCase }} reference of a(n) {@link {{ className self }} } instance.
+ *
+ * @param object  the {@link {{ className self }} } instance which has the reference {{ relation.name.firstToUpperCase }} to be unset
+ */
+void unset{{ relation.name.firstToUpperCase }}({{ className self }} object);
+{{/if}}

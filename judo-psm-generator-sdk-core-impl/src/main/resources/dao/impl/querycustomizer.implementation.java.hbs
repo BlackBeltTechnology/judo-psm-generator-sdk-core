@@ -3,7 +3,7 @@
 package {{ namedElementImplPackageName self }};
 
 /**
- * Query customizer implementation for searching {@link {{ namedElementApiFqName self }} } instances.
+ * Query customizer implementation for searching {@link {{ classFqName self }} } instances.
  */
 public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqName self }} {
     protected final hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils;
@@ -27,7 +27,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
     /**
      * {@inheritDoc}
      */
-    public java.util.List<{{ namedElementApiFqName self }}> execute() {
+    public java.util.List<{{ classFqName self }}> execute() {
         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
         if (limit != null) {
             seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
@@ -42,7 +42,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
                 .seek(seekBuilder != null ? seekBuilder.build() : null)
                 .build())
                 .stream()
-                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload))
+                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
                 .collect(java.util.stream.Collectors.toList()));
     }
 
