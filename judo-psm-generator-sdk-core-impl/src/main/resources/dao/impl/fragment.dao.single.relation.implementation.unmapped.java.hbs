@@ -1,26 +1,37 @@
+{{# if relation.hasParam }}
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}");
-    final java.util.List<hu.blackbelt.judo.dao.api.Payload> navigationResult = dao.getNavigationResultAt((java.util.UUID) id.getIdentifier(), ref);
-    if (navigationResult.isEmpty()) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter).execute(null);
+    if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
     {{ else }}
-        return {{ relationTargetTypeEmptyReturnDefinition relation }};
+        return java.util.Optional.empty();
     {{/if}}
     }
-
-    return {{# if relation.isRelationOptionalType }}java.util.Optional.of({{/ if }}hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, navigationResult.get(0)){{# if relation.isRelationOptionalType }}){{/ if }};
+    return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
 }
+
+{{ else }}
 
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return this.query{{ relation.name.firstToUpperCase }}(object.identifier());
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}() {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator).execute();
+    if (result.isEmpty()) {
+    {{# if relation.required }}
+        throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
+    {{ else }}
+        return java.util.Optional.empty();
+    {{/if}}
+    }
+    return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
 }
+
+{{/ if }}
 
 {{# if relation.isCreateAllowed }}
 /**
