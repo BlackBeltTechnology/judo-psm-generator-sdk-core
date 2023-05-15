@@ -23,14 +23,11 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
-import hu.blackbelt.judo.meta.psm.data.AssociationEnd;
-import hu.blackbelt.judo.meta.psm.data.Relation;
-import hu.blackbelt.judo.meta.psm.derived.ReferenceAccessor;
-import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectRelation;
-import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
+import hu.blackbelt.judo.meta.psm.data.*;
+import hu.blackbelt.judo.meta.psm.derived.*;
+import hu.blackbelt.judo.meta.psm.service.*;
 
-import java.util.*;
+import java.util.Optional;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.isMapped;
@@ -45,7 +42,7 @@ public class RelationHelper extends StaticMethodValueResolver {
             if ("container".equals(name)) {
                 return transferObjectRelation.eContainer();
             } else if ("hasParam".equals(name)) {
-                return isParametrizedRelation(transferObjectRelation);
+                return isParameterizedRelation(transferObjectRelation);
             }
         }
         return super.resolve(context, name);
@@ -73,6 +70,9 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
+        if (transferObjectRelation.getTarget() instanceof MappedTransferObjectType && ((MappedTransferObjectType) transferObjectRelation.getTarget()).isAbstract()) {
+            return false;
+        }
         Optional<Relation> opposite = opposite(transferObjectRelation);
         if (opposite.isPresent() && opposite.get().getCardinality().getLower() == 1) {
             return false;
@@ -88,13 +88,12 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
+        if (transferObjectRelation.isEmbedded()) {
+            return false;
+        }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
             Optional<Relation> opposite = opposite(transferObjectRelation);
-            if (opposite.isPresent() && opposite.get().getCardinality().getLower() == 1) {
-                return false;
-            } else {
-                return true;
-            }
+            return opposite.isEmpty() || opposite.get().getCardinality().getLower() != 1;
         } else {
             return false;
         }
@@ -107,13 +106,12 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
+        if (transferObjectRelation.isEmbedded()) {
+            return false;
+        }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
             Optional<Relation> opposite = opposite(transferObjectRelation);
-            if (opposite.isPresent() && opposite.get().getCardinality().getLower() == 1) {
-                return false;
-            } else {
-                return true;
-            }
+            return opposite.isEmpty() || opposite.get().getCardinality().getLower() != 1;
         } else {
             return false;
         }
@@ -126,10 +124,10 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.getCardinality().getUpper() == -1 || transferObjectRelation.getCardinality().getUpper() > 1) {
-            return true;
+        if (transferObjectRelation.isEmbedded()) {
+            return false;
         }
-        return false;
+        return transferObjectRelation.getCardinality().getUpper() == -1 || transferObjectRelation.getCardinality().getUpper() > 1;
     }
 
     public static boolean isRemoveAllowed(TransferObjectRelation transferObjectRelation) {
@@ -139,10 +137,10 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.getCardinality().getUpper() == -1) {
-            return true;
+        if (transferObjectRelation.isEmbedded()) {
+            return false;
         }
-        return false;
+        return transferObjectRelation.getCardinality().getUpper() == -1;
     }
 
     public static boolean isDerivedRelation(TransferObjectRelation transferObjectRelation) {
@@ -153,7 +151,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         return transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof StaticNavigation;
     }
 
-    public static boolean isParametrizedRelation(TransferObjectRelation transferObjectRelation) {
+    public static boolean isParameterizedRelation(TransferObjectRelation transferObjectRelation) {
         return transferObjectRelation.getBinding() != null
                 && (transferObjectRelation.getBinding() instanceof ReferenceAccessor)
                 && ((ReferenceAccessor) transferObjectRelation.getBinding()).getGetterExpression().getParameterType() != null;
@@ -164,7 +162,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {
-        if (isParametrizedRelation(transferObjectRelation)) {
+        if (isParameterizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
                     .getGetterExpression().getParameterType();
             return parameterType.getAttributes().size() == 0;
@@ -174,7 +172,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static TransferObjectType relationParameterType(TransferObjectRelation transferObjectRelation) {
-        if (isParametrizedRelation(transferObjectRelation)) {
+        if (isParameterizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
                     .getGetterExpression().getParameterType();
             return parameterType;
