@@ -16,7 +16,7 @@ public class {{ springDaoProviderModuleName self }} {
 
     {{# each self.allDaoTransferObjectType as | dao |}}
     @org.springframework.context.annotation.Bean
-    {{ daoFqName dao }} {{ springProviderMethodName (daoFqName dao) }}() {
+    {{ daoFqName dao }} {{ springProviderDaoMethodName dao }}() {
         {{ daoImplFqName dao }} daoImpl = new {{ daoImplFqName dao }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
@@ -27,7 +27,7 @@ public class {{ springDaoProviderModuleName self }} {
 
     {{# each self.allStaticNavigation as | dao |}}
     @org.springframework.context.annotation.Bean
-    {{ staticQueryNavigationFqName dao }} {{ springProviderMethodName (staticQueryNavigationFqName dao) }}() {
+    {{ staticQueryNavigationFqName dao }} {{ springProviderQueryNavigationMethodName dao }}() {
         {{ staticQueryNavigationImplFqName dao }} daoImpl = new {{ staticQueryNavigationImplFqName dao }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
@@ -38,7 +38,7 @@ public class {{ springDaoProviderModuleName self }} {
 
     {{# each self.allStaticData as | dao |}}
     @org.springframework.context.annotation.Bean
-    {{ staticQueryDataFqName dao }} {{ springProviderMethodName (staticQueryDataFqName dao) }}() {
+    {{ staticQueryDataFqName dao }} {{ springProviderQueryDataMethodName dao }}() {
         {{ staticQueryDataImplFqName dao }} daoImpl = new {{ staticQueryDataImplFqName dao }}();
         daoImpl.setDao(dao);
         daoImpl.setAsmModel(asmModel);
