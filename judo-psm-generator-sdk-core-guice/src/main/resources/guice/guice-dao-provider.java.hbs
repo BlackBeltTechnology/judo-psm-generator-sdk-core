@@ -9,7 +9,7 @@ public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.Abs
 
     {{# each self.allDaoTransferObjectType as | dao |}}
     @com.google.inject.Provides
-    {{ daoFqName dao }} {{ guiceProviderMethodName dao }}(
+    {{ daoFqName dao }} {{ guiceProviderDaoMethodName dao }}(
             hu.blackbelt.judo.dao.api.DAO dao,
             hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
             hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
@@ -24,7 +24,7 @@ public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.Abs
 
     {{# each self.allStaticNavigation as | dao |}}
     @com.google.inject.Provides
-    {{ staticQueryNavigationFqName dao }} {{ guiceProviderMethodName dao }}(
+    {{ staticQueryNavigationFqName dao }} {{ guiceProviderQueryNavigationMethodName dao }}(
             hu.blackbelt.judo.dao.api.DAO dao,
             hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
             hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
@@ -38,7 +38,7 @@ public class {{ guiceDaoProviderModuleName self }} extends com.google.inject.Abs
 
     {{# each self.allStaticData as | dao |}}
     @com.google.inject.Provides
-    {{ staticQueryDataFqName dao }} {{ guiceProviderMethodName dao }}(
+    {{ staticQueryDataFqName dao }} {{ guiceProviderQueryDataMethodName dao }}(
             hu.blackbelt.judo.dao.api.DAO dao,
             hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
             hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
