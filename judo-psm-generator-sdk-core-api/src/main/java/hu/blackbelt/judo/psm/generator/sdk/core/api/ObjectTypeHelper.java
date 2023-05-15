@@ -172,18 +172,18 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
     }
 
+    public static List<TransferObjectRelation> allQueryableRelations(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isCollection() || isParameterizedRelation(r))
+                .collect(Collectors.toList());
+    }
+
     public static List<TransferAttribute> allTransferAttributesForQuery(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream()
                 .filter(a -> isDerivedAttribute(a))
                 .collect(Collectors.toList());
     }
 
-
-    public static List<TransferObjectRelation> allQueryableRelations(TransferObjectType transferObjectType) {
-        return transferObjectType.getRelations().stream()
-                .filter(r -> r.isCollection() || isParameterizedRelation(r))
-                .collect(Collectors.toList());
-    }
 
     public static List<TransferObjectRelation> allEmbeddedRelations(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()

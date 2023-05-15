@@ -77,18 +77,6 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
     }
 
     /**
-    * {@inheritDoc}
-    */
-    @Override
-    public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> get({{# if self.hasParam }}{{ relationParameterTypeFqName self }} parameter{{/ if }}) {
-        java.util.List<{{ relationTargetBareTypeDefinition self }}> executionResult = this.execute({{# if self.hasParam }}parameter{{/ if }});
-        if (executionResult.isEmpty()) {
-            return java.util.Optional.empty();
-        }
-        return java.util.Optional.ofNullable(executionResult.get(0));
-    }
-
-    /**
      * {@inheritDoc}
      */
     @Override
@@ -125,14 +113,6 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
     @Override
     public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute() {
       return this.execute(null);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> get() {
-      return this.get(null);
     }
 
     /**

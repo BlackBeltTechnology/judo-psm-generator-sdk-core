@@ -49,17 +49,6 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
     /**
      * {@inheritDoc}
      */
-    public java.util.Optional<{{ classFqName self }}> get() {
-        java.util.List<{{ classFqName self }}> executionResult = this.execute();
-        if (executionResult.isEmpty()) {
-            return java.util.Optional.empty();
-        }
-        return java.util.Optional.ofNullable(executionResult.get(0));
-    }
-
-    /**
-     * {@inheritDoc}
-     */
     public long count() {
         return dao.count((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                     .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
