@@ -97,7 +97,7 @@ public interface {{ daoName self }} {
     {{ queryCustomizerName self }} query();
 {{/ if }}
 
-{{# each self.relations as | relation | }}
+{{# each self.allQueryableRelations as | relation | }}
     {{# if self.isMapped }}
     {{# if isDebugPrint }}// include: dao/api/fragment.dao.query.relation.mapped.java.hbs{{/ if }}
     {{> dao/api/fragment.dao.query.relation.mapped.java.hbs self=self relation=relation }}

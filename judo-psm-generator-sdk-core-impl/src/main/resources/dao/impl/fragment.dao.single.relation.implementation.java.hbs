@@ -1,3 +1,27 @@
+/**
+* {@inheritDoc}
+*/
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+    org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}");
+    final java.util.List<hu.blackbelt.judo.dao.api.Payload> navigationResult = dao.getNavigationResultAt((java.util.UUID) id.getIdentifier(), ref);
+    if (navigationResult.isEmpty()) {
+    {{# if relation.required }}
+        throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
+    {{ else }}
+        return {{ relationTargetTypeEmptyReturnDefinition relation }};
+    {{/if}}
+    }
+
+    return {{# if relation.isRelationOptionalType }}java.util.Optional.of({{/ if }}hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, navigationResult.get(0)){{# if relation.isRelationOptionalType }}){{/ if }};
+}
+
+/**
+* {@inheritDoc}
+*/
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+    return this.query{{ relation.name.firstToUpperCase }}(object.identifier());
+}
+
 {{# if relation.isCreateAllowed }}
 /**
  * {@inheritDoc}

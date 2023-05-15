@@ -42,7 +42,7 @@ public class RelationHelper extends StaticMethodValueResolver {
             if ("container".equals(name)) {
                 return transferObjectRelation.eContainer();
             } else if ("hasParam".equals(name)) {
-                return isParametrizedRelation(transferObjectRelation);
+                return isParameterizedRelation(transferObjectRelation);
             }
         }
         return super.resolve(context, name);
@@ -153,7 +153,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         return transferObjectRelation.getBinding() != null && transferObjectRelation.getBinding() instanceof StaticNavigation;
     }
 
-    public static boolean isParametrizedRelation(TransferObjectRelation transferObjectRelation) {
+    public static boolean isParameterizedRelation(TransferObjectRelation transferObjectRelation) {
         return transferObjectRelation.getBinding() != null
                 && (transferObjectRelation.getBinding() instanceof ReferenceAccessor)
                 && ((ReferenceAccessor) transferObjectRelation.getBinding()).getGetterExpression().getParameterType() != null;
@@ -164,7 +164,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {
-        if (isParametrizedRelation(transferObjectRelation)) {
+        if (isParameterizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
                     .getGetterExpression().getParameterType();
             return parameterType.getAttributes().size() == 0;
@@ -174,7 +174,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static TransferObjectType relationParameterType(TransferObjectRelation transferObjectRelation) {
-        if (isParametrizedRelation(transferObjectRelation)) {
+        if (isParameterizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
                     .getGetterExpression().getParameterType();
             return parameterType;

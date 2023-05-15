@@ -179,30 +179,36 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
 
+    public static List<TransferObjectRelation> allQueryableRelations(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isCollection() || isParameterizedRelation(r))
+                .collect(Collectors.toList());
+    }
+
     public static List<TransferObjectRelation> allEmbeddedRelations(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
                 .filter(r -> r.isEmbedded()
-                        && !isParametrizedRelation(r))
+                        && !isParameterizedRelation(r))
                 .collect(Collectors.toList());
     }
 
     public static List<TransferObjectRelation> allEmbeddedMappedRelation(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
                 .filter(r -> r.isEmbedded()
-                        && !isParametrizedRelation(r)
+                        && !isParameterizedRelation(r)
                         && isMapped(r.getTarget()))
                 .collect(Collectors.toList());
     }
 
     public static List<TransferObjectRelation> allParametrizedRelation(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
-                .filter(r -> isParametrizedRelation(r))
+                .filter(r -> isParameterizedRelation(r))
                 .collect(Collectors.toList());
     }
 
     public static List<TransferObjectRelation> allRelations(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
-                .filter(r -> !isParametrizedRelation(r))
+                .filter(r -> !isParameterizedRelation(r))
                 .filter(r -> isMapped(r.getTarget()))
                 .collect(Collectors.toList());
     }
@@ -221,7 +227,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectRelation> allAssociations(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
-                .filter(r -> !isParametrizedRelation(r))
+                .filter(r -> !isParameterizedRelation(r))
                 .filter(r -> isMapped(r.getTarget()))
                 .filter(r -> !r.isEmbedded())
                 .collect(Collectors.toList());
@@ -242,7 +248,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static List<TransferObjectRelation> allComposition(TransferObjectType transferObjectType) {
         return transferObjectType.getRelations().stream()
-                .filter(r -> !isParametrizedRelation(r))
+                .filter(r -> !isParameterizedRelation(r))
                 .filter(r -> isMapped(r.getTarget()))
                 .filter(r -> r.isEmbedded())
                 .collect(Collectors.toList());
