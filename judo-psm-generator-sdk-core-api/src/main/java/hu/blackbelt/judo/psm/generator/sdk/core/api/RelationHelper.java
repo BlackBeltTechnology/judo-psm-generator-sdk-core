@@ -160,7 +160,7 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isRelationOptionalType(TransferObjectRelation transferObjectRelation) {
-        return StoredVariableHelper.isGenerateOptionalTypes(null) && !transferObjectRelation.isRequired();
+        return StoredVariableHelper.isGenerateOptionalTypes() && !transferObjectRelation.isRequired();
     }
 
     public static boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {

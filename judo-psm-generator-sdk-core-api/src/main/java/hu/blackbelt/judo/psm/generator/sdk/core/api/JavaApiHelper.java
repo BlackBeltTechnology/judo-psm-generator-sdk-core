@@ -51,16 +51,16 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticNavigationHelpe
 public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String namespaceElementApiFqPath(NamespaceElement namespaceElement) {
-        return ((StoredVariableHelper.getApiPrefixLocal(null).equals("")
+        return ((StoredVariableHelper.getApiPrefixLocal().equals("")
                     ? ""
-                    : StoredVariableHelper.getApiPrefixLocal(null) + ".")).replaceAll(".", "/")
+                    : StoredVariableHelper.getApiPrefixLocal() + ".")).replaceAll(".", "/")
                 + fqName(namespaceElement.getNamespace(), "/", true);
     }
 
     public static String apiPackageName() {
-        return (StoredVariableHelper.getApiPrefixLocal(null).equals("")
+        return (StoredVariableHelper.getApiPrefixLocal().equals("")
                 ? ""
-                : StoredVariableHelper.getApiPrefixLocal(null) + ".");
+                : StoredVariableHelper.getApiPrefixLocal() + ".");
     }
 
     public static String namedElementApiPackageName(NamedElement namedElement) {

@@ -3,7 +3,7 @@
 package {{ staticQueryNavigationPackageName self }};
 
 public interface {{ staticQueryNavigationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.staticNavigationTargetTransferObjectType }} {
-    {{# if debugPrint }}// include: dao/api/fragment.querycustomizer.builder.java.hbs{{/ if }}
+    {{# if isDebugPrint }}// include: dao/api/fragment.querycustomizer.builder.java.hbs{{/ if }}
     {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetTypeName=self.staticQueryNavigationQueryCustomizerName queryCustomizer=self.staticNavigationTargetTransferObjectType }}
 
     {{# if self.hasParam }}

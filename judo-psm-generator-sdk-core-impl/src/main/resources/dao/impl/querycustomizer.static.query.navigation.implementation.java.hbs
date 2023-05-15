@@ -58,7 +58,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
         this.payloadValidator = payloadValidator;
     }
     {{/ if }}
-    {{# if debugPrint }}// include: dao/impl/fragment.querycustomizer.builder.implementation.java.hbs{{/ if }}
+    {{# if isDebugPrint }}// include: dao/impl/fragment.querycustomizer.builder.implementation.java.hbs{{/ if }}
     {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.staticQueryNavigationQueryCustomizerFqName queryCustomizer=self.staticNavigationTargetTransferObjectType }}
 
     /**
