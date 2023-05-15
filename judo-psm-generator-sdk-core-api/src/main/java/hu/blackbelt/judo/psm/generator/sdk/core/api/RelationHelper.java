@@ -88,13 +88,12 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
+        if (transferObjectRelation.isEmbedded()) {
+            return false;
+        }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
             Optional<Relation> opposite = opposite(transferObjectRelation);
-            if (opposite.isPresent() && opposite.get().getCardinality().getLower() == 1) {
-                return false;
-            } else {
-                return true;
-            }
+            return opposite.isEmpty() || opposite.get().getCardinality().getLower() != 1;
         } else {
             return false;
         }
@@ -107,13 +106,12 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
+        if (transferObjectRelation.isEmbedded()) {
+            return false;
+        }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
             Optional<Relation> opposite = opposite(transferObjectRelation);
-            if (opposite.isPresent() && opposite.get().getCardinality().getLower() == 1) {
-                return false;
-            } else {
-                return true;
-            }
+            return opposite.isEmpty() || opposite.get().getCardinality().getLower() != 1;
         } else {
             return false;
         }
@@ -126,10 +124,10 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.getCardinality().getUpper() == -1 || transferObjectRelation.getCardinality().getUpper() > 1) {
-            return true;
+        if (transferObjectRelation.isEmbedded()) {
+            return false;
         }
-        return false;
+        return transferObjectRelation.getCardinality().getUpper() == -1 || transferObjectRelation.getCardinality().getUpper() > 1;
     }
 
     public static boolean isRemoveAllowed(TransferObjectRelation transferObjectRelation) {
@@ -139,10 +137,10 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.getCardinality().getUpper() == -1) {
-            return true;
+        if (transferObjectRelation.isEmbedded()) {
+            return false;
         }
-        return false;
+        return transferObjectRelation.getCardinality().getUpper() == -1;
     }
 
     public static boolean isDerivedRelation(TransferObjectRelation transferObjectRelation) {
