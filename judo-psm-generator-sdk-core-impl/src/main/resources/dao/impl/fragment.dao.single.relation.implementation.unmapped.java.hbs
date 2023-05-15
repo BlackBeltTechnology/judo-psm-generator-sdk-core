@@ -1,18 +1,37 @@
+{{# if relation.hasParam }}
 /**
- * {@inheritDoc}
- */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    org.eclipse.emf.ecore.EReference ref = hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}");
-    final java.util.List<hu.blackbelt.judo.dao.api.Payload> navigationResult = dao.getNavigationResultAt((java.util.UUID) object.identifier().getIdentifier(), ref);
-    if (navigationResult.isEmpty()) {
-        return {{ relationTargetTypeEmptyReturnDefinition relation}};
-    }
-    {{# if relation.isRelationOptionalType }}
-    return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, navigationResult.get(0)));
+* {@inheritDoc}
+*/
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter).execute(null);
+    if (result.isEmpty()) {
+    {{# if relation.required }}
+        throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
     {{ else }}
-    return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, navigationResult.get(0));
-    {{/ if }}
+        return java.util.Optional.empty();
+    {{/if}}
+    }
+    return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
 }
+
+{{ else }}
+
+/**
+* {@inheritDoc}
+*/
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}() {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator).execute();
+    if (result.isEmpty()) {
+    {{# if relation.required }}
+        throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
+    {{ else }}
+        return java.util.Optional.empty();
+    {{/if}}
+    }
+    return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
+}
+
+{{/ if }}
 
 {{# if relation.isCreateAllowed }}
 /**

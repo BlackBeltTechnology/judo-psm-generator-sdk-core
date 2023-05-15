@@ -109,8 +109,14 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     }
 
 {{# each self.allSingleRelations as | relation | }}
-    {{# if isDebugPrint }}// include: dao/impl/fragment.dao.single.relation.implementation.java.hbs{{/ if }}
-    {{> dao/impl/fragment.dao.single.relation.implementation.java.hbs self=self relation=relation }}
+    {{# if self.isMapped }}
+    {{# if isDebugPrint }}// include: dao/api/fragment.dao.single.relation.implementation.mapped.java.hbs{{/ if }}
+    {{> dao/impl/fragment.dao.single.relation.implementation.mapped.java.hbs self=self relation=relation }}
+    {{ else }}
+    {{# if isDebugPrint }}// include: dao/api/fragment.dao.single.relation.unmapped.java.hbs{{/ if }}
+    {{> dao/impl/fragment.dao.single.relation.implementation.unmapped.java.hbs self=self relation=relation }}
+    {{/ if }}
+
 {{/ each }}
 
 {{# each self.allMultiRelations as | relation | }}
@@ -126,25 +132,26 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     }
 {{/ if }}
 
-{{# each self.allTransferRelationsForQuery as | relation | }}
+{{# each self.allRelationsWithQueryCustomizer as | relation | }}
     {{# if self.isMapped }}
-        {{# if isDebugPrint }}// include: dao/impl/fragment.dao.query.relation.implementation.mapped.java.hbs{{/ if }}
-        {{> dao/impl/fragment.dao.query.relation.implementation.mapped.java.hbs self=self relation=relation }}
+    {{# if isDebugPrint }}// include: dao/impl/fragment.dao.query.relation.implementation.mapped.java.hbs{{/ if }}
+    {{> dao/impl/fragment.dao.query.relation.implementation.mapped.java.hbs self=self relation=relation }}
     {{ else }}
-        {{# if isDebugPrint }}// include: dao/impl/fragment.dao.query.relation.implementation.unmapped.java.hbs{{/ if }}
-        {{> dao/impl/fragment.dao.query.relation.implementation.unmapped.java.hbs self=self relation=relation }}
+    {{# if isDebugPrint }}// include: dao/impl/fragment.dao.query.relation.implementation.unmapped.java.hbs{{/ if }}
+    {{> dao/impl/fragment.dao.query.relation.implementation.unmapped.java.hbs self=self relation=relation }}
     {{/ if }}
 
 {{/ each }}
 
 {{# each self.allTransferAttributesForQuery as | attribute | }}
     {{# if self.isMapped }}
-        {{# if isDebugPrint }}// include: dao/impl/fragment.dao.query.attribute.implementation.mapped.java.hbs{{/ if }}
-        {{> dao/impl/fragment.dao.query.attribute.implementation.mapped.java.hbs self=self attribute=attribute }}
+    {{# if isDebugPrint }}// include: dao/impl/fragment.dao.query.attribute.implementation.mapped.java.hbs{{/ if }}
+    {{> dao/impl/fragment.dao.query.attribute.implementation.mapped.java.hbs self=self attribute=attribute }}
     {{ else }}
-        {{# if isDebugPrint }}// include: dao/impl/fragment.dao.query.attribute.implementation.unmapped.java.hbs{{/ if }}
-        {{> dao/impl/fragment.dao.query.attribute.implementation.unmapped.java.hbs self=attribute attribute=attribute }}
+    {{# if isDebugPrint }}// include: dao/impl/fragment.dao.query.attribute.implementation.unmapped.java.hbs{{/ if }}
+    {{> dao/impl/fragment.dao.query.attribute.implementation.unmapped.java.hbs self=attribute attribute=attribute }}
     {{/ if }}
+
 {{/ each }}
 
 }
