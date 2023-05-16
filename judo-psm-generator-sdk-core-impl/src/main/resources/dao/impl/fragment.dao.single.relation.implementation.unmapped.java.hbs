@@ -1,0 +1,34 @@
+{{# if relation.hasParam }}
+/**
+* {@inheritDoc}
+*/
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter).execute(null);
+    if (result.isEmpty()) {
+    {{# if relation.required }}
+        throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
+    {{ else }}
+        return java.util.Optional.empty();
+    {{/if}}
+    }
+    return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
+}
+
+{{ else }}
+
+/**
+* {@inheritDoc}
+*/
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}() {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator).execute();
+    if (result.isEmpty()) {
+    {{# if relation.required }}
+        throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
+    {{ else }}
+        return java.util.Optional.empty();
+    {{/if}}
+    }
+    return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
+}
+
+{{/ if }}
