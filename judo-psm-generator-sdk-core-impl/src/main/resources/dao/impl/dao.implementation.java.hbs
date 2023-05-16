@@ -24,7 +24,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         validationContext.put("location", "");
         validationContext.put("validateForCreateOrUpdate", true);
         payloadValidator.validatePayload(eClass, payload, validationContext, true);
-        {{/if}}
+        {{/ if }}
         hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, null);
         return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }
@@ -43,7 +43,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
       validationContext.put("location", "");
       validationContext.put("validateForCreateOrUpdate", true);
       payloadValidator.validatePayload(eClass, payload, validationContext, true);
-      {{/if}}
+      {{/ if }}
       hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, null);
       return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }
@@ -103,7 +103,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         validationContext.put("location", "");
         validationContext.put("validateForCreateOrUpdate", true);
         payloadValidator.validatePayload(eClass, payload, validationContext, true);
-        {{/if}}
+        {{/ if }}
         hu.blackbelt.judo.dao.api.Payload resultPayload = dao.update(eClass, payload, null);
         return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }

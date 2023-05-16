@@ -40,8 +40,8 @@
         <log4j.configuration>log4j.properties</log4j.configuration>
         <surefire-version>3.0.0-M5</surefire-version>
 
-        <judo-meta-psm-version>1.3.0.20230515_041656_8028541a_develop</judo-meta-psm-version>
-        <judo-generator-commons-version>1.0.0.20230514_231615_ebdbd5c5_develop</judo-generator-commons-version>
+        <judo-meta-psm-version>1.3.0.20230516_011751_c962ac92_feature_JNG_4840_FixPayloadValidator</judo-meta-psm-version>
+        <judo-generator-commons-version>1.0.0.20230516_010005_b471138d_feature_JNG_4840_FixPayloadValidator</judo-generator-commons-version>
         <structured-map-proxy-version>2.0.0.20230330_221859_8a965acd_develop</structured-map-proxy-version>
         <judo-dao-api-version>1.0.4.20230309_120321_78415dc0_develop</judo-dao-api-version>
         <judo-sdk-common-version>1.0.4.20230330_222100_3c176073_develop</judo-sdk-common-version>
