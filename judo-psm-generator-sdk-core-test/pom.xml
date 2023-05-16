@@ -134,9 +134,11 @@
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-empty-custom-operation-osgi:${project.version}</uri>
                         </uris>
                         <type>psm-sdk-core</type>
-                        <!--
                         <contextAccessor>hu.blackbelt.judo.psm.generator.sdk.core.api.StoredVariableHelper</contextAccessor>
-                        -->
+                        <scanPackages>
+                            hu.blackbelt.judo.generator.commons,
+                            hu.blackbelt.judo.psm.generator.sdk.core
+                        </scanPackages>
                         <templateParameters>
                             <debugPrint>true</debugPrint>
                             <apiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.api</apiPrefix>
