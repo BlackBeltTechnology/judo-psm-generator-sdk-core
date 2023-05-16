@@ -48,11 +48,11 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
         return Boolean.parseBoolean((String) ThreadLocalContextHolder.getVariable("generateOptionalTypes"));
     }
 
-    public static synchronized Boolean isGeneratePayloadValidator(Object object) {
+    public static synchronized Boolean isGeneratePayloadValidator() {
         return Boolean.parseBoolean((String) ThreadLocalContextHolder.getVariable("generatePayloadValidator"));
     }
 
-    public static synchronized Boolean isDebugPrint(Object object) {
+    public static synchronized Boolean isDebugPrint() {
         return Boolean.parseBoolean((String) ThreadLocalContextHolder.getVariable("debugPrint"));
     }
 
