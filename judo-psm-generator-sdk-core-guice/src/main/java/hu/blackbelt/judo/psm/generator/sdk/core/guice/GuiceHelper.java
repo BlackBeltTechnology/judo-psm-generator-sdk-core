@@ -21,13 +21,13 @@ package hu.blackbelt.judo.psm.generator.sdk.core.guice;
  */
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
-import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
-import hu.blackbelt.judo.generator.commons.ThreadLocalContextHolder;
+import hu.blackbelt.judo.generator.commons.*;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
+import hu.blackbelt.judo.meta.psm.derived.*;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
-import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
+import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.namedElementApiFqName;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.*;
 
 @TemplateHelper
 public class GuiceHelper extends StaticMethodValueResolver {
@@ -37,7 +37,7 @@ public class GuiceHelper extends StaticMethodValueResolver {
     }
 
     public static String guicePath() {
-        return guicePackageName().replaceAll("\\.", "/" );
+        return guicePackageName().replaceAll("\\.", "/");
     }
 
     public static String guicePackageName() {
@@ -48,8 +48,16 @@ public class GuiceHelper extends StaticMethodValueResolver {
         return StringUtils.capitalize(model.getName()) + "DaoModules";
     }
 
-    public static String guiceProviderMethodName(NamedElement namedElement) {
-        return "provide__" + namedElementApiFqName(namedElement).replaceAll("\\.", "__");
+    public static String guiceProviderDaoMethodName(TransferObjectType transferObjectType) {
+        return "provide__" + daoFqName(transferObjectType).replaceAll("\\.", "__");
+    }
+
+    public static String guiceProviderQueryNavigationMethodName(StaticNavigation staticNavigation) {
+        return "provide__" + staticQueryNavigationFqName(staticNavigation).replaceAll("\\.", "__");
+    }
+
+    public static String guiceProviderQueryDataMethodName(StaticData staticData) {
+        return "provide__" + staticQueryDataFqName(staticData).replaceAll("\\.", "__");
     }
 
 }
