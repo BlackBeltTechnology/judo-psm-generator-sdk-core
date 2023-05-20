@@ -448,6 +448,47 @@
                         </configuration>
                     </execution>
 
+                    <execution>
+                        <id>execute-psm-test-model-from-artifact-BinaryTypeTest</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/BinaryTypeTest-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-sources/psm/sdk-core/BinaryTypeTest</destination>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>execute-psm-test-model-from-artifact-ParameterizedQueryTest</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/ParameterizedQueryTest-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-sources/psm/sdk-core/ParameterizedQueryTest</destination>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>execute-psm-test-model-from-artifact-FormsTest</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/FormsTest-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-sources/psm/sdk-core/FormsTest</destination>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
 
@@ -503,6 +544,9 @@
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/TaskModel</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/TernaryTest</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/Northwind-Esm</source>
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/BinaryTypeTest</source>
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/ParameterizedQueryTest</source>
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/FormsTest</source>
                             </sources>
                         </configuration>
                     </execution>
