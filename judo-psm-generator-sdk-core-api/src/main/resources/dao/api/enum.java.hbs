@@ -14,7 +14,7 @@ public enum {{ enumName self }} implements hu.blackbelt.judo.sdk.Enumeration {
      * {{ member.documentation.decorateWithAsterisks }}
      */
         {{/ if }}
-    {{ member.name }}({{ member.ordinal }}, "{{ member.name }}"){{#unless @last}}, {{/unless}}
+    {{ safeName member.name }}({{ member.ordinal }}, "{{ member.name }}"){{#unless @last}}, {{/unless}}
     {{/ each }};
 
     private int __ordinal;
