@@ -13,7 +13,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
     private {{ relationParameterTypeFqName self }} parameter = null;
 
     public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator{{# if self.container.isMapped }}, {{ identifierClassFqName self.container }} id{{/ if}}) {
-        this(asmUtils, dao, payloadValidator, id, null);
+        this(asmUtils, dao, payloadValidator{{# if self.container.isMapped }}, id{{/ if}}, null);
     }
 
     public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{# if self.container.isMapped }}{{ identifierClassFqName self.container }} id, {{/ if}}{{ relationParameterTypeFqName self }} parameter) {
