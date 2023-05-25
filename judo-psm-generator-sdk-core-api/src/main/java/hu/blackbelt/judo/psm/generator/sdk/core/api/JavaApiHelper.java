@@ -207,7 +207,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return enumPackageName(enumerationType) + "." + safeName(enumerationType.getName());
     }
 
-    public static boolean isEnumDataType(Primitive dataType) {
+    public static Boolean isEnum(DataType dataType) {
         return dataType instanceof EnumerationType;
     }
 
