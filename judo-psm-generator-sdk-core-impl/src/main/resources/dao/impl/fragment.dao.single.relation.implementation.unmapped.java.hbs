@@ -3,7 +3,7 @@
 * {@inheritDoc}
 */
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter).execute(null);
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter).execute();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
