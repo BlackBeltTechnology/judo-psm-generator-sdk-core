@@ -30,7 +30,7 @@ public enum {{ enumName self }} implements hu.blackbelt.judo.sdk.Enumeration {
         {{# each self.members as | member | }}
             case {{ member.ordinal }} -> {{ safeName member.name }};
         {{/each}}
-            default -> throw new java.lang.IllegalArgumentException("Invalid ordinal: " + ordinal);
+            default -> throw new java.lang.IllegalArgumentException("Invalid ordinal: " + java.util.Objects.requireNonNullElse(ordinal.toString(), "null"));
         };
     }
 
