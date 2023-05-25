@@ -11,20 +11,20 @@ package {{ staticQueryNavigationPackageName self }};
 public interface {{ staticQueryNavigationName self }} {
 
 {{# if self.hasParam }}
-/**
- * Create query customizer instance for query.
- *
- * @param parameter query parameter
- * @return query customizer result
- */
-{{{ staticQueryNavigationQueryCustomizerName self }}} query({{ staticQueryNavigationParameterTypeFqName self }} parameter);
-{{/ if }}
+    /**
+     * Create query customizer instance for query.
+     *
+     * @param parameter query parameter
+     * @return query customizer result
+     */
+    {{{ staticQueryNavigationQueryCustomizerName self }}} query({{ staticQueryNavigationParameterTypeFqName self }} parameter);
 
-/**
- * Query instances defined by query customizer.
- *
- * @return query result
- */
-{{{ staticQueryNavigationQueryCustomizerName self }}} query();
+{{/ if }}
+    /**
+     * Query instances defined by query customizer.
+     *
+     * @return query result
+     */
+    {{{ staticQueryNavigationQueryCustomizerName self }}} query();
 
 }
