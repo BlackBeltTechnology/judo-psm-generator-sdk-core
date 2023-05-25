@@ -26,11 +26,14 @@ public enum {{ enumName self }} implements hu.blackbelt.judo.sdk.Enumeration {
     }
 
     public static {{ enumName self }} getByOrdinal(java.lang.Integer ordinal) {
+        if (ordinal == null) {
+            throw new java.lang.IllegalArgumentException("Invalid ordinal: null");
+        }
         return switch (ordinal) {
         {{# each self.members as | member | }}
             case {{ member.ordinal }} -> {{ safeName member.name }};
         {{/each}}
-            default -> throw new java.lang.IllegalArgumentException("Invalid ordinal: " + java.util.Optional.ofNullable(ordinal).map(Object::toString).orElse("null"));
+            default -> throw new java.lang.IllegalArgumentException("Invalid ordinal: " + ordinal);
         };
     }
 
