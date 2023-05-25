@@ -27,22 +27,6 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
         this.parameter = parameter;
     }
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute() {
-        return this.execute(null);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public long count() {
-        return this.count(null);
-    }
-
     {{ else }}
     public {{ staticQueryNavigationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
         this.asmUtils = asmUtils;
@@ -57,13 +41,10 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      * {@inheritDoc}
      */
     @Override
-    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute({{# if self.hasParam }}{{ staticQueryNavigationParameterTypeFqName self }} parameter{{/ if }}) {
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute() {
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
         {{# if self.hasParam }}
-        {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = parameter;
-        if (effectiveParams == null) {
-            effectiveParams = this.parameter;
-        }
+        {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = this.parameter;
         if (effectiveParams == null) {
             effectiveParams = {{ staticQueryNavigationParameterTypeFqName self }}.create();
         }
@@ -94,7 +75,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      * {@inheritDoc}
      */
     @Override
-    public long count({{# if self.hasParam }}{{ staticQueryNavigationParameterTypeFqName self }} parameter{{/ if }}) {
+    public long count() {
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
         return dao.countReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
             .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
