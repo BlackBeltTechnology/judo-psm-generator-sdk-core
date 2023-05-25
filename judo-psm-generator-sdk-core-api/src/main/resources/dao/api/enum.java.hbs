@@ -25,6 +25,15 @@ public enum {{ enumName self }} implements hu.blackbelt.judo.sdk.Enumeration {
         this.__name = __name;
     }
 
+    public static {{ enumName self }} getByOrdinal(java.lang.Integer ordinal) {
+        return switch (ordinal) {
+        {{# each self.members as | member | }}
+            case {{ member.ordinal }} -> {{ safeName member.name }};
+        {{/each}}
+            default -> throw new java.lang.IllegalArgumentException("Invalid ordinal: " + ordinal);
+        };
+    }
+
     @Override
     public String getName() { return __name; }
 

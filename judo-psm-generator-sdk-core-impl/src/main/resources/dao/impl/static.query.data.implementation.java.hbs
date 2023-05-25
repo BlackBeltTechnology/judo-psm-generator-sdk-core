@@ -23,7 +23,7 @@ public class {{ staticQueryDataImplName self }} extends hu.blackbelt.judo.sdk.Ab
                 dao.getStaticData(attribute))
             {{/ if }}
             {{# if self.staticDataType.isEnum }}
-                .map(r -> {{{ primitiveDataTypeDefinition self.staticDataType }}}.values()[r.getAs(java.lang.Integer.class, "{{ self.name }}")])
+                .map(r -> {{{ primitiveDataTypeDefinition self.staticDataType }}}.getByOrdinal(r.getAs(java.lang.Integer.class, "{{ self.name }}")))
             {{ else }}
                 .map(r -> r.getAs({{{ primitiveDataTypeDefinition self.staticDataType }}}.class, "{{ self.name }}"))
             {{/if}}
