@@ -12,18 +12,18 @@ public interface {{ staticQueryNavigationName self }} {
 
 {{# if self.hasParam }}
     /**
-     * Create query customizer instance for query.
+     * Search instance(s) defined by query.
      *
      * @param parameter query parameter
-     * @return query customizer result
+     * @return search result
      */
     {{{ staticQueryNavigationQueryCustomizerName self }}} query({{ staticQueryNavigationParameterTypeFqName self }} parameter);
 
 {{/ if }}
     /**
-     * Query instances defined by query customizer.
+     * Search instance(s) defined by query.
      *
-     * @return query result
+     * @return search result
      */
     {{{ staticQueryNavigationQueryCustomizerName self }}} query();
 
