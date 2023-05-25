@@ -10,14 +10,22 @@ package {{ staticQueryDataPackageName self }};
 
 public interface {{ staticQueryDataName self }} {
 
-/**
- * Run query.
- *
 {{# if self.hasParam }}
+/**
+ * Create query customizer instance for query.
+ *
  * @param parameter query parameter
-{{/ if }}
+ * @return query customizer result
+ */
+{{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ staticQueryDataParameterTypeFqName self }} parameter);
+
+{{ else }}
+/**
+ * Query instances defined by query customizer.
+ *
  * @return query result
  */
-{{{ primitiveDataTypeDefinition self.staticDataType }}} query({{# if self.hasParam }}{{ staticQueryDataParameterTypeFqName self }} parameter{{/ if }});
+{{{ primitiveDataTypeDefinition self.staticDataType }}} execute();
 
+{{/ if }}
 }
