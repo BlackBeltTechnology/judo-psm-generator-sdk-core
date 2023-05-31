@@ -117,6 +117,19 @@ public class JavaApiHelper extends StaticMethodValueResolver {
                 + "Query" + StringUtils.capitalize(safeName(staticNavigation.getName()) + "QueryCustomizer");
     }
 
+    public static String staticQueryNavigationType(StaticNavigation staticNavigation) {
+        if (staticNavigation.isCollection()) {
+            return staticQueryNavigationQueryCustomizerName(staticNavigation);
+        } else {
+            String type = namedElementApiFqName(staticNavigationTargetTransferObjectType(staticNavigation));
+            if (staticNavigation.isRequired()) {
+                return type;
+            } else {
+                return "java.util.Optional<" + type + ">";
+            }
+        }
+    }
+
     public static String namedElementFqName(NamedElement namedElement) {
         return namedElementPackageName(namedElement) + "." + safeName(namedElement.getName());
     }
@@ -129,6 +142,19 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     public static String staticQueryNavigationQueryCustomizerFqName(StaticNavigation staticNavigation) {
         return staticQueryNavigationQueryCustomizerPackageName(staticNavigation)
                 + "." + staticQueryNavigationQueryCustomizerName(staticNavigation);
+    }
+
+    public static String staticQueryNavigationFqType(StaticNavigation staticNavigation) {
+        if (staticNavigation.isCollection()) {
+            return staticQueryNavigationQueryCustomizerFqName(staticNavigation);
+        } else {
+            String type = namedElementApiFqName(staticNavigationTargetTransferObjectType(staticNavigation));
+            if (staticNavigation.isRequired()) {
+                return type;
+            } else {
+                return "java.util.Optional<" + type + ">";
+            }
+        }
     }
 
     public static String queryCustomizerFqName(TransferObjectType transferObjectType) {
