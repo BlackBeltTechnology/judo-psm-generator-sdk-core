@@ -23,7 +23,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.accesspoint.AbstractActorType;
-import hu.blackbelt.judo.meta.psm.data.EntityType;
+import hu.blackbelt.judo.meta.psm.data.*;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.service.*;
 
@@ -198,6 +198,20 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
                         && !isParameterizedRelation(r)
                         && isMapped(r.getTarget()))
                 .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allSettableEmbeddedMappedRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                                 .filter(r -> r.isEmbedded() &&
+                                              !isParameterizedRelation(r) &&
+                                              isMapped(r.getTarget()) &&
+                                              !isDerivedRelation(r) &&
+                                              (!(transferObjectType instanceof MappedTransferObjectType) || checkMappedRelationIsContainment((MappedTransferObjectType) transferObjectType, r)))
+                                 .toList();
+    }
+
+    private static boolean checkMappedRelationIsContainment(MappedTransferObjectType mappedTransferObjectType, TransferObjectRelation relation) {
+        return mappedTransferObjectType.getEntityType().getAllRelations().stream().noneMatch(r -> r instanceof Containment && r.getName().equals(relation.getName()));
     }
 
     public static List<TransferObjectRelation> allParameterizedRelation(TransferObjectType transferObjectType) {
