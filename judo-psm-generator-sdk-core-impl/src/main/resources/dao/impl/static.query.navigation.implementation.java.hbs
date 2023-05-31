@@ -14,14 +14,9 @@ public class {{ staticQueryNavigationImplName self }} extends hu.blackbelt.judo.
     /**
      * {@inheritDoc}
      */
-    public {{{ staticQueryNavigationFqType self }}} query({{ staticQueryNavigationParameterTypeFqName self }} parameter) {
-        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }} (asmUtils, dao, payloadValidator, parameter)
-            {{# unless self.collection }}
-                .execute().stream().findAny()
-                {{# if self.required }}
-                .orElseThrow()
-                {{/if}}
-            {{/unless}}
+    public {{{ staticQueryNavigationFqType self }}} {{# if self.collection }}query{{ else }}execute{{/if}}({{ staticQueryNavigationParameterTypeFqName self }} parameter) {
+        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }}(asmUtils, dao, payloadValidator, parameter)
+            {{# unless self.collection }}.execute().stream().findAny(){{# if self.required }}.orElseThrow(){{/if}}{{/unless}}
         ;
     }
 {{/ if }}
@@ -29,14 +24,9 @@ public class {{ staticQueryNavigationImplName self }} extends hu.blackbelt.judo.
     /**
      * {@inheritDoc}
      */
-    public {{{ staticQueryNavigationFqType self }}} query() {
-        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }} (asmUtils, dao, payloadValidator{{# if self.hasParam }}, null{{/ if }})
-            {{# unless self.collection }}
-                .execute().stream().findAny()
-                {{# if self.required }}
-                .orElseThrow()
-                {{/if}}
-            {{/unless}}
+    public {{{ staticQueryNavigationFqType self }}} {{# if self.collection }}query{{ else }}execute{{/if}}() {
+        return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }}(asmUtils, dao, payloadValidator{{# if self.hasParam }}, null{{/ if }})
+            {{# unless self.collection }}.execute().stream().findAny(){{# if self.required }}.orElseThrow(){{/if}}{{/unless}}
         ;
     }
 }
