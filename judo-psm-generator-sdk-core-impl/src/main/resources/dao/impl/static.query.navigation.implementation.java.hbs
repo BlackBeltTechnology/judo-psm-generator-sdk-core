@@ -14,13 +14,13 @@ public class {{ staticQueryNavigationImplName self }} extends hu.blackbelt.judo.
     /**
      * {@inheritDoc}
      */
-    public {{ staticQueryNavigationQueryCustomizerFqName self }} query({{ staticQueryNavigationParameterTypeFqName self }} parameter) {
+    public {{{ staticQueryNavigationFqType self }}} query({{ staticQueryNavigationParameterTypeFqName self }} parameter) {
         return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }} (asmUtils, dao, payloadValidator, parameter)
-            {{# unless self.isCollection }}
+            {{# unless self.collection }}
                 .execute().stream().findAny()
-                {{# unless self.isRequired }}
+                {{# if self.required }}
                 .orElseThrow()
-                {{/unless}}
+                {{/if}}
             {{/unless}}
         ;
     }
@@ -29,13 +29,13 @@ public class {{ staticQueryNavigationImplName self }} extends hu.blackbelt.judo.
     /**
      * {@inheritDoc}
      */
-    public {{ staticQueryNavigationQueryCustomizerFqName self }} query() {
+    public {{{ staticQueryNavigationFqType self }}} query() {
         return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }} (asmUtils, dao, payloadValidator{{# if self.hasParam }}, null{{/ if }})
-            {{# unless self.isCollection }}
+            {{# unless self.collection }}
                 .execute().stream().findAny()
-                {{# unless self.isRequired }}
+                {{# if self.required }}
                 .orElseThrow()
-                {{/unless}}
+                {{/if}}
             {{/unless}}
         ;
     }
