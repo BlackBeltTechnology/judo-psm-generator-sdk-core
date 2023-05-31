@@ -5,10 +5,4 @@ package {{ staticQueryNavigationPackageName self }};
 public interface {{ staticQueryNavigationQueryCustomizerName self }} extends {{ queryCustomizerFqName self.staticNavigationTargetTransferObjectType }} {
     {{# if isDebugPrint }}// include: dao/api/fragment.querycustomizer.builder.java.hbs{{/ if }}
     {{> dao/api/fragment.querycustomizer.builder.java.hbs queryCustomizerRetTypeName=self.staticQueryNavigationQueryCustomizerName queryCustomizer=self.staticNavigationTargetTransferObjectType }}
-
-    {{# if self.hasParam }}
-    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute({{ staticQueryNavigationParameterTypeFqName self }} parameter);
-
-    public long count({{ staticQueryNavigationParameterTypeFqName self }} parameter);
-    {{/ if }}
 }

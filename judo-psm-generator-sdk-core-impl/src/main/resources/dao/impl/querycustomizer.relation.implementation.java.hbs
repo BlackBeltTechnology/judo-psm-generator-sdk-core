@@ -36,16 +36,13 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      * {@inheritDoc}
      */
     @Override
-    public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute({{# if self.hasParam }}{{ relationParameterTypeFqName self }} parameter{{/ if }}) {
+    public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute() {
         {{# unless self.container.isMapped }}
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get();
         {{/ unless }}
 
         {{# if self.hasParam }}
-        {{ relationParameterTypeFqName self }} effectiveParams = parameter;
-        if (effectiveParams == null) {
-            effectiveParams = this.parameter;
-        }
+        {{ relationParameterTypeFqName self }} effectiveParams = this.parameter;
         if (effectiveParams == null) {
             effectiveParams = {{ relationParameterTypeFqName self }}.create();
         }
@@ -80,16 +77,13 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      * {@inheritDoc}
      */
     @Override
-    public long count({{# if self.hasParam }}{{ relationParameterTypeFqName self }} parameter{{/ if }}) {
+    public long count() {
         {{# unless self.container.isMapped }}
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get();
         {{/ unless }}
 
         {{# if self.hasParam }}
-        {{ relationParameterTypeFqName self }} effectiveParams = parameter;
-        if (effectiveParams == null) {
-            effectiveParams = this.parameter;
-        }
+        {{ relationParameterTypeFqName self }} effectiveParams = this.parameter;
         if (effectiveParams == null) {
             effectiveParams = {{ relationParameterTypeFqName self }}.create();
         }
@@ -106,21 +100,4 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
             .build());
     }
 
-    {{# if self.hasParam }}
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute() {
-      return this.execute(null);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public long count() {
-        return this.count(null);
-    }
-    {{/ if }}
 }
