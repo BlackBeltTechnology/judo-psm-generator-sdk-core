@@ -77,8 +77,28 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
     @Override
     public long count() {
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
+        {{# if self.hasParam }}
+        {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = this.parameter;
+        if (effectiveParams == null) {
+            effectiveParams = {{ staticQueryNavigationParameterTypeFqName self }}.create();
+        }
+        {{/ if }}
+
+        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
+        if (limit != null) {
+            seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+        }
+        if (seekBuilder != null && offset != null) {
+            seekBuilder.offset(offset);
+        }
         return dao.countReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
-            .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
-            .build());
+                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
+                .orderByList(orderByList)
+                .mask(mask)
+                .seek(seekBuilder != null ? seekBuilder.build() : null)
+            {{# if self.hasParam }}
+                .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            {{/ if }}
+                .build());
     }
 }
