@@ -57,18 +57,18 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
         if (seekBuilder != null && offset != null) {
             seekBuilder.offset(offset);
         }
-        return java.util.Collections.unmodifiableList(dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
-                .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
+        return dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
                 .seek(seekBuilder != null ? seekBuilder.build() : null)
-                {{# if self.hasParam }}
+            {{# if self.hasParam }}
                 .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
-                {{/ if }}
+            {{/ if }}
                 .build())
                 .stream()
                 .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ staticQueryNavigationTargetTypeFqName self }}.class, payload))
-                .collect(java.util.stream.Collectors.toList()));
+                .toList();
     }
 
     /**
