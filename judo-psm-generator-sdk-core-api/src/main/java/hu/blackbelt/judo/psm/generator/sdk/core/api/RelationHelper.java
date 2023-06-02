@@ -88,7 +88,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.isEmbedded()) {
+        if (isContainment(transferObjectRelation)) {
             return false;
         }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
@@ -106,7 +106,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.isEmbedded()) {
+        if (isContainment(transferObjectRelation)) {
             return false;
         }
         if (transferObjectRelation.getCardinality().getLower() == 0) {
@@ -124,7 +124,7 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.isEmbedded()) {
+        if (isContainment(transferObjectRelation)) {
             return false;
         }
         return transferObjectRelation.getCardinality().getUpper() == -1 || transferObjectRelation.getCardinality().getUpper() > 1;
@@ -137,10 +137,14 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
-        if (transferObjectRelation.isEmbedded()) {
+        if (isContainment(transferObjectRelation)) {
             return false;
         }
         return transferObjectRelation.getCardinality().getUpper() == -1;
+    }
+
+    public static boolean isContainment(TransferObjectRelation transferObjectRelation) {
+        return transferObjectRelation.getBinding() instanceof Containment;
     }
 
     public static boolean isDerivedRelation(TransferObjectRelation transferObjectRelation) {
