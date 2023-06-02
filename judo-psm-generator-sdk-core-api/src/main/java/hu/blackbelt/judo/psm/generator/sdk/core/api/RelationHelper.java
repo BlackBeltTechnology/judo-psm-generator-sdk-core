@@ -95,7 +95,7 @@ public class RelationHelper extends StaticMethodValueResolver {
             Optional<Relation> opposite = opposite(transferObjectRelation);
             return opposite.isEmpty() || opposite.get().getCardinality().getLower() != 1;
         } else {
-            return false;
+            return transferObjectRelation.getCardinality().getLower() == 1;
         }
     }
 
