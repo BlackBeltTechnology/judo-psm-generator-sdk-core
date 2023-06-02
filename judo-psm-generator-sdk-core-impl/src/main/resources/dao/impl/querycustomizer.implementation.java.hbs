@@ -35,24 +35,37 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
         if (seekBuilder != null && offset != null) {
             seekBuilder.offset(offset);
         }
-        return java.util.Collections.unmodifiableList(dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
-                .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
+        return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
                 .seek(seekBuilder != null ? seekBuilder.build() : null)
                 .build())
                 .stream()
                 .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
-                .collect(java.util.stream.Collectors.toList()));
+                .toList();
     }
 
     /**
      * {@inheritDoc}
      */
     public long count() {
+        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
+        if (limit != null) {
+            seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+        }
+        if (seekBuilder != null && offset != null) {
+            seekBuilder.offset(offset);
+        }
         return dao.count((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
-                    .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
-                    .build());
+                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
+                .orderByList(orderByList)
+                .mask(mask)
+                .seek(seekBuilder != null ? seekBuilder.build() : null)
+            {{# if self.hasParam }}
+                .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            {{/ if }}
+                .build());
     }
 
 }
