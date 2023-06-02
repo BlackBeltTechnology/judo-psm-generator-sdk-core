@@ -35,7 +35,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
         if (seekBuilder != null && offset != null) {
             seekBuilder.offset(offset);
         }
-        return java.util.Collections.unmodifiableList(dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+        return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
