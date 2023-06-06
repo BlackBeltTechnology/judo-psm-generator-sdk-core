@@ -12,8 +12,6 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
     protected java.util.List<java.lang.String> filters = new java.util.ArrayList<>();
     protected java.util.List<hu.blackbelt.judo.dao.api.DAO.OrderBy> orderByList = new java.util.ArrayList<>();
     protected java.util.Map<java.lang.String, java.lang.Object> mask;
-    protected java.lang.Integer limit;
-    protected java.lang.Integer offset;
 
     public {{ queryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
         this.asmUtils = asmUtils;
@@ -24,10 +22,26 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
     {{# if isDebugPrint }}// include: dao/impl/fragment.querycustomizer.builder.implementation.java.hbs{{/ if }}
     {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.queryCustomizerFqName queryCustomizer=self }}
 
+
     /**
      * {@inheritDoc}
      */
     public java.util.List<{{ classFqName self }}> execute() {
+
+        return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
+                .orderByList(orderByList)
+                .mask(mask)
+                .build())
+                .stream()
+                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
+                .toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
         if (limit != null) {
             seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
