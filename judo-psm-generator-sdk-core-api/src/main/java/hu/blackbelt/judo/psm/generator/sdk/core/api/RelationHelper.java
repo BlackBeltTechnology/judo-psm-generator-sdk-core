@@ -70,6 +70,9 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
+        if (!isMapped(transferObjectRelation.getTarget())) {
+            return false;
+        }
         if (transferObjectRelation.getTarget() instanceof MappedTransferObjectType && ((MappedTransferObjectType) transferObjectRelation.getTarget()).isAbstract()) {
             return false;
         }
@@ -86,6 +89,9 @@ public class RelationHelper extends StaticMethodValueResolver {
             return false;
         }
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+            return false;
+        }
+        if (!isMapped(transferObjectRelation.getTarget())) {
             return false;
         }
         if (isContainment(transferObjectRelation)) {
@@ -106,6 +112,9 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
+        if (!isMapped(transferObjectRelation.getTarget())) {
+            return false;
+        }
         if (isContainment(transferObjectRelation)) {
             return false;
         }
@@ -124,6 +133,9 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
             return false;
         }
+        if (!isMapped(transferObjectRelation.getTarget())) {
+            return false;
+        }
         if (isContainment(transferObjectRelation)) {
             return false;
         }
@@ -135,6 +147,9 @@ public class RelationHelper extends StaticMethodValueResolver {
             return false;
         }
         if (!isMapped((TransferObjectType) transferObjectRelation.eContainer())) {
+            return false;
+        }
+        if (!isMapped(transferObjectRelation.getTarget())) {
             return false;
         }
         if (isContainment(transferObjectRelation)) {
