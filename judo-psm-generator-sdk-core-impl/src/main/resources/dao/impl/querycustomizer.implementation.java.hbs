@@ -35,30 +35,27 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
      * {@inheritDoc}
      */
     public java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit) {
-        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
-
-        return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
-                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
-                .orderByList(orderByList)
-                .mask(mask)
-                .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit).build())
-                .build())
-                .stream()
-                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
-                .toList();
+        return execute(limit, null);
     }
 
     /**
      * {@inheritDoc}
      */
     public java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
-        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
+        hu.blackbelt.judo.dao.api.DAO.Seek seek;
+        if(limit != null) {
+            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+            java.util.Optional.ofNullable(offset).ifPresent(seekBuilder::offset);
+            seek = seekBuilder.build();
+        } else {
+            seek = null;
+        }
 
         return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
-                .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit).offset(offset).build())
+                .seek(seek)
                 .build())
                 .stream()
                 .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
