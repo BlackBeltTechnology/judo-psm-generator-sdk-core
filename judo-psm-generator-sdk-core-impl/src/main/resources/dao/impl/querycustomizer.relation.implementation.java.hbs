@@ -37,6 +37,50 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      */
     @Override
     public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute() {
+        return execute(null, null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute(java.lang.Integer limit) {
+        {{# unless self.container.isMapped }}
+        org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get();
+        {{/ unless }}
+         {{# if self.hasParam }}
+        {{ relationParameterTypeFqName self }} effectiveParams = this.parameter;
+        if (effectiveParams == null) {
+            effectiveParams = {{ relationParameterTypeFqName self }}.create();
+        }
+        {{/ if }}
+        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
+
+
+        return java.util.Collections.unmodifiableList(
+            {{# if self.container.isMapped }}
+            dao.searchNavigationResultAt((java.util.UUID) id.getIdentifier(), asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+            {{ else }}
+            dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+            {{/ if }}
+            .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
+            .orderByList(orderByList)
+            .mask(mask)
+            .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit).build())
+            {{# if self.hasParam }}
+            .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            {{/ if }}
+            .build())
+            .stream()
+            .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareTypeDefinition self }}.class, payload))
+            .collect(java.util.stream.Collectors.toList()));
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
         {{# unless self.container.isMapped }}
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get();
         {{/ unless }}
@@ -48,12 +92,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
         }
         {{/ if }}
         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
-        if (limit != null) {
-            seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
-        }
-        if (seekBuilder != null && offset != null) {
-            seekBuilder.offset(offset);
-        }
+
         return java.util.Collections.unmodifiableList(
             {{# if self.container.isMapped }}
             dao.searchNavigationResultAt((java.util.UUID) id.getIdentifier(), asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
@@ -63,7 +102,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
             .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
             .orderByList(orderByList)
             .mask(mask)
-            .seek(seekBuilder != null ? seekBuilder.build() : null)
+            .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit).offset(offset).build())
             {{# if self.hasParam }}
             .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
             {{/ if }}
