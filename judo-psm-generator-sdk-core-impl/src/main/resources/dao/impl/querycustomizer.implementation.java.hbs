@@ -28,14 +28,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
      */
     public java.util.List<{{ classFqName self }}> execute() {
 
-        return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
-                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
-                .orderByList(orderByList)
-                .mask(mask)
-                .build())
-                .stream()
-                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
-                .toList();
+        return execute(null, null);
     }
 
     /**
@@ -43,14 +36,12 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
      */
     public java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit) {
         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
-        if (limit != null) {
-            seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
-        }
+
         return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
-                .seek(seekBuilder != null ? seekBuilder.build() : null)
+                .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit).build())
                 .build())
                 .stream()
                 .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
@@ -62,17 +53,12 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
      */
     public java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
-        if (limit != null) {
-            seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
-        }
-        if (seekBuilder != null && offset != null) {
-            seekBuilder.offset(offset);
-        }
+
         return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
-                .seek(seekBuilder != null ? seekBuilder.build() : null)
+                .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit).offset(offset).build())
                 .build())
                 .stream()
                 .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
