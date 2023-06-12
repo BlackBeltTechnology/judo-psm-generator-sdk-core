@@ -45,18 +45,3 @@
  */
 {{ queryCustomizerRetTypeName }} maskedBy({{ maskClassFqName queryCustomizer }} mask);
 
-/**
- * Limit result set.
- *
- * @param limit maximum number of result data
- * @return query customizer (builder)
- */
-{{ queryCustomizerRetTypeName }} limit(int limit);
-
-/**
- * Offset result set.
- *
- * @param offset of result data
- * @return query customizer (builder)
- */
-{{ queryCustomizerRetTypeName }} offset(int offset);

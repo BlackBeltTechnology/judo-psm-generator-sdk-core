@@ -10,8 +10,6 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
     protected java.util.List<java.lang.String> filters = new java.util.ArrayList<>();
     protected java.util.List<hu.blackbelt.judo.dao.api.DAO.OrderBy> orderByList = new java.util.ArrayList<>();
     protected java.util.Map<java.lang.String, java.lang.Object> mask;
-    protected java.lang.Integer limit;
-    protected java.lang.Integer offset;
 
     {{# if self.hasParam }}
     private {{ staticQueryNavigationParameterTypeFqName self }} parameter = null;
@@ -42,6 +40,64 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      */
     @Override
     public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute() {
+        org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
+        {{# if self.hasParam }}
+        {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = this.parameter;
+        if (effectiveParams == null) {
+            effectiveParams = {{ staticQueryNavigationParameterTypeFqName self }}.create();
+        }
+        {{/ if }}
+
+
+        return dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
+                .orderByList(orderByList)
+                .mask(mask)
+            {{# if self.hasParam }}
+                .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            {{/ if }}
+                .build())
+                .stream()
+                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ staticQueryNavigationTargetTypeFqName self }}.class, payload))
+                .toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute(java.lang.Integer limit) {
+        org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
+        {{# if self.hasParam }}
+        {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = this.parameter;
+        if (effectiveParams == null) {
+            effectiveParams = {{ staticQueryNavigationParameterTypeFqName self }}.create();
+        }
+        {{/ if }}
+         hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
+        if (limit != null) {
+            seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+        }
+
+        return dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+                .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
+                .orderByList(orderByList)
+                .mask(mask)
+                .seek(seekBuilder != null ? seekBuilder.build() : null)
+            {{# if self.hasParam }}
+                .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            {{/ if }}
+                .build())
+                .stream()
+                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ staticQueryNavigationTargetTypeFqName self }}.class, payload))
+                .toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
         {{# if self.hasParam }}
         {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = this.parameter;
