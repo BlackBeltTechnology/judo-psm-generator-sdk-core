@@ -14,6 +14,20 @@ public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomiz
     java.util.List<{{ relationTargetBareTypeDefinition self }}> execute();
 
     /**
+     * Query instances defined by query customizer.
+     *
+     * @return query result
+     */
+    java.util.List<{{ relationTargetBareTypeDefinition self }}> execute(java.lang.Integer limit);
+
+    /**
+     * Query instances defined by query customizer.
+     *
+     * @return query result
+     */
+    java.util.List<{{ relationTargetBareTypeDefinition self }}> execute(java.lang.Integer limit, java.lang.Integer offset);
+
+    /**
      * Count instances defined by query customizer.
      *
      * @return query result
