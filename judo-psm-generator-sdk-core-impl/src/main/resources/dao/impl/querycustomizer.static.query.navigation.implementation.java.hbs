@@ -10,8 +10,6 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
     protected java.util.List<java.lang.String> filters = new java.util.ArrayList<>();
     protected java.util.List<hu.blackbelt.judo.dao.api.DAO.OrderBy> orderByList = new java.util.ArrayList<>();
     protected java.util.Map<java.lang.String, java.lang.Object> mask;
-    protected java.lang.Integer limit;
-    protected java.lang.Integer offset;
 
     {{# if self.hasParam }}
     private {{ staticQueryNavigationParameterTypeFqName self }} parameter = null;
@@ -42,6 +40,22 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      */
     @Override
     public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute() {
+        return execute(null, null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute(java.lang.Integer limit) {
+        return execute(limit, null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
         {{# if self.hasParam }}
         {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = this.parameter;
@@ -50,18 +64,20 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
         }
         {{/ if }}
 
-        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = null;
-        if (limit != null) {
-            seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+        hu.blackbelt.judo.dao.api.DAO.Seek seek;
+        if(limit != null) {
+            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+            java.util.Optional.ofNullable(offset).ifPresent(seekBuilder::offset);
+            seek = seekBuilder.build();
+        } else {
+            seek = null;
         }
-        if (seekBuilder != null && offset != null) {
-            seekBuilder.offset(offset);
-        }
+
         return dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
-                .seek(seekBuilder != null ? seekBuilder.build() : null)
+                .seek(seek)
             {{# if self.hasParam }}
                 .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
             {{/ if }}
