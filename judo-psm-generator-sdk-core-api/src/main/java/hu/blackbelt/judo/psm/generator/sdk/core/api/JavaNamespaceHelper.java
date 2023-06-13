@@ -55,7 +55,7 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
     public static String fqName(final Namespace namespace, String separator, boolean safeName) {
         if (namespace instanceof Model) {
             if (safeName) {
-                return safeName(namespace.getName());
+                return safeName(namespace.getName().toLowerCase());
             } else {
                 return namespace.getName();
             }
@@ -63,14 +63,14 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
             final Optional<Namespace> containerNamespace = PsmUtils.getNamespaceOfPackage((Package) namespace);
             if (containerNamespace.isPresent()) {
                 if (safeName) {
-                    return fqName(containerNamespace.get(), separator, safeName) + separator + safeName(namespace.getName());
+                    return fqName(containerNamespace.get(), separator, safeName) + separator + safeName(namespace.getName().toLowerCase());
                 } else {
                     return fqName(containerNamespace.get(), separator, safeName) + separator + namespace.getName();
                 }
             } else {
                 // relative path is returned
                 if (safeName) {
-                    return separator + safeName(namespace.getName());
+                    return separator + safeName(namespace.getName().toLowerCase());
                 } else {
                     return separator + namespace.getName();
                 }
