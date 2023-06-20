@@ -18,6 +18,7 @@ public interface {{ builderClassName self }} {
     {{ builderClassName self }} with__identifier({{ identifierClassName self }} identifier);
 
 {{# each self.attributes as | attribute | }}
+    {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
     /**
      * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
      *
@@ -26,6 +27,7 @@ public interface {{ builderClassName self }} {
      */
     {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
 
+    {{/ unless }}
 {{/ each }}
 
 {{# each self.allEmbeddedMappedRelation as | relation | }}

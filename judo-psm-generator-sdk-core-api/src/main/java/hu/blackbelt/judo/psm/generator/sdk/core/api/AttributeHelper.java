@@ -25,10 +25,12 @@ import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
+import hu.blackbelt.judo.meta.psm.namespace.Annotation;
 import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.*;
+import org.eclipse.emf.common.util.EList;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.className;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.namedElementApiPackageName;
@@ -105,6 +107,10 @@ public class AttributeHelper extends StaticMethodValueResolver {
                     + fqName(((TransferObjectType) transferAttribute.eContainer()).getNamespace(), PsmUtils.NAMESPACE_SEPARATOR, false)
                     + PsmUtils.NAMESPACE_SEPARATOR + transferAttribute.getName());
         }
+    }
+
+    public static boolean hasAnnotation(EList<Annotation> annotations, String name){
+        return annotations.stream().anyMatch(ann -> name.equals(ann.getName()));
     }
 
 
