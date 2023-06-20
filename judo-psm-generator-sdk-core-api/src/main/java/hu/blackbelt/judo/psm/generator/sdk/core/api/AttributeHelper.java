@@ -109,12 +109,8 @@ public class AttributeHelper extends StaticMethodValueResolver {
         }
     }
 
-    public static boolean hasAnnotation(EList<Annotation> annotations, String name) {
-        if(annotations.stream().anyMatch(ann -> name.equals(ann.getName()))) {
-            return true;
-        }
-
-        return false;
+    public static boolean hasAnnotation(EList<Annotation> annotations, String name){
+        return annotations.stream().anyMatch(ann -> name.equals(ann.getName()));
     }
 
 
