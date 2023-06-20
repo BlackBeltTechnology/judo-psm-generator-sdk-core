@@ -489,6 +489,20 @@
                             <destination>${basedir}/target/generated-sources/psm/sdk-core/FormsTest</destination>
                         </configuration>
                     </execution>
+                    <execution>
+                        <id>execute-psm-test-model-from-artifact-TestTransferObjectConstructor</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/TestTransferObjectConstructor-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-sources/psm/sdk-core/TestTransferObjectConstructor</destination>
+                        </configuration>
+                    </execution>
+
                 </executions>
             </plugin>
 
@@ -547,6 +561,7 @@
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/BinaryTypeTest</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/ParameterizedQueryTest</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/FormsTest</source>
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/TestTransferObjectConstructor</source>
                             </sources>
                         </configuration>
                     </execution>
