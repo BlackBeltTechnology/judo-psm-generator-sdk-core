@@ -109,8 +109,8 @@ public class AttributeHelper extends StaticMethodValueResolver {
         }
     }
 
-    public static boolean hasTransferObjectAttributeWithDefaultValueAnnotation(EList<Annotation> annotations, String name) {
-        if(annotations.stream().filter(ann -> ann.getName().equals(name)).count() > 0) {
+    public static boolean hasAnnotation(EList<Annotation> annotations, String name) {
+        if(annotations.stream().anyMatch(ann -> name.equals(ann.getName()))) {
             return true;
         }
 
