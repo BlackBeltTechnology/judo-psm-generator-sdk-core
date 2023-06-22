@@ -62,7 +62,7 @@ public class JavaEmptyCustomOperationOsgiHelper extends StaticMethodValueResolve
         return emptyCustomOperationOsgiBasePackageName() + namedElementPackageName((NamedElement) transferOperation.eContainer());
     }
     public static String emptyCustomOperationOsgiName(TransferOperation transferObjectType) {
-        return StringUtils.capitalize(safeName(namedElementOriginalName(transferObjectType)) + "CustomImplementation");
+        return safeName(safeNamedElementOriginalNameForClassNames(transferObjectType)) + "CustomImplementation";
     }
 
     public static String emptyCustomOperationOsgiFqName(TransferOperation transferOperation) {
