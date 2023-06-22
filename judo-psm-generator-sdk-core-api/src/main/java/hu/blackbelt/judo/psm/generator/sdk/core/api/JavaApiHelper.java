@@ -69,7 +69,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String namedElementApiFqName(NamedElement namedElement) {
         return apiPackageName() + namedElementPackageName(namedElement) +
-                "." + StringUtils.capitalize(safeName(namedElementOriginalName(namedElement)));
+                "." + safeNamedElementOriginalNameForClassNames(namedElement);
     }
 
     public static String namedElementApiParentPath(NamedElement namedElement) {
@@ -81,7 +81,6 @@ public class JavaApiHelper extends StaticMethodValueResolver {
                 .filter(ObjectTypeHelper::isDao)
                 .collect(Collectors.toList());
     }
-
 
     public static String daoName(TransferObjectType transferObjectType) {
         return StringUtils.capitalize(safeName(transferObjectType.getName() + "Dao"));
@@ -293,7 +292,7 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static String className(TransferObjectType transferObjectType) {
-        String name = namedElementOriginalName(transferObjectType);
+        String name = safeNamedElementOriginalNameForClassNames(transferObjectType);
         Optional<Annotation> parameterObject = transferObjectType.getAnnotations().stream()
                 .filter(a -> a.getName().equals("ParameterObject")).findFirst();
         if (parameterObject.isPresent()) {

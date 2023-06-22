@@ -198,6 +198,21 @@
                     </execution>
 
                     <execution>
+                        <id>execute-psm-test-model-from-artifact-EntityWithSameQueryName</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/EntityWithSameQueryName-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-sources/psm/sdk-core/EntityWithSameQueryNameModel</destination>
+                        </configuration>
+                    </execution>
+
+
+                    <execution>
                         <id>execute-psm-test-model-from-artifact-AssociationRelationships</id>
                         <phase>generate-sources</phase>
                         <goals>

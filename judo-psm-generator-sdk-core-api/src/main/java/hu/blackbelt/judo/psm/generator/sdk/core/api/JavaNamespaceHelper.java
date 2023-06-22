@@ -28,8 +28,11 @@ import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.namespace.Package;
+import org.eclipse.emf.ecore.ENamedElement;
 
+import javax.swing.*;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
 
@@ -94,14 +97,22 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
         return name;
     }
 
+    public static String safeNamedElementOriginalNameWithSeparator(NamedElement namedElement, String separator) {
+        return Arrays.stream(namedElementOriginalName(namedElement).split("::")).map(s -> safeName(s.toLowerCase())).collect(Collectors.joining(separator));
+    }
+
+    public static String safeNamedElementOriginalNameForClassNames(NamedElement namedElement) {
+        return Arrays.stream(namedElementOriginalName(namedElement).split("::")).map(s -> StringUtils.capitalize(safeName(s))).collect(Collectors.joining(""));
+    }
+
     public static String namedElementPackageName(NamedElement namedElement) {
         return fqName((Namespace) namedElement.eContainer(), ".", true).toLowerCase() +
-                '.' + safeName(namedElementOriginalName(namedElement).toLowerCase());
+                '.' + safeNamedElementOriginalNameWithSeparator(namedElement, ".");
     }
 
     public static String namedElementParentPath(NamedElement namedElement) {
         return fqName((Namespace) namedElement.eContainer(), "/", true).toLowerCase() +
-                '/' + safeName(namedElementOriginalName(namedElement).toLowerCase());
+                '/' + safeNamedElementOriginalNameWithSeparator(namedElement, "/");
     }
 
     public static String namedElementLogicalName(NamedElement namedElement) {
