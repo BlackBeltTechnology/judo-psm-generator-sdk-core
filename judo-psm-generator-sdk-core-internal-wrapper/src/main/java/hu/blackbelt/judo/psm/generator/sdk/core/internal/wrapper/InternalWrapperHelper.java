@@ -68,11 +68,11 @@ public class InternalWrapperHelper extends StaticMethodValueResolver {
     }
 
     public static String operationsDispatcherWrapperName(TransferObjectType transferObjectType) {
-        return StringUtils.capitalize(safeName(namedElementOriginalName(transferObjectType)) + "OperationsDispatcherWrapper");
+        return safeName(safeNamedElementOriginalNameForClassNames(transferObjectType)) + "OperationsDispatcherWrapper";
     }
 
     public static String operationsExchangeFunctionsName(TransferOperation transferObjectType) {
-        return StringUtils.capitalize(safeName(namedElementOriginalName(transferObjectType)) + "ExchangeFunctions");
+        return safeName(safeNamedElementOriginalNameForClassNames(transferObjectType)) + "ExchangeFunctions";
     }
 
 
