@@ -18,15 +18,17 @@ public interface {{ builderClassName self }} {
     {{ builderClassName self }} with__identifier({{ identifierClassName self }} identifier);
 
 {{# each self.attributes as | attribute | }}
-    {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
-    /**
-     * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
-     *
-     * @param {{ namedElementVariableName attribute }} of the {@link {{ className self }} } to be set
-     * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
-     */
-    {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
+    {{# unless attribute.isDerivedAttribute }}
+        {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
+        /**
+         * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
+         *
+         * @param {{ namedElementVariableName attribute }} of the {@link {{ className self }} } to be set
+         * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
+         */
+        {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
 
+        {{/ unless }}
     {{/ unless }}
 {{/ each }}
 
