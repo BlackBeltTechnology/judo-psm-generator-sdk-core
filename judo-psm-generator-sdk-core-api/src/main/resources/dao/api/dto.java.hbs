@@ -72,19 +72,24 @@ public interface {{ className self }} {
     {{/ each }}
 
     {{# each self.attributes as | attribute | }}
+
+    {{# unless attribute.isParametrizedAttribute }}
     /**
      * Get the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *
      * @return The {{# if attribute.isOptionalAttribute }} {@link java.util.Optional} of {{/if}}value of {{{ attribute.name }}} attribute
-     */
+    */
     {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}();
+    {{/ unless }}
 
+    {{# unless attribute.isDerivedAttribute }}
     /**
      * Sets the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *
      * @param {{ namedElementVariableName attribute }} The attribute to be set
      */
     void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
+    {{/ unless }}
 
     {{/ each }}
 
