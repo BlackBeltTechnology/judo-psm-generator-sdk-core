@@ -78,7 +78,7 @@ public interface {{ className self }} {
      * Get the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *
      * @return The {{# if attribute.isOptionalAttribute }} {@link java.util.Optional} of {{/if}}value of {{{ attribute.name }}} attribute
-    */
+     */
     {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}();
     {{/ unless }}
 
