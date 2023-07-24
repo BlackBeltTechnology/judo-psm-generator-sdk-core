@@ -324,9 +324,11 @@ public class OperationHelper {
 
     public static String operationAsmFqName(TransferOperation transferOperation) {
         TransferObjectType transferObjectType = (TransferObjectType) transferOperation.eContainer();
-        return fqName((Namespace) transferObjectType.eContainer(), ".", false) + '.'
-                + transferObjectType.getName() + "#" + transferOperation.getName();
-
+        NamedElement namedElement = transferObjectType;
+        if (isEntity(transferObjectType) && isBoundOperation(transferOperation)) {
+            namedElement = getEntity(transferObjectType);
+        }
+        return fqName((Namespace) namedElement.eContainer(), ".", false) + '.' + namedElement.getName() + "#" + transferOperation.getName();
     }
 
 }
