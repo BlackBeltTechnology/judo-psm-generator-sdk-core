@@ -78,6 +78,17 @@ public class AttributeHelper extends StaticMethodValueResolver {
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
+    public static boolean isQueryAttribute(TransferAttribute transferAttribute) {
+        return isParametrizedAttribute(transferAttribute) || hasQueryWithoutParamAnnotation(transferAttribute);
+    }
+
+    public static boolean hasQueryWithoutParamAnnotation(TransferAttribute transferAttribute) {
+        return transferAttribute.getBinding() != null
+                && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
+                && ((PrimitiveAccessor) transferAttribute.getBinding()).getAnnotations()
+                .stream().filter(a -> a.getName().equals("QueryWithoutParameter")).findAny().isPresent();
+    }
+
     public static boolean isDerivedAttribute(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor);
