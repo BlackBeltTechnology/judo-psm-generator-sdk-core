@@ -73,7 +73,7 @@ public interface {{ className self }} {
 
     {{# each self.attributes as | attribute | }}
 
-    {{# unless attribute.isParametrizedAttribute }}
+    {{# unless attribute.isQueryAttribute }}
     /**
      * Get the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *
