@@ -105,6 +105,19 @@ public class ModelHelper extends StaticMethodValueResolver {
                 namedElement.getDocumentation().trim().length() > 0;
     }
 
+    public static String jclImplementation(TransferOperation transferOperation) {
+        return transferOperation.getImplementation().getBody();
+    }
+
+    public static boolean hasJclImplementation(TransferOperation operation) {
+        if (operation == null) {
+            return false;
+        }
+
+        return operation.getImplementation().getBody() != null &&
+                operation.getImplementation().getBody().trim().length() > 0;
+    }
+
     public static List<TransferObjectType> allInitializerTransferObjectType(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferObjectType()
                 .filter(ObjectTypeHelper::isInitializer)
