@@ -10,6 +10,7 @@ package {{ emptyCustomOperationOsgiPackageName self }};
  *  1. Rename this file from {{ emptyCustomOperationOsgiName self }}.java.default to {{ emptyCustomOperationOsgiName self }}.java
  *  2. Implement method
  *  3. To ignore the generation of {{ emptyCustomOperationOsgiName self }}.java.default file, put it to .generator-ignore file
+ *  4. To inject dao, import @org.osgi.service.component.annotations.* package and use @Reference annotation
  */
 @org.osgi.service.component.annotations.Component(immediate = true, service = {{ transferOperationFqName self }}.class)
 public class {{ emptyCustomOperationOsgiName self }} implements {{ transferOperationFqName self }} {
