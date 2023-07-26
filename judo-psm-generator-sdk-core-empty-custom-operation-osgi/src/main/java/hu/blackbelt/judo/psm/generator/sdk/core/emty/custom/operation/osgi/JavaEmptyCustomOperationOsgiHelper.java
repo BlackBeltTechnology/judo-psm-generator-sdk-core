@@ -36,6 +36,16 @@ public class JavaEmptyCustomOperationOsgiHelper extends StaticMethodValueResolve
         return (String) ThreadLocalContextHolder.getVariable("emptyCustomOperationOsgiPrefix");
     }
 
+    //public static String decorateWithAsterisks2(String text) {
+    //    if (text == null) {
+    //        return "";
+    //    }
+    //    System.out.println(text);
+    //    String a = text.replace("\n", "\n * ");
+    //    System.out.println(a);
+    //    return a;
+    //}
+
     public static String emptyCustomOperationOsgiBasePackageName() {
         return (getEmptyCustomOperationOsgiPrefixLocal().equals("") ? "" : getEmptyCustomOperationOsgiPrefixLocal() + ".");
     }
