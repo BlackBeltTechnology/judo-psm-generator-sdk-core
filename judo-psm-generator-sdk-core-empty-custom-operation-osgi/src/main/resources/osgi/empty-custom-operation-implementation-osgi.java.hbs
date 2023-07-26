@@ -7,9 +7,8 @@ package {{ emptyCustomOperationOsgiPackageName self }};
  * {{ self.documentation.decorateWithAsterisks }}
  * {{/ if  }}
  * {{# if (hasJclImplementation self) }}
- * {{ self.jclImplementation.decorateWithAsterisks }}
- * {{/ if  }}
- * alma
+ * {{{ self.jclImplementation.decorateWithAsterisks }}}
+ * {{/ if }}
  * Usage:
  *  1. Rename this file from {{ emptyCustomOperationOsgiName self }}.java.default to {{ emptyCustomOperationOsgiName self }}.java
  *  2. Implement method
