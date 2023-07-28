@@ -73,14 +73,14 @@ public interface {{ className self }} {
 
     {{# each self.attributes as | attribute | }}
 
-    {{# unless attribute.isQueryAttribute }}
+    {{# if attribute.isPrimitiveFieldOrADerived }}
     /**
      * Get the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *
      * @return The {{# if attribute.isOptionalAttribute }} {@link java.util.Optional} of {{/if}}value of {{{ attribute.name }}} attribute
      */
     {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}();
-    {{/ unless }}
+    {{/ if }}
 
     {{# unless attribute.isDerivedAttribute }}
     /**

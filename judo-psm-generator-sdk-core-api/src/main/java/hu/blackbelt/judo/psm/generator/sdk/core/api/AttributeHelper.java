@@ -23,6 +23,8 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
+import hu.blackbelt.judo.meta.psm.data.PrimitiveTypedElement;
+import hu.blackbelt.judo.meta.psm.derived.DataProperty;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.namespace.Annotation;
@@ -30,6 +32,7 @@ import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.*;
+import lombok.Data;
 import org.eclipse.emf.common.util.EList;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.className;
@@ -80,6 +83,22 @@ public class AttributeHelper extends StaticMethodValueResolver {
 
     public static boolean isQueryAttribute(TransferAttribute transferAttribute) {
         return isParametrizedAttribute(transferAttribute) || hasQueryWithoutParamAnnotation(transferAttribute);
+    }
+
+    public static boolean isPrimitiveFieldOrADerived(TransferAttribute transferAttribute) {
+        return isPrimitiveAttribute(transferAttribute) || hasDerivedAnnotation(transferAttribute);
+    }
+
+    public static boolean isPrimitiveAttribute(TransferAttribute transferAttribute) {
+        return transferAttribute.getBinding() != null
+                && (!(transferAttribute.getBinding() instanceof PrimitiveAccessor));
+    }
+
+    public static boolean hasDerivedAnnotation(TransferAttribute transferAttribute) {
+        return transferAttribute.getBinding() != null
+                && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
+                && ((PrimitiveAccessor) transferAttribute.getBinding()).getAnnotations()
+                .stream().filter(a -> a.getName().equals("Derived")).findAny().isPresent();
     }
 
     public static boolean hasQueryWithoutParamAnnotation(TransferAttribute transferAttribute) {
