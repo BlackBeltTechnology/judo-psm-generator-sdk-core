@@ -81,31 +81,23 @@ public class AttributeHelper extends StaticMethodValueResolver {
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
-    public static boolean isQueryAttribute(TransferAttribute transferAttribute) {
-        return isParametrizedAttribute(transferAttribute) || hasQueryWithoutParamAnnotation(transferAttribute);
+    public static boolean isNotPrimitiveFieldOrDerived(TransferAttribute transferAttribute) {
+        return isParametrizedAttribute(transferAttribute) || hasQueryWithoutAnnotation(transferAttribute) || hasDefaultValueAnnotation(transferAttribute);
     }
 
-    public static boolean isPrimitiveFieldOrADerived(TransferAttribute transferAttribute) {
-        return isPrimitiveAttribute(transferAttribute) || hasDerivedAnnotation(transferAttribute);
-    }
 
-    public static boolean isPrimitiveAttribute(TransferAttribute transferAttribute) {
-        return transferAttribute.getBinding() != null
-                && (!(transferAttribute.getBinding() instanceof PrimitiveAccessor));
-    }
-
-    public static boolean hasDerivedAnnotation(TransferAttribute transferAttribute) {
+    public static boolean hasQueryWithoutAnnotation(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getAnnotations()
-                .stream().filter(a -> a.getName().equals("Derived")).findAny().isPresent();
+                .stream().anyMatch(a -> a.getName().equals("QueryWithoutParameter"));
     }
 
-    public static boolean hasQueryWithoutParamAnnotation(TransferAttribute transferAttribute) {
+    public static boolean hasDefaultValueAnnotation(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getAnnotations()
-                .stream().filter(a -> a.getName().equals("QueryWithoutParameter")).findAny().isPresent();
+                .stream().anyMatch(a -> a.getName().equals("DefaultValue"));
     }
 
     public static boolean isDerivedAttribute(TransferAttribute transferAttribute) {
