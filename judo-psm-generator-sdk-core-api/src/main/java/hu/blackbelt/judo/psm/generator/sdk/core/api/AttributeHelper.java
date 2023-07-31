@@ -82,11 +82,11 @@ public class AttributeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isNotPrimitiveFieldOrDerived(TransferAttribute transferAttribute) {
-        return isParametrizedAttribute(transferAttribute) || hasQueryWithoutAnnotation(transferAttribute) || hasDefaultValueAnnotation(transferAttribute);
+        return isParametrizedAttribute(transferAttribute) || hasQueryWithoutParamAnnotation(transferAttribute) || hasDefaultValueAnnotation(transferAttribute);
     }
 
 
-    public static boolean hasQueryWithoutAnnotation(TransferAttribute transferAttribute) {
+    public static boolean hasQueryWithoutParamAnnotation(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getAnnotations()
