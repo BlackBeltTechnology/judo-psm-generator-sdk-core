@@ -180,7 +180,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static List<TransferAttribute> allTransferAttributesForQuery(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream()
-                .filter(a -> isDerivedAttribute(a))
+                .filter(a -> isDerivedAttribute(a) && !hasDefaultValueAnnotation(a))
                 .collect(Collectors.toList());
     }
 

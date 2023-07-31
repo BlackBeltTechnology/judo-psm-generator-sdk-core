@@ -115,7 +115,7 @@ public interface {{ daoName self }} {
 
 {{# each self.allTransferAttributesForQuery as | attribute | }}
     {{# if self.isMapped }}
-    {{# if isDebugPrint }}// include: dao/api/fragment.dao.query.attribute.mapped..java.hbs{{/ if }}
+    {{# if isDebugPrint }}// include: dao/api/fragment.dao.query.attribute.mapped.java.hbs{{/ if }}
     {{> dao/api/fragment.dao.query.attribute.mapped.java.hbs self=self attribute=attribute }}
     {{ else }}
     {{# if isDebugPrint }}// include: dao/api/fragment.dao.query.attribute.unmapped.java.hbs{{/ if }}
