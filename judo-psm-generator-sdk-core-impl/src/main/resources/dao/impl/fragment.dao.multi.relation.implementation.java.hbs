@@ -35,9 +35,51 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firs
     return java.util.Collections.unmodifiableList(result);
 }
 
+/**
+ * {@inheritDoc}
+ */
 public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relation.relationTargetBareTypeDefinition }}} relatedObject) {
     return create{{ relation.name.firstToUpperCase }}(object, java.util.List.of(relatedObject)).get(0);
 }
+{{# if relation.target.transferObjectHasAnyAssociation }}
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relation.relationTargetTypeDefinition }}} relatedObjects, {{{ relationTargetAttachedTypeDefinition relation }}} attachedObjects) {
+    {{{ relationTargetTypeDefinition relation }}} result = new java.util.ArrayList<>();
+    {{# if self.isGeneratePayloadValidator }}
+        int idx = 0;
+    {{/ if}}
+
+    for ({{ relationTargetBareTypeDefinition relation }} element : relatedObjects) {
+        java.util.Map<String, Object> dataMap = new java.util.HashMap<String, Object>(hu.blackbelt.judo.sdk.SdkUtil.asMap(element));
+        dataMap.putAll(hu.blackbelt.judo.sdk.SdkUtil.asMap(attachedObjects.get(idx)));
+        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(dataMap);
+        org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
+        org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
+
+    {{# if self.isGeneratePayloadValidator }}
+        final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
+        validationContext.put("location", "{{ self.name }}" + "[" + idx + "]");
+        validationContext.put("validateForCreateOrUpdate", true);
+        payloadValidator.validatePayload(eReference.getEReferenceType(), payload, validationContext, true);
+        idx++;
+    {{/ if}}
+
+        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.createNavigationInstanceAt((java.util.UUID) object.identifier().getIdentifier(), eReference, payload, null);
+        result.add(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareTypeDefinition relation }}.class, resultPayload));
+    }
+    return java.util.Collections.unmodifiableList(result);
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relation.relationTargetBareTypeDefinition }}} relatedObject, {{ attachedRelationsForCreateFqName relation.target }} attachedObject) {
+    return create{{ relation.name.firstToUpperCase }}(object, java.util.List.of(relatedObject), java.util.List.of(attachedObject)).get(0);
+}
+{{/ if }}
 {{/ if }}
 
 {{# if relation.isRemoveAllowed }}

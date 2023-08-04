@@ -194,6 +194,14 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return namedElementApiFqName(transferObjectRelation.getTarget());
     }
 
+    public static String relationTargetAttachedTypeDefinition(TransferObjectRelation transferObjectRelation) {
+        String relatedType = attachedRelationsForCreateFqName(transferObjectRelation.getTarget());
+        if (transferObjectRelation.isCollection()) {
+            relatedType = "java.util.List<" + relatedType + ">";
+        }
+        return relatedType;
+    }
+
     public static String relationTargetTypeDefinition(TransferObjectRelation transferObjectRelation) {
         String relatedType = relationTargetBareTypeDefinition(transferObjectRelation);
         if (transferObjectRelation.isCollection()) {
