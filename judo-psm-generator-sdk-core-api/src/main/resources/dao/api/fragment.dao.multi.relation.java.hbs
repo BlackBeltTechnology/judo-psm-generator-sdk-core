@@ -24,6 +24,27 @@ long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
 * @return a {@link {{ relationTargetBareTypeDefinition relation }} } instance
 */
 {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
+{{# if relation.target.transferObjectHasAnyAssociation }}
+/**
+* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+*
+* @param object the {@link {{ className self }} } that the new instances will be linked to
+* @param relatedObjects a collection of {@link {{ relationTargetBareTypeDefinition relation }} } instances to create
+* @param attachedObject {@link {{ attachedRelationsForCreateFqName relation.target }} } contains relations to attach with create
+* @return immutable collection of created {@link {{ relationTargetBareTypeDefinition relation }} } instances
+*/
+{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relation.relationTargetTypeDefinition }}} relatedObjects, {{{ relationTargetAttachedTypeDefinition relation }}} attachedObjects);
+
+/**
+* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+*
+* @param object the {@link {{ className self }} } that the new instances will be linked to
+* @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be create
+* @param attachedObject {@link {{ attachedRelationsForCreateFqName relation.target }} } contains relations to attach with create
+* @return a {@link {{ relationTargetBareTypeDefinition relation }} } instance
+*/
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject, {{ attachedRelationsForCreateFqName relation.target }} attachedObject);
+{{/ if }}
 {{/ if }}
 
 {{# if relation.isRemoveAllowed }}
