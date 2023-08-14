@@ -8,7 +8,7 @@ package {{ namedElementApiPackageName self }};
 public class {{ maskClassName self }} extends java.util.TreeMap<java.lang.String, java.lang.Object> {
     private {{ maskClassName self }}() {
     }
-{{# each self.attributes as | attribute | }}
+{{# each self.allStoredAndDerivedAttributes as | attribute | }}
     /**
      * Include attribute '{{ attribute.name }}'.
      *
