@@ -23,16 +23,12 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
-import hu.blackbelt.judo.meta.psm.data.PrimitiveTypedElement;
-import hu.blackbelt.judo.meta.psm.derived.DataProperty;
 import hu.blackbelt.judo.meta.psm.derived.PrimitiveAccessor;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.namespace.Annotation;
-import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
 import hu.blackbelt.judo.meta.psm.service.TransferAttribute;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.type.*;
-import lombok.Data;
 import org.eclipse.emf.common.util.EList;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.className;
@@ -81,23 +77,24 @@ public class AttributeHelper extends StaticMethodValueResolver {
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
-    public static boolean isNotPrimitiveFieldOrDerived(TransferAttribute transferAttribute) {
-        return isParametrizedAttribute(transferAttribute) || hasQueryWithoutParamAnnotation(transferAttribute) || hasDefaultValueAnnotation(transferAttribute);
+    public static boolean isQueryOrDefaultValueAttribute(TransferAttribute transferAttribute) {
+        return isParametrizedAttribute(transferAttribute)
+                || hasQueryWithoutParamAnnotation(transferAttribute)
+                || hasDefaultValueAnnotation(transferAttribute);
     }
 
 
     public static boolean hasQueryWithoutParamAnnotation(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
-                && ((PrimitiveAccessor) transferAttribute.getBinding()).getAnnotations()
-                .stream().anyMatch(a -> a.getName().equals("QueryWithoutParameter"));
+                && hasAnnotation(transferAttribute.getBinding().getAnnotations(), "QueryWithoutParameter");
     }
 
     public static boolean hasDefaultValueAnnotation(TransferAttribute transferAttribute) {
         return transferAttribute.getBinding() != null
                 && (transferAttribute.getBinding() instanceof PrimitiveAccessor)
-                && ((PrimitiveAccessor) transferAttribute.getBinding()).getAnnotations()
-                .stream().anyMatch(a -> a.getName().equals("DefaultValue"));
+                && hasAnnotation(transferAttribute.getBinding().getAnnotations(), "DefaultValue")
+                || hasAnnotation(transferAttribute.getAnnotations(), "TransferObjectAttributeWithDefaultValue");
     }
 
     public static boolean isDerivedAttribute(TransferAttribute transferAttribute) {
