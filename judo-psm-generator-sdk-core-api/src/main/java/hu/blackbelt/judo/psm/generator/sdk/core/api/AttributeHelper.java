@@ -77,7 +77,7 @@ public class AttributeHelper extends StaticMethodValueResolver {
                 && ((PrimitiveAccessor) transferAttribute.getBinding()).getGetterExpression().getParameterType() != null;
     }
 
-    public static boolean isNotPrimitiveFieldOrDerived(TransferAttribute transferAttribute) {
+    public static boolean isQueryOrDefaultValueAttribute(TransferAttribute transferAttribute) {
         return isParametrizedAttribute(transferAttribute)
                 || hasQueryWithoutParamAnnotation(transferAttribute)
                 || hasDefaultValueAnnotation(transferAttribute);

@@ -72,7 +72,7 @@ public interface {{ className self }} {
     {{/ each }}
 
     {{# each self.attributes as | attribute | }}
-    {{# unless attribute.isNotPrimitiveFieldOrDerived }}
+    {{# unless attribute.isQueryOrDefaultValueAttribute }}
     /**
      * Get the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      *

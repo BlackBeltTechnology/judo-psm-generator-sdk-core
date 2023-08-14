@@ -6,7 +6,7 @@ package {{ namedElementApiPackageName self }};
  * Attributes of {{ className self }}
  */
 public enum {{ attributeClassName self }} implements hu.blackbelt.judo.sdk.NamedElement {
-    {{# each self.allFieldAndDerivedAttributes as | attribute | }}
+    {{# each self.allStoredAndDerivedAttributes as | attribute | }}
     {{ attribute.name.camelCaseToSnakeCase }}("{{ attribute.name }}"){{#unless @last}}, {{/unless}}
     {{/ each }};
 

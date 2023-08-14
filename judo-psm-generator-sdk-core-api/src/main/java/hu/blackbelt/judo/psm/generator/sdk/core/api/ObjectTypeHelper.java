@@ -172,9 +172,9 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
     }
 
-    public static List<TransferAttribute> allFieldAndDerivedAttributes(TransferObjectType transferObjectType) {
+    public static List<TransferAttribute> allStoredAndDerivedAttributes(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream()
-                .filter(a -> !isNotPrimitiveFieldOrDerived(a))
+                .filter(a -> !isQueryOrDefaultValueAttribute(a))
                 .toList();
     }
 
