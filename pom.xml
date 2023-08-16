@@ -40,12 +40,12 @@
         <log4j.configuration>log4j.properties</log4j.configuration>
         <surefire-version>3.0.0-M5</surefire-version>
 
-        <judo-meta-psm-version>1.3.0.20230815_122235_b05699fe_develop</judo-meta-psm-version>
-        <judo-generator-commons-version>1.0.0.20230815_121947_7a77aa91_develop</judo-generator-commons-version>
-        <structured-map-proxy-version>2.0.0.20230330_221859_8a965acd_develop</structured-map-proxy-version>
-        <judo-dao-api-version>1.0.4.20230309_120321_78415dc0_develop</judo-dao-api-version>
-        <judo-sdk-common-version>1.0.4.20230815_122804_d3527933_develop</judo-sdk-common-version>
-        <judo-dispatcher-api-version>1.0.2</judo-dispatcher-api-version>
+        <judo-meta-psm-version>1.3.0.20230816_013705_a7a58102_develop</judo-meta-psm-version>
+        <judo-generator-commons-version>1.0.0.20230816_013353_f3819d15_develop</judo-generator-commons-version>
+        <structured-map-proxy-version>2.0.0.20230816_005017_130723fc_develop</structured-map-proxy-version>
+        <judo-dao-api-version>1.0.4.20230816_005552_d52abedd_develop</judo-dao-api-version>
+        <judo-sdk-common-version>1.0.4.20230816_013918_98d4d929_develop</judo-sdk-common-version>
+        <judo-dispatcher-api-version>1.0.3.20230816_005635_543fe3d7_develop</judo-dispatcher-api-version>
 
         <!-- Code Quality-->
         <sonar-maven-plugin-version>3.9.1.2184</sonar-maven-plugin-version>
