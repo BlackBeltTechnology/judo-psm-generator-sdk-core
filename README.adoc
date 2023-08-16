@@ -19,7 +19,7 @@ It can be used as:
 
     <properties>
         <revision>1.0.0-SNAPSHOT</revision>
-        <maven>3.8.3</maven>
+        <maven>3.9.4</maven>
 
         <judo-psm-archetype-version>1.0.0</judo-psm-archetype-version>
         <judo-psm-generator-sdk-core>1.0.0</judo-psm-generator-sdk-core>
