@@ -149,3 +149,16 @@ public void unset{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName s
     dao.unsetReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}"), (java.util.UUID) object.identifier().getIdentifier());
 }
 {{/if}}
+
+{{# if relation.rangeExpression }}
+/**
+ * {@inheritDoc}
+ */
+java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRange{{ relation.name.firstToUpperCase }}({{ className self }} object) {
+    hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(object));
+    org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
+    org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
+    Collection<hu.blackbelt.judo.dao.api.Payload> resultPayload = dao.getRangeOf(eReference, payload, null);
+    return resultPayload.stream().map(i -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, i)).toList();
+}
+{{/ if }}
