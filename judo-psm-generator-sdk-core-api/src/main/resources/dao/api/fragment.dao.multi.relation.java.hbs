@@ -83,3 +83,13 @@ void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ re
 void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
 {{/ if }}
 
+{{# if relation.rangeExpression }}
+/**
+ * Adds {@link {{ relationTargetBareTypeDefinition relation }} } instances to the '{{ relation.name }}' collection of a(n) {@link {{ className self }} } instance.
+ *
+ * @param object the {@link {{ className self }} } that has a one {@link {{ relationTargetBareTypeDefinition relation }} } instance
+ * @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be added
+ */
+java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRange{{ relation.name.firstToUpperCase }}({{ className self }} object);
+
+{{/ if }}
