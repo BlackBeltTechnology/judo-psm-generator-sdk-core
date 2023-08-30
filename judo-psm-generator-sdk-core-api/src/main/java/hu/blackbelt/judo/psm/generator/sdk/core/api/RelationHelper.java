@@ -203,4 +203,13 @@ public class RelationHelper extends StaticMethodValueResolver {
     }
 
 
+
+    public static boolean relationHasRange(TransferObjectRelation transferObjectRelation) {
+        return transferObjectRelation.getRange() != null
+                && (transferObjectRelation.getRange() instanceof ReferenceAccessor)
+                && transferObjectRelation.getRange().getGetterExpression().getExpression() != null
+                && !transferObjectRelation.getRange().getGetterExpression().getExpression().equals("");
+    }
+
+
 }

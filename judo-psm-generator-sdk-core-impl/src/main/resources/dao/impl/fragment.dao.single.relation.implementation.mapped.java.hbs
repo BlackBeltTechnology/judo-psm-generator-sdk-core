@@ -154,7 +154,7 @@ public void unset{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName s
 /**
  * {@inheritDoc}
  */
-public java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRange{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+public java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(object));
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");

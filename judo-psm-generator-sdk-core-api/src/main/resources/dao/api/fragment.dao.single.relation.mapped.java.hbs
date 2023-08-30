@@ -101,7 +101,7 @@ void unset{{ relation.name.firstToUpperCase }}({{ className self }} object);
  * @param object the {@link {{ className self }} } that has a one {@link {{ relationTargetBareTypeDefinition relation }} } instance
  * @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be added
  */
-java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRange{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object);
+java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object);
 
 {{/ if }}
 
