@@ -248,4 +248,12 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return allAssociations(transferObjectType).size() > 0;
     }
 
+    public static boolean relationHasRange(TransferObjectRelation transferObjectRelation) {
+        if(transferObjectRelation.getRange() != null) {
+            return true;
+        }
+
+        return false;
+    }
+
 }
