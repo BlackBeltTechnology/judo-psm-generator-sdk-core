@@ -85,10 +85,10 @@ void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ re
 
 {{# if relation.relationHasRange }}
 /**
- * Adds {@link {{ relationTargetBareTypeDefinition relation }} } instances to the '{{ relation.name }}' collection of a(n) {@link {{ className self }} } instance.
+ * Queries the range of the '{{ relation.name }}' relation of a(n) {@link {{ className self }} } instance
  *
  * @param object the {@link {{ className self }} } that has a one {@link {{ relationTargetBareTypeDefinition relation }} } instance
- * @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be added
+ * @return a list of {@link {{{ relationTargetBareTypeDefinition relation }}} } instances
  */
 java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object);
 
