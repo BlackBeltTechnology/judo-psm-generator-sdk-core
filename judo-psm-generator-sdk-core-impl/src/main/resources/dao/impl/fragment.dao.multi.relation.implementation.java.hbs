@@ -122,7 +122,7 @@ public java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRang
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(object));
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
-    java.util.Collection<hu.blackbelt.judo.dao.api.Payload> resultPayload = dao.getRangeOf(eReference, payload, null);
+    java.util.Collection<hu.blackbelt.judo.dao.api.Payload> resultPayload = dao.getRangeOf(eReference, payload, null, false);
     return resultPayload.stream().map(i -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, i)).toList();
 }
 {{/ if }}
