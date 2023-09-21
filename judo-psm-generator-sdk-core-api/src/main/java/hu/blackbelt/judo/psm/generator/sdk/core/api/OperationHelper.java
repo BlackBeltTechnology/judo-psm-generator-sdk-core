@@ -154,7 +154,7 @@ public class OperationHelper {
         String exchangeVariable;
         if (opHasReturn) {
             exchangeVariable = "        {ReturnType} result = ";
-            exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.map(\"{ReturnName}\", asMap(result));";
+            exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.map(\"{ReturnName}\", result != null ? asMap(result) : hu.blackbelt.judo.dao.api.Payload.empty());";
         } else {
             exchangeVariable = "";
             exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.empty();";
