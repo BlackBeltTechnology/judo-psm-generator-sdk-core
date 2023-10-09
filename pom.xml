@@ -395,7 +395,7 @@
                         <Include-Resource>
                             target/classes
                         </Include-Resource>
-                        <Export-Package>hu.blackbelt.judo.psm.sdk.generator</Export-Package>
+                        <Export-Package>hu.blackbelt.judo.psm.generator.sdk.core</Export-Package>
                     </instructions>
                 </configuration>
             </plugin>
