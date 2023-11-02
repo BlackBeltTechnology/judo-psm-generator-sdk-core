@@ -42,14 +42,6 @@ public interface {{ builderClassName self }} {
      */
         {{# if relation.collection }}
     {{ builderClassName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
-
-    /**
-    * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
-    *
-    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to add to
-    * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
-    */
-    {{ builderClassName self }} addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}}... {{ namedElementVariableName relation }});
         {{ else }}
     {{ builderClassName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
         {{/ if }}
