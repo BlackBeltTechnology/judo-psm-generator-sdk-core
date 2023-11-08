@@ -92,6 +92,23 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         }
     }
 
+     /**
+      * {@inheritDoc}
+      */
+    public java.util.List<{{ namedElementApiFqName self }}> findAllById(java.lang.Iterable<java.util.UUID> ids) {
+        java.util.Collection<java.util.UUID> identifiers = new java.util.ArrayList<>();
+        ids.forEach(identifiers::add);
+
+        if (identifiers.size() == 0) {
+            return java.util.Collections.EMPTY_LIST;
+        }
+
+        return dao.getByIdentifiers(getEClass(FQ_NAME), identifiers)
+        .stream()
+        .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload))
+        .collect(java.util.stream.Collectors.toList());
+    }
+
     /**
      * {@inheritDoc}
      */
