@@ -72,8 +72,8 @@ public interface {{ daoName self }} {
     /**
      * Get a collection of instances of a(n) {@link {{ className self }} } by the given identifiers.
      *
-     * @param id the identifier of a(n) {@link {{ className self }} } instance
-     * @return optional value of {@link {{ className self }} }
+     * @param A collection of UUIDs that implements the Iterable interface
+     * @return A list of {@link {{ className self }} } instances
      */
     java.util.List<{{ className self }}> findAllById(java.lang.Iterable<java.util.UUID> ids);
 
