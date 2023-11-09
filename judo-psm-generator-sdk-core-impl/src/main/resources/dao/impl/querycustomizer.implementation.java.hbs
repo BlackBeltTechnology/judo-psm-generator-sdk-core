@@ -26,22 +26,22 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
     /**
      * {@inheritDoc}
      */
-    public java.util.List<{{ classFqName self }}> execute() {
+    public java.util.List<{{ classFqName self }}> selectList() {
 
-        return execute(null, null);
+        return selectList(null, null);
     }
 
     /**
      * {@inheritDoc}
      */
-    public java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit) {
-        return execute(limit, null);
+    public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit) {
+        return selectList(limit, null);
     }
 
     /**
      * {@inheritDoc}
      */
-    public java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
+    public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, java.lang.Integer offset) {
         hu.blackbelt.judo.dao.api.DAO.Seek seek;
         if(limit != null) {
             hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
@@ -60,6 +60,32 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
                 .stream()
                 .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
                 .toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.Optional<{{ classFqName self }}> selectOne() {
+
+        return selectOne(null, null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.Optional<{{ classFqName self }}> selectOne(java.lang.Integer limit) {
+        return selectOne(limit, null);
+    }
+
+    /**
+    * {@inheritDoc}
+    */
+    public java.util.Optional<{{ classFqName self }}> selectOne(java.lang.Integer limit, java.lang.Integer offset) {
+        java.util.List<{{ classFqName self }}> result = selectList(limit, offset);
+        if (result.isEmpty()) {
+            return java.util.Optional.empty();
+        }
+        return java.util.Optional.of(result.get(0));
     }
 
     /**

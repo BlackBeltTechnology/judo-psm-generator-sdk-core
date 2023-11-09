@@ -36,23 +36,23 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      * {@inheritDoc}
      */
     @Override
-    public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute() {
-        return execute(null, null);
+    public java.util.List<{{ relationTargetBareTypeDefinition self }}> selectList() {
+        return selectList(null, null);
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute(java.lang.Integer limit) {
-        return execute(limit, null);
+    public java.util.List<{{ relationTargetBareTypeDefinition self }}> selectList(java.lang.Integer limit) {
+        return selectList(limit, null);
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public java.util.List<{{ relationTargetBareTypeDefinition self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
+    public java.util.List<{{ relationTargetBareTypeDefinition self }}> selectList(java.lang.Integer limit, java.lang.Integer offset) {
         {{# unless self.container.isMapped }}
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get();
         {{/ unless }}
@@ -89,6 +89,32 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
             .stream()
             .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareTypeDefinition self }}.class, payload))
             .collect(java.util.stream.Collectors.toList()));
+    }
+
+    /**
+    * {@inheritDoc}
+    */
+    public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> selectOne() {
+
+    return selectOne(null, null);
+    }
+
+    /**
+    * {@inheritDoc}
+    */
+    public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> selectOne(java.lang.Integer limit) {
+    return selectOne(limit, null);
+    }
+
+    /**
+    * {@inheritDoc}
+    */
+    public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> selectOne(java.lang.Integer limit, java.lang.Integer offset) {
+    java.util.List<{{ relationTargetBareTypeDefinition self }}> result = selectList(limit, offset);
+    if (result.isEmpty()) {
+    return java.util.Optional.empty();
+    }
+    return java.util.Optional.of(result.get(0));
     }
 
     /**

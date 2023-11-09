@@ -14,21 +14,42 @@ public interface {{ queryCustomizerName self }} {
      *
      * @return search result
      */
-    java.util.List<{{ classFqName self }}> execute();
+    java.util.List<{{ classFqName self }}> selectList();
 
     /**
      * Search instances defined by query customizer.
      *
      * @return search result
      */
-    java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit);
+    java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit);
 
     /**
      * Search instances defined by query customizer.
      *
      * @return search result
      */
-    java.util.List<{{ classFqName self }}> execute(java.lang.Integer limit, java.lang.Integer offset);
+    java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, java.lang.Integer offset);
+
+    /**
+     * Search instances defined by query customizer.
+     *
+     * @return with the search result first element
+     */
+    java.util.Optional<{{ classFqName self }}> selectOne();
+
+    /**
+     * Search instances defined by query customizer.
+     *
+     * @return with the search result first element
+     */
+    java.util.Optional<{{ classFqName self }}> selectOne(java.lang.Integer limit);
+
+    /**
+     * Search instances defined by query customizer.
+     *
+     * @return with the search result first element
+     */
+    java.util.Optional<{{ classFqName self }}> selectOne(java.lang.Integer limit, java.lang.Integer offset);
 
     /**
      * Count instances defined by query customizer.
