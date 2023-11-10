@@ -91,22 +91,14 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      * {@inheritDoc}
      */
     public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> selectOne() {
-
-        return selectOne(null, null);
+        return selectOne(null);
     }
 
     /**
      * {@inheritDoc}
      */
-    public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> selectOne(java.lang.Integer limit) {
-        return selectOne(limit, null);
-    }
-
-    /**
-    * {@inheritDoc}
-    */
-    public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> selectOne(java.lang.Integer limit, java.lang.Integer offset) {
-        java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> result = selectList(limit, offset);
+    public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> selectOne(java.lang.Integer offset) {
+        java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> result = selectList(1, offset);
         if (result.isEmpty()) {
             return java.util.Optional.empty();
         }

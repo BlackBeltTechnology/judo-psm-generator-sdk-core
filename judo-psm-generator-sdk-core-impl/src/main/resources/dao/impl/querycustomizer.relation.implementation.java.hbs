@@ -95,26 +95,18 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
     * {@inheritDoc}
     */
     public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> selectOne() {
-
-    return selectOne(null, null);
+        return selectOne(null);
     }
 
     /**
     * {@inheritDoc}
     */
-    public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> selectOne(java.lang.Integer limit) {
-    return selectOne(limit, null);
-    }
-
-    /**
-    * {@inheritDoc}
-    */
-    public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> selectOne(java.lang.Integer limit, java.lang.Integer offset) {
-    java.util.List<{{ relationTargetBareTypeDefinition self }}> result = selectList(limit, offset);
-    if (result.isEmpty()) {
-    return java.util.Optional.empty();
-    }
-    return java.util.Optional.of(result.get(0));
+    public java.util.Optional<{{ relationTargetBareTypeDefinition self }}> selectOne(java.lang.Integer offset) {
+        java.util.List<{{ relationTargetBareTypeDefinition self }}> result = selectList(1, offset);
+        if (result.isEmpty()) {
+            return java.util.Optional.empty();
+        }
+        return java.util.Optional.of(result.get(0));
     }
 
     /**
