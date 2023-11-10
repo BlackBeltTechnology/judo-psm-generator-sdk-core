@@ -30,14 +30,14 @@ public interface {{ relationQueryCustomizerName self }} extends {{ queryCustomiz
     /**
      * Search instances defined by query customizer.
      *
-     * @return with the search result first element
+     * @return query result
      */
     java.util.Optional<{{ relationTargetBareTypeDefinition self  }}> selectOne();
 
     /**
      * Search instances defined by query customizer.
      *
-     * @return with the search result first element
+     * @return query result
      */
     java.util.Optional<{{ relationTargetBareTypeDefinition self  }}> selectOne(java.lang.Integer offset);
 
