@@ -17,7 +17,7 @@ public interface {{ staticQueryDataName self }} {
      * @param parameter query parameter
      * @return query customizer result
      */
-    {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{ staticQueryDataParameterTypeFqName self }} parameter);
+    {{{ primitiveDataTypeDefinition self.staticDataType }}} selectValue({{ staticQueryDataParameterTypeFqName self }} parameter);
 
 {{ else }}
     /**
@@ -25,7 +25,7 @@ public interface {{ staticQueryDataName self }} {
      *
      * @return query result
      */
-    {{{ primitiveDataTypeDefinition self.staticDataType }}} execute();
+    {{{ primitiveDataTypeDefinition self.staticDataType }}} selectValue();
 
 {{/ if }}
 }
