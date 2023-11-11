@@ -14,7 +14,7 @@ public class {{ staticQueryDataImplName self }} extends hu.blackbelt.judo.sdk.Ab
      * {@inheritDoc}
      */
     @Override
-    public {{{ primitiveDataTypeDefinition self.staticDataType }}} execute({{# if self.hasParam }}{{ staticQueryDataParameterTypeFqName self }} parameter{{/ if }}) {
+    public {{{ primitiveDataTypeDefinition self.staticDataType }}} selectValue({{# if self.hasParam }}{{ staticQueryDataParameterTypeFqName self }} parameter{{/ if }}) {
         org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName self }}#{{ self.name }}").get();
         return java.util.Optional.ofNullable(
             {{# if self.hasParam }}
