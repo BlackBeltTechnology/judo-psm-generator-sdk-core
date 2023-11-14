@@ -202,6 +202,18 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return relatedType;
     }
 
+    public static String relationTargetForCreateTypeDefinition(TransferObjectRelation transferObjectRelation) {
+        String relatedType = forCreateFqName(transferObjectRelation.getTarget());
+        if (transferObjectRelation.isCollection()) {
+            relatedType = "java.util.List<" + relatedType + ">";
+        }
+        return relatedType;
+    }
+
+    public static String relationTargetForCreateBareTypeDefinition(TransferObjectRelation transferObjectRelation) {
+        return forCreateFqName(transferObjectRelation.getTarget());
+    }
+
     public static String relationTargetTypeDefinition(TransferObjectRelation transferObjectRelation) {
         String relatedType = relationTargetBareTypeDefinition(transferObjectRelation);
         if (transferObjectRelation.isCollection()) {
@@ -464,6 +476,22 @@ public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String attachedRelationsForCreateBuilderFqName(TransferObjectType transferObjectType) {
         return classFqName(transferObjectType) + "AttachedRelationsForCreateBuilder";
+    }
+
+    public static String forCreateName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "ForCreate";
+    }
+
+    public static String forCreateFqName(TransferObjectType transferObjectType) {
+        return classFqName(transferObjectType) + "ForCreate";
+    }
+
+    public static String builderForCreateName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "ForCreateBuilder";
+    }
+
+    public static String dtoForCreateBuilderFqName(TransferObjectType transferObjectType) {
+        return classFqName(transferObjectType) + "ForCreateBuilder";
     }
 
 }
