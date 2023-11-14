@@ -16,21 +16,11 @@ public interface {{ daoName self }} {
     /**
      * Creates a new instance of a(n) {@link {{ className self }} }.
      *
-     * @param data   {@link {{ className self }} } instance to create
+     * @param data   {@link {{ forCreateName self }} } instance to create
      * @return {@link {{ className self }} } The created instance
      */
-    {{ className self }} create({{ className self }} data);
+    {{ className self }} create({{ forCreateName self }} data);
 
-    {{# if self.transferObjectHasAnyAssociation }}
-    /**
-    * Creates a new instance of a(n) {@link {{ className self }} }.
-    *
-    * @param data        {@link {{ className self }} } instance to create
-    * @param attachedRelations   {@link {{ attachedRelationsForCreateName self }} } contains relations to attach with create
-    * @return {@link {{ className self }} } The created instance
-    */
-    {{ className self }} create({{ className self }} data, {{ attachedRelationsForCreateName self }} attachedRelations);
-    {{/ if}}
     {{/ unless }}
 
     /**
