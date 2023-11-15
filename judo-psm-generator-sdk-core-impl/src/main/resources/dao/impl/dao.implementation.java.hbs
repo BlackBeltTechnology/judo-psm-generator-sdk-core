@@ -96,7 +96,11 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
       * {@inheritDoc}
       */
     public boolean existsById(java.util.UUID id) {
-        return dao.existsById(getEClass(FQ_NAME), id);
+        if (id != null) {
+            return dao.existsById(getEClass(FQ_NAME), id);
+        }
+
+        return false;
     }
 
      /**
