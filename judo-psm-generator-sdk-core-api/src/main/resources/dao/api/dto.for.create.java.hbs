@@ -23,7 +23,7 @@ public interface {{ forCreateName self }} {
     /**
      * Creates a builder for {@link {{ forCreateName self }} }.
      *
-     * @return A new {@link {{ builderClassName self }} }
+     * @return A new {@link {{ builderForCreateName self }} }
      */
     static {{ builderForCreateName self }} builder() {
         return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderForCreateName self }}.class, {{ forCreateName self }}.class)
@@ -86,7 +86,7 @@ public interface {{ forCreateName self }} {
     {{# each self.allSingleAssociations as | relation | }}
     {{# unless relation.isDerivedRelation }}
     /**
-     * Sets the {{{ relation.name }}} of a(n) {@link {{ attachedRelationsForCreateName self }} } instance.
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
@@ -97,7 +97,7 @@ public interface {{ forCreateName self }} {
     {{# each self.allMultiAssociations as | relation | }}
     {{# unless relation.isDerivedRelation }}
     /**
-     * Sets the {{{ relation.name }}} of a(n) {@link {{ attachedRelationsForCreateName self }} } instance.
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */

@@ -194,14 +194,6 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return namedElementApiFqName(transferObjectRelation.getTarget());
     }
 
-    public static String relationTargetAttachedTypeDefinition(TransferObjectRelation transferObjectRelation) {
-        String relatedType = attachedRelationsForCreateFqName(transferObjectRelation.getTarget());
-        if (transferObjectRelation.isCollection()) {
-            relatedType = "java.util.List<" + relatedType + ">";
-        }
-        return relatedType;
-    }
-
     public static String relationTargetForCreateTypeDefinition(TransferObjectRelation transferObjectRelation) {
         String relatedType = forCreateFqName(transferObjectRelation.getTarget());
         if (transferObjectRelation.isCollection()) {
@@ -462,22 +454,6 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return classFqName(transferObjectType) + "Initializer";
     }
 
-    public static String attachedRelationsForCreateName(TransferObjectType transferObjectType) {
-        return className(transferObjectType) + "AttachedRelationsForCreate";
-    }
-
-    public static String attachedRelationsForCreateFqName(TransferObjectType transferObjectType) {
-        return classFqName(transferObjectType) + "AttachedRelationsForCreate";
-    }
-
-    public static String attachedRelationsForCreateBuilderName(TransferObjectType transferObjectType) {
-        return className(transferObjectType) + "AttachedRelationsForCreateBuilder";
-    }
-
-    public static String attachedRelationsForCreateBuilderFqName(TransferObjectType transferObjectType) {
-        return classFqName(transferObjectType) + "AttachedRelationsForCreateBuilder";
-    }
-
     public static String forCreateName(TransferObjectType transferObjectType) {
         return className(transferObjectType) + "ForCreate";
     }
@@ -488,10 +464,6 @@ public class JavaApiHelper extends StaticMethodValueResolver {
 
     public static String builderForCreateName(TransferObjectType transferObjectType) {
         return className(transferObjectType) + "ForCreateBuilder";
-    }
-
-    public static String dtoForCreateBuilderFqName(TransferObjectType transferObjectType) {
-        return classFqName(transferObjectType) + "ForCreateBuilder";
     }
 
 }

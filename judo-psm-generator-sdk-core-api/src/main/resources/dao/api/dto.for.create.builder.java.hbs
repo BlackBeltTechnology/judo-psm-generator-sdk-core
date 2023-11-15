@@ -22,8 +22,8 @@ public interface {{ builderForCreateName self }} {
     /**
      * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderForCreateName self }} } instance and the returns the updated builder instance.
      *
-     * @param {{ namedElementVariableName attribute }} of the {@link {{ className self }} } to be set
-     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ className self }} } object type
+     * @param {{ namedElementVariableName attribute }} of the {@link {{ forCreateName self }} } to be set
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
     {{ builderForCreateName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
     {{/ unless }}
@@ -33,10 +33,10 @@ public interface {{ builderForCreateName self }} {
 {{# each self.allEmbeddedMappedRelation as | relation | }}
     {{# unless relation.isDerivedRelation }}
     /**
-     * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
-     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
-     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ className self }} } object type
+     * @param {{ namedElementVariableNameForCreate relation }} The relation {{{ relation.name }}} to be set
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
     {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
     {{/ unless }}
@@ -45,10 +45,10 @@ public interface {{ builderForCreateName self }} {
 {{# each self.allSingleAssociations as | relation | }}
     {{# unless relation.isDerivedRelation }}
     /**
-     * Sets the {{{ relation.name }}} of a(n) {@link {{ attachedRelationsForCreateName self }} } instance.
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ className relation.target }} } instance.
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
-     * @return {@link {{ attachedRelationsForCreateBuilderName self }} } The builder for {@link {{ attachedRelationsForCreateName self }} } object type
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
     {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
 
@@ -57,19 +57,19 @@ public interface {{ builderForCreateName self }} {
 {{# each self.allMultiAssociations as | relation | }}
     {{# unless relation.isDerivedRelation }}
     /**
-     * Sets the {{{ relation.name }}} of a(n) {@link {{ attachedRelationsForCreateName self }} } instance.
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
-     * @return {@link {{ attachedRelationsForCreateBuilderName self }} } The builder for {@link {{ attachedRelationsForCreateName self }} } object type
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
     {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
 
     {{/ unless }}
 {{/ each }}
     /**
-     * Creates a(n) {@link {{ builderForCreateName self }} } instance based on the {@link {{ builderForCreateName self }} } instance.
+     * Creates a(n) {@link {{ forCreateName self }} } instance based on the {@link {{ builderForCreateName self }} } instance.
      *
-     * @return {@link {{ builderForCreateName self }} } instance.
+     * @return {@link {{ forCreateName self }} } instance.
      */
     {{ forCreateName self }} build();
 
