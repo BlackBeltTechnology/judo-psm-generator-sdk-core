@@ -45,13 +45,31 @@ public interface {{ forCreateName self }} {
                 .newInstance();
     }
 
+    /**
+     * Creates a builder from a(n) {@link {{ className self }} } instance.
+     *
+     * @param instance the {@link {{ className self }} } instance from which the builder is created
+     * @return A crated {@link {{ builderForCreateName self }} }
+     */
+    static {{ builderForCreateName self }} builderFrom({{ className self }} instance) {
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderForCreateName self }}.class, instance.adaptTo({{forCreateName self}}.class))
+                .withEnumMappingMethod("getOrdinal")
+                .withBuilderMethodPrefix("with")
+                .newInstance();
+    }
+
+{{# if self.isMapped }}
+    {{# if isDebugPrint }}// include: dao/api/fragment.dto.identifier.java.hbs{{/ if }}
+    {{> dao/api/fragment.dto.identifier.java.hbs self=self }}
+{{/ if }}
+
     {{# each self.allEmbeddedMappedRelation as | relation | }}
     /**
      * Get the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
      * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetBareTypeDefinition relation }} }
      */
-    {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
+    {{{ relationTargetForCreateTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
         {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
