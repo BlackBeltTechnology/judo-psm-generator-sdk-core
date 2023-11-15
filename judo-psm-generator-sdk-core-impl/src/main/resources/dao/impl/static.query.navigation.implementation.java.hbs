@@ -14,9 +14,9 @@ public class {{ staticQueryNavigationImplName self }} extends hu.blackbelt.judo.
     /**
      * {@inheritDoc}
      */
-    public {{{ staticQueryNavigationFqType self }}} {{# if self.collection }}query{{ else }}execute{{/if}}({{ staticQueryNavigationParameterTypeFqName self }} parameter) {
+    public {{{ staticQueryNavigationFqType self }}} {{# if self.collection }}query{{ else }}selectOne{{/if}}({{ staticQueryNavigationParameterTypeFqName self }} parameter) {
         return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }}(asmUtils, dao, payloadValidator, parameter)
-            {{# unless self.collection }}.execute().stream().findAny(){{# if self.required }}.orElseThrow(){{/if}}{{/unless}}
+            {{# unless self.collection }}.selectList().stream().findAny(){{# if self.required }}.orElseThrow(){{/if}}{{/unless}}
         ;
     }
 {{/ if }}
@@ -24,9 +24,9 @@ public class {{ staticQueryNavigationImplName self }} extends hu.blackbelt.judo.
     /**
      * {@inheritDoc}
      */
-    public {{{ staticQueryNavigationFqType self }}} {{# if self.collection }}query{{ else }}execute{{/if}}() {
+    public {{{ staticQueryNavigationFqType self }}} {{# if self.collection }}query{{ else }}selectOne{{/if}}() {
         return new {{ namedElementImplPackageName self }}.{{ staticQueryNavigationQueryCustomizerImplName self }}(asmUtils, dao, payloadValidator{{# if self.hasParam }}, null{{/ if }})
-            {{# unless self.collection }}.execute().stream().findAny(){{# if self.required }}.orElseThrow(){{/if}}{{/unless}}
+            {{# unless self.collection }}.selectList().stream().findAny(){{# if self.required }}.orElseThrow(){{/if}}{{/unless}}
         ;
     }
 }
