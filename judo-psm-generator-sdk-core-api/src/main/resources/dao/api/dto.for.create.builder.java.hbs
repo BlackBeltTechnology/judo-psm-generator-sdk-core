@@ -1,0 +1,76 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if (hasDocumentation self) }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+
+public interface {{ builderForCreateName self }} {
+    /**
+     * Sets the __identifier of a(n) {@link {{ builderForCreateName self }} } instance and the returns the updated builder instance.
+     *
+     * @param __identifier the {@link {{ identifierClassName self }} } instance to be set
+     * @return {@link {{ builderClassName self }} } The builder for {@link {{ forCreateName self }} } object type
+     */
+    {{ builderForCreateName self }} with__identifier({{ identifierClassName self }} identifier);
+{{# each self.attributes as | attribute | }}
+    {{# unless attribute.isDerivedAttribute }}
+    {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
+    /**
+     * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderForCreateName self }} } instance and the returns the updated builder instance.
+     *
+     * @param {{ namedElementVariableName attribute }} of the {@link {{ forCreateName self }} } to be set
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
+     */
+    {{ builderForCreateName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
+    {{/ unless }}
+    {{/ unless }}
+
+{{/ each }}
+{{# each self.allEmbeddedMappedRelation as | relation | }}
+    {{# unless relation.isDerivedRelation }}
+    /**
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param {{ namedElementVariableNameForCreate relation }} The relation {{{ relation.name }}} to be set
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
+     */
+    {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
+    {{/ unless }}
+
+{{/ each }}
+{{# each self.allSingleAssociations as | relation | }}
+    {{# unless relation.isDerivedRelation }}
+    /**
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ className relation.target }} } instance.
+     *
+     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
+     */
+    {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+
+    {{/ unless }}
+{{/ each }}
+{{# each self.allMultiAssociations as | relation | }}
+    {{# unless relation.isDerivedRelation }}
+    /**
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
+     */
+    {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+
+    {{/ unless }}
+{{/ each }}
+    /**
+     * Creates a(n) {@link {{ forCreateName self }} } instance based on the {@link {{ builderForCreateName self }} } instance.
+     *
+     * @return {@link {{ forCreateName self }} } instance.
+     */
+    {{ forCreateName self }} build();
+
+}
