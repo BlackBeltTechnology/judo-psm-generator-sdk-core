@@ -70,6 +70,14 @@ public interface {{ daoName self }} {
     java.util.Optional<{{ className self }}> getById({{ identifierClassName self }} id);
 
     /**
+     * Checks if a(n) {@link {{ className self }} } instance with the specified unique identifier exists.
+     *
+     * @param id the identifier of a(n) {@link {{ className self }} } instance as {@link java.util.UUID }
+     * @return {@code true} if an instance with the given identifier exists, {@code false} otherwise.
+     */
+    boolean existsById(java.util.UUID id);
+
+    /**
      * Get a collection of instances of {@link {{ className self }} } by the given identifiers.
      *
      * @param A collection of UUIDs that implements the Iterable interface
