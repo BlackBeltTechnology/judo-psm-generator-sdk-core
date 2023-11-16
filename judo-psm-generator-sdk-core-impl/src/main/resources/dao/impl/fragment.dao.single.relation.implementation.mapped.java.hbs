@@ -3,7 +3,7 @@
 * {@inheritDoc}
 */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter).execute();
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter).selectList();
     if (result.isEmpty()) {
         {{# if relation.required }}
             throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
@@ -18,7 +18,7 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 * {@inheritDoc}
 */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), parameter).execute();
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), parameter).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
@@ -33,7 +33,7 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 * {@inheritDoc}
 */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null).execute();
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
@@ -48,7 +48,7 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 * {@inheritDoc}
 */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), null).execute();
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), null).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
@@ -65,7 +65,7 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 * {@inheritDoc}
 */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id).execute();
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
@@ -80,7 +80,7 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 * {@inheritDoc}
 */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier()).execute();
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier()).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");

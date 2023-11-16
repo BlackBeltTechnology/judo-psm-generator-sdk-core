@@ -17,7 +17,7 @@ public interface {{ staticQueryNavigationName self }} {
      * @param parameter query parameter
      * @return search result
      */
-    {{{ staticQueryNavigationType self }}} {{# if self.collection }}query{{ else }}execute{{/if}}({{ staticQueryNavigationParameterTypeFqName self }} parameter);
+    {{{ staticQueryNavigationType self }}} {{# if self.collection }}query{{ else }}selectOne{{/if}}({{ staticQueryNavigationParameterTypeFqName self }} parameter);
 
 {{/ if }}
     /**
@@ -25,6 +25,6 @@ public interface {{ staticQueryNavigationName self }} {
      *
      * @return search result
      */
-    {{{ staticQueryNavigationType self }}} {{# if self.collection }}query{{ else }}execute{{/if}}();
+    {{{ staticQueryNavigationType self }}} {{# if self.collection }}query{{ else }}selectOne{{/if}}();
 
 }
