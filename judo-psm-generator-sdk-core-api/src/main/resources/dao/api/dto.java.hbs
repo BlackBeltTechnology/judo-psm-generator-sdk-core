@@ -65,6 +65,21 @@ public interface {{ className self }} {
      */
             {{# if relation.collection }}
     void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+
+    /**
+    * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
+    *
+    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to add to
+    */
+    void addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
+
+    /**
+    * Remove instance(es) from the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
+    *
+    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} from which remove
+    */
+    void removeFrom{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
+
             {{ else }}
     void set{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
             {{/ if}}
