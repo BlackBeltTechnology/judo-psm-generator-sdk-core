@@ -39,23 +39,23 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      * {@inheritDoc}
      */
     @Override
-    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute() {
-        return execute(null, null);
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> selectList() {
+        return selectList(null, null);
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute(java.lang.Integer limit) {
-        return execute(limit, null);
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> selectList(java.lang.Integer limit) {
+        return selectList(limit, null);
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> execute(java.lang.Integer limit, java.lang.Integer offset) {
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> selectList(java.lang.Integer limit, java.lang.Integer offset) {
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
         {{# if self.hasParam }}
         {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = this.parameter;
@@ -85,6 +85,24 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
                 .stream()
                 .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ staticQueryNavigationTargetTypeFqName self }}.class, payload))
                 .toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> selectOne() {
+        return selectOne(null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.Optional<{{ staticQueryNavigationTargetTypeFqName self }}> selectOne(java.lang.Integer offset) {
+        java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> result = selectList(1, offset);
+        if (result.isEmpty()) {
+            return java.util.Optional.empty();
+        }
+        return java.util.Optional.of(result.get(0));
     }
 
     /**
