@@ -59,16 +59,16 @@ templates:
   factoryExpression: "#allOperationTransferObjectType(#model)"
   actorTypeBased: false
 
-- name: dto.relation.for.create.java
-  pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #attachedRelationsForCreateName(#self) + '.java'"
-  templateName: dao/api/dto.attached.relation.for.create.java.hbs
-  factoryExpression: "#allTransferObjectTypesHasAnyAssociations(#model)"
+- name: dto.for.create.java.hbs
+  pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #forCreateName(#self) + '.java'"
+  templateName: dao/api/dto.for.create.java.hbs
+  factoryExpression: "#allMappedTransferObjectType(#model)"
   actorTypeBased: false
 
-- name: dto.relation.for.create.builder.java
-  pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #attachedRelationsForCreateBuilderName(#self) + '.java'"
-  templateName: dao/api/dto.attached.relation.for.create.builder.java.hbs
-  factoryExpression: "#allTransferObjectTypesHasAnyAssociations(#model)"
+- name: dto.for.create.builder.java.hbs
+  pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #builderForCreateName(#self) + '.java'"
+  templateName: dao/api/dto.for.create.builder.java.hbs
+  factoryExpression: "#allMappedTransferObjectType(#model)"
   actorTypeBased: false
 
 - name: querycustomizer.java
