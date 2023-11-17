@@ -67,17 +67,33 @@ public interface {{ forCreateName self }} {
     /**
      * Get the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
-     * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetBareTypeDefinition relation }} }
+     * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetForCreateTypeDefinition relation }} }
      */
     {{{ relationTargetForCreateTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
-        {{# unless relation.isDerivedRelation }}
+    {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
     void set{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
-        {{/ unless }}
+
+    {{# if relation.collection }}
+    /**
+    * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+    *
+    * @param {{ namedElementVariableNameForCreate relation }} The relation {{{ relation.name }}} to add to
+    */
+    void addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
+
+    /**
+    * Remove instance(es) from the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+    *
+    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} from which remove
+    */
+    void removeFrom{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
+    {{/ if }}
+    {{/ unless }}
     {{/ each }}
 
     {{# each self.attributes as | attribute | }}

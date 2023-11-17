@@ -39,6 +39,17 @@ public interface {{ builderForCreateName self }} {
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
     {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
+
+    {{# if relation.collection}}
+    /**
+     * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param {{ namedElementVariableNameForCreate relation }} The relation {{{ relation.name }}} to be set
+     * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
+     */
+    {{ builderForCreateName self }} addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
+    {{/ if }}
+
     {{/ unless }}
 
 {{/ each }}
