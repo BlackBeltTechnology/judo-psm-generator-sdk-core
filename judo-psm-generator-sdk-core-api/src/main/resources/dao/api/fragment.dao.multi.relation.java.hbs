@@ -11,10 +11,10 @@ long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
 * Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
 *
 * @param object the {@link {{ className self }} } that the new instances will be linked to
-* @param relatedObjects a collection of {@link {{ relationTargetBareTypeDefinition relation }} } instances to create
+* @param relatedObjects a collection of {@link {{ relationTargetForCreateTypeDefinition relation }} } instances to create
 * @return immutable collection of created {@link {{ relationTargetBareTypeDefinition relation }} } instances
 */
-{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObjects);
+{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObjects);
 
 /**
 * Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
@@ -23,28 +23,7 @@ long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
 * @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be create
 * @return a {@link {{ relationTargetBareTypeDefinition relation }} } instance
 */
-{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
-{{# if relation.target.transferObjectHasAnyAssociation }}
-/**
-* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
-*
-* @param object the {@link {{ className self }} } that the new instances will be linked to
-* @param relatedObjects a collection of {@link {{ relationTargetBareTypeDefinition relation }} } instances to create
-* @param attachedObject {@link {{ attachedRelationsForCreateFqName relation.target }} } contains relations to attach with create
-* @return immutable collection of created {@link {{ relationTargetBareTypeDefinition relation }} } instances
-*/
-{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relation.relationTargetTypeDefinition }}} relatedObjects, {{{ relationTargetAttachedTypeDefinition relation }}} attachedObjects);
-
-/**
-* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
-*
-* @param object the {@link {{ className self }} } that the new instances will be linked to
-* @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be create
-* @param attachedObject {@link {{ attachedRelationsForCreateFqName relation.target }} } contains relations to attach with create
-* @return a {@link {{ relationTargetBareTypeDefinition relation }} } instance
-*/
-{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject, {{ attachedRelationsForCreateFqName relation.target }} attachedObject);
-{{/ if }}
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject);
 {{/ if }}
 
 {{# if relation.isRemoveAllowed }}

@@ -16,7 +16,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritDoc}
      */
-    public {{ namedElementApiFqName self }} create({{ namedElementApiFqName self }} data) {
+    public {{ namedElementApiFqName self }} create({{ forCreateFqName self }} data) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
         {{# if self.isGeneratePayloadValidator }}
@@ -28,27 +28,6 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, null);
         return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }
-
-    {{# if self.transferObjectHasAnyAssociation }}
-    /**
-     * {@inheritDoc}
-     */
-    public {{ namedElementApiFqName self }} create({{ namedElementApiFqName self }} data, {{ attachedRelationsForCreateFqName self }} attachedRelations) {
-      org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
-      java.util.Map<String, Object> dataMap = new java.util.HashMap<String, Object>(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
-      dataMap.putAll(hu.blackbelt.judo.sdk.SdkUtil.asMap(attachedRelations));
-      hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(dataMap);
-      {{# if self.isGeneratePayloadValidator }}
-      final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
-      validationContext.put("location", "");
-      validationContext.put("validateForCreateOrUpdate", true);
-      payloadValidator.validatePayload(eClass, payload, validationContext, true);
-      {{/ if }}
-      hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, null);
-      return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
-    }
-    {{/ if }}
-
     {{/ unless }}
 
     /**

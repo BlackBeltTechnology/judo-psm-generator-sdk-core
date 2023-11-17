@@ -26,12 +26,11 @@ import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
-import hu.blackbelt.judo.meta.psm.namespace.*;
 import hu.blackbelt.judo.meta.psm.namespace.Package;
-import org.eclipse.emf.ecore.ENamedElement;
+import hu.blackbelt.judo.meta.psm.namespace.*;
 
-import javax.swing.*;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
@@ -130,6 +129,10 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
 
     public static String namedElementVariableName(NamedElement namedElement) {
         return safeName(StringUtils.uncapitalize(namedElement.getName()));
+    }
+
+    public static String namedElementVariableNameForCreate(NamedElement namedElement) {
+        return safeName(StringUtils.uncapitalize(namedElement.getName()) + "ForCreate");
     }
 
 }
