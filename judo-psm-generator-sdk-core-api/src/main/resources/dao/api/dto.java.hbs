@@ -104,10 +104,10 @@ public interface {{ className self }} {
      * Sets the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      {{/ if }}
      *
-     {{# if attribute.attributeTargetBareTypeIsString }}
-     * @param args Arguments to be substituted into the string.
-     {{/ if }}
      * @param {{ namedElementVariableName attribute }} The attribute to be set
+     {{# if attribute.attributeTargetBareTypeIsString }}
+     * @param args Arguments to be substituted into {{ namedElementVariableName attribute }}.
+     {{/ if }}
      */
     void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
 
