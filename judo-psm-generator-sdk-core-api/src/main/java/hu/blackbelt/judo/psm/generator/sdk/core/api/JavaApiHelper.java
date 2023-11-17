@@ -337,6 +337,10 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return primitiveDataTypeDefinition(transferAttribute.getDataType());
     }
 
+    public static boolean attributeTargetBareTypeIsString(TransferAttribute transferAttribute) {
+        return primitiveDataTypeDefinition(transferAttribute.getDataType()).equals("java.lang.String");
+    }
+
     public static String attributeTargetTypeDefinition(TransferAttribute transferAttribute) {
         String relatedType = attributeTargetBareTypeDefinition(transferAttribute);
         if (isOptionalAttribute(transferAttribute)) {
