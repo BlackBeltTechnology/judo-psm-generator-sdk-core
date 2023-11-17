@@ -106,7 +106,7 @@ public interface {{ className self }} {
      *
      * @param {{ namedElementVariableName attribute }} The attribute to be set
      {{# if attribute.attributeTargetBareTypeIsString }}
-     * @param args Arguments to be substituted into {{ namedElementVariableName attribute }}.
+     * @param args Arguments to be substituted into '{{ namedElementVariableName attribute }}'.
      {{/ if }}
      */
     void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
