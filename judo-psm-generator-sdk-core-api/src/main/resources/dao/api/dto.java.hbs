@@ -87,7 +87,7 @@ public interface {{ className self }} {
      *
      * @param {{ namedElementVariableName attribute }} The attribute to be set
      */
-    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
+    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeIsString }}, java.lang.Object... args{{/ if }});
 
     {{/ unless }}
     {{/ each }}
