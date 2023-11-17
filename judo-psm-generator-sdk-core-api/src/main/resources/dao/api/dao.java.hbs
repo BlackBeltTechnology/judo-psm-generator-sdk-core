@@ -21,6 +21,22 @@ public interface {{ daoName self }} {
      */
     {{ className self }} create({{ forCreateName self }} data);
 
+    /**
+     * Creates a new instance of a(n) {@link {{ className self }} }.
+     *
+     * @param data   {@link {{ forCreateName self }} } instance to create
+     * @return {@link {{ className self }} } The created instance
+     */
+    {{ className self }} createAll(java.lang.Iterable<{{ forCreateName self }}> data);
+
+    /**
+     * Creates a new instance of a(n) {@link {{ className self }} }.
+     *
+     * @param data   {@link {{ forCreateName self }} } instance to create
+     * @return {@link {{ className self }} } The created instance
+     */
+    {{ className self }} createAll({{ forCreateName self }}... data);
+
     {{/ unless }}
 
     /**
@@ -36,6 +52,34 @@ public interface {{ daoName self }} {
      * @param identifier the identifier of {@link {{ className self }} } instance to delete.
      */
     void delete({{ identifierClassName self }} identifier);
+
+    /**
+     * Deletes a(n) {@link {{ className self }} } instance.
+     *
+     * @param subject the {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     */
+    void deleteAll(java.lang.Iterable<{{ className self }}> subject);
+
+    ///**
+    // * Deletes a(n) {@link {{ className self }} } instance.
+    // *
+    // * @param identifier the identifier of {@link {{ className self }} } instance to delete.
+    // */
+    //void deleteAll(java.lang.Iterable<java.util.UUID> identifier);
+
+    /**
+     * Deletes a(n) {@link {{ className self }} } instance.
+     *
+     * @param subject the {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     */
+    void deleteAll({{ className self }}... subject);
+
+    /**
+     * Deletes a(n) {@link {{ className self }} } instance.
+     *
+     * @param identifier the identifier of {@link {{ className self }} } instance to delete.
+     */
+    void deleteAll(java.util.UUID... identifier);
 
     /**
      * Get all {@link {{ className self }} } instances.
@@ -82,6 +126,22 @@ public interface {{ daoName self }} {
      * @return {@link {{ className self }} }
      */
     {{ className self }} update({{ className self }} data);
+
+    /**
+     * Updates a(n) {@link {{ className self }} } instance.
+     *
+     * @param data the {@link {{ className self }} } instance to update
+     * @return {@link {{ className self }} }
+     */
+    {{ className self }} updateAll(java.lang.Iterable<{{ className self }}> data);
+
+    /**
+     * Updates a(n) {@link {{ className self }} } instance.
+     *
+     * @param data the {@link {{ className self }} } instance to update
+     * @return {@link {{ className self }} }
+     */
+    {{ className self }} updateAll({{ className self }}... data);
 
 {{# each self.allSingleRelations as | relation | }}
     {{# if self.isMapped }}
