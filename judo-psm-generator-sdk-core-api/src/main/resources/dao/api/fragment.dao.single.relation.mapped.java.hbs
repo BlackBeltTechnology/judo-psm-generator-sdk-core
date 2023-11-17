@@ -57,22 +57,10 @@
  * Creates a(n) {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
  *
  * @param object the {@link {{ className self }} } that the new instance will be linked to
- * @param relatedObject the {@link {{{ relationTargetBareTypeDefinition relation }}} } instance to create
+ * @param relatedObject the {@link {{{ relationTargetForCreateTypeDefinition relation }}} } instance to create
  * @return created {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance
  */
-{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
-
-{{# if relation.target.transferObjectHasAnyAssociation }}
-/**
-* Creates a(n) {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
-*
-* @param object the {@link {{ className self }} } that the new instance will be linked to
-* @param relatedObject the {@link {{{ relationTargetBareTypeDefinition relation }}} } instance to create
-* @param attachedObject {@link {{ attachedRelationsForCreateFqName relation.target }} } contains relations to attach with create
-* @return created {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance
-*/
-{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject, {{ relationTargetAttachedTypeDefinition relation }} attachedObject);
-{{/if}}
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObject);
 {{/if}}
 
 {{# if relation.isSetAllowed }}

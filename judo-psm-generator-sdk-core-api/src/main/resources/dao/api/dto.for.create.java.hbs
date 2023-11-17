@@ -1,0 +1,130 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+{{# if (hasDocumentation self) }}
+/**
+ * {{ self.documentation.decorateWithAsterisks }}
+ */
+{{/ if  }}
+public interface {{ forCreateName self }} {
+
+    /**
+     * Creates an {@link {{ forCreateName self }} } instance.
+     *
+     * @return Created {@link {{ forCreateName self }} }
+     */
+    static {{ forCreateName self }} create() {
+        return hu.blackbelt.structured.map.proxy.MapProxy.builder({{ forCreateName self }}.class)
+                .withEnumMappingMethod("getOrdinal")
+                .newInstance();
+    }
+
+    /**
+     * Creates a builder for {@link {{ forCreateName self }} }.
+     *
+     * @return A new {@link {{ builderForCreateName self }} }
+     */
+    static {{ builderForCreateName self }} builder() {
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderForCreateName self }}.class, {{ forCreateName self }}.class)
+                .withEnumMappingMethod("getOrdinal")
+                .withBuilderMethodPrefix("with")
+                .newInstance();
+    }
+
+    /**
+     * Creates a builder from a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param instance the {@link {{ forCreateName self }} } instance from which the builder is created
+     * @return A crated {@link {{ builderForCreateName self }} }
+     */
+    static {{ builderForCreateName self }} builderFrom({{ forCreateName self }} instance) {
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderForCreateName self }}.class, instance)
+                .withEnumMappingMethod("getOrdinal")
+                .withBuilderMethodPrefix("with")
+                .newInstance();
+    }
+
+    /**
+     * Creates a builder from a(n) {@link {{ className self }} } instance.
+     *
+     * @param instance the {@link {{ className self }} } instance from which the builder is created
+     * @return A crated {@link {{ builderForCreateName self }} }
+     */
+    static {{ builderForCreateName self }} builderFrom({{ className self }} instance) {
+        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderForCreateName self }}.class, instance.adaptTo({{forCreateName self}}.class))
+                .withEnumMappingMethod("getOrdinal")
+                .withBuilderMethodPrefix("with")
+                .newInstance();
+    }
+
+{{# if self.isMapped }}
+    {{# if isDebugPrint }}// include: dao/api/fragment.dto.identifier.java.hbs{{/ if }}
+    {{> dao/api/fragment.dto.identifier.java.hbs self=self }}
+{{/ if }}
+
+    {{# each self.allEmbeddedMappedRelation as | relation | }}
+    /**
+     * Get the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetBareTypeDefinition relation }} }
+     */
+    {{{ relationTargetForCreateTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
+        {{# unless relation.isDerivedRelation }}
+    /**
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     */
+    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
+        {{/ unless }}
+    {{/ each }}
+
+    {{# each self.attributes as | attribute | }}
+    {{# unless attribute.isQueryOrDefaultValueAttribute }}
+    /**
+     * Get the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @return The {{# if attribute.isOptionalAttribute }} {@link java.util.Optional} of {{/if}}value of {{{ attribute.name }}} attribute
+     */
+    {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}();
+
+    {{/ unless }}
+    {{# unless attribute.isDerivedAttribute }}
+    /**
+     * Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param {{ namedElementVariableName attribute }} The attribute to be set
+     */
+    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
+
+    {{/ unless }}
+    {{/ each }}
+
+    {{# each self.allSingleAssociations as | relation | }}
+    {{# unless relation.isDerivedRelation }}
+    /**
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     */
+    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    {{/ unless }}
+    {{/ each }}
+
+    {{# each self.allMultiAssociations as | relation | }}
+    {{# unless relation.isDerivedRelation }}
+    /**
+     * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     */
+    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    {{/ unless }}
+    {{/ each }}
+
+    /**
+     * @param target The interface or bean adaptTo.
+     */
+    <T> T adaptTo(Class<T> target);
+}
