@@ -108,11 +108,18 @@ public interface {{ forCreateName self }} {
     {{/ unless }}
     {{# unless attribute.isDerivedAttribute }}
     /**
+     {{# if attribute.attributeTargetBareTypeIsString }}
+     *  Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance to the formatted {@link java.lang.String } value.
+     {{ else }}
      * Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance.
+     {{/ if }}
      *
      * @param {{ namedElementVariableName attribute }} The attribute to be set
+     {{# if attribute.attributeTargetBareTypeIsString }}
+     * @param args Arguments to be substituted into '{{ namedElementVariableName attribute }}'.
+     {{/ if }}
      */
-    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }});
+    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
 
     {{/ unless }}
     {{/ each }}

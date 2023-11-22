@@ -21,13 +21,19 @@ public interface {{ builderClassName self }} {
     {{# unless attribute.isDerivedAttribute }}
         {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
         /**
+         {{# if attribute.attributeTargetBareTypeIsString }}
+         *  Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance to the formatted {@link java.lang.String } value and the returns the updated builder instance.
+         {{ else }}
          * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
+         {{/ if }}
          *
          * @param {{ namedElementVariableName attribute }} of the {@link {{ className self }} } to be set
+         {{# if attribute.attributeTargetBareTypeIsString }}
+         * @param args Arguments to be substituted into '{{ namedElementVariableName attribute }}'.
+         {{/ if }}
          * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
          */
-        {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
-
+        {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
         {{/ unless }}
     {{/ unless }}
 {{/ each }}
