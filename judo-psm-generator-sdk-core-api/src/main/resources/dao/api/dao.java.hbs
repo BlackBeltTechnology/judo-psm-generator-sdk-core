@@ -38,6 +38,13 @@ public interface {{ daoName self }} {
     void delete({{ identifierClassName self }} identifier);
 
     /**
+     * Deletes a(n) {@link {{ className self }} } instance.
+     *
+     * @param identifier a {@link java.util.UUID } of a(n) {@link {{ className self }} } instance to delete.
+     */
+    void delete(java.util.UUID identifier);
+
+    /**
      * Get all {@link {{ className self }} } instances.
      *
      * @return immutable list of all {@link {{ className self }} } instances
@@ -58,6 +65,14 @@ public interface {{ daoName self }} {
      * @return optional value of {@link {{ className self }} }
      */
     java.util.Optional<{{ className self }}> getById({{ identifierClassName self }} id);
+
+    /**
+    * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
+    *
+    * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } instance
+    * @return optional value of {@link {{ className self }} }
+    */
+    java.util.Optional<{{ className self }}> getById(java.util.UUID id);
 
     /**
      * Checks if a(n) {@link {{ className self }} } instance with the specified unique identifier exists.
