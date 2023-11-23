@@ -1,5 +1,14 @@
  {{# if attribute.hasParam }}
 /**
+  * Query {{ attribute.name }} from the given instance identifier and parameter
+  *
+  * @param identifier identifier of instance.
+  * @param parameter query parameters
+  * @return value
+  */
+ {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter);
+
+/**
  * Query {{ attribute.name }} from the given instance identifier and parameter
  *
  * @param identifier identifier of instance.
@@ -23,6 +32,14 @@
  * @param identifier identifier of instance.
  * @return value
  */
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}(java.util.UUID id);
+
+/**
+ * Query {{ attribute.name }} from the given instance identifier and default parameter
+ *
+ * @param identifier identifier of instance.
+ * @return value
+ */
 {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ identifierClassName self }} id);
 
 /**
@@ -34,6 +51,14 @@
 {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ className self }} object);
 
 {{ else }}
+
+/**
+ * Query {{ attribute.name }} from the given instance identifier
+ *
+ * @param identifier identifier of instance.
+ * @return value
+ */
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}(java.util.UUID id);
 
 /**
  * Query {{ attribute.name }} from the given instance identifier

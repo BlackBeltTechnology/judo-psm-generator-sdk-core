@@ -1,4 +1,14 @@
 {{# if relation.hasParam }}
+
+/**
+ * Query derived referenced instance: {{ relation.name }}.
+ *
+ * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+ */
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter);
+
 /**
 * Query derived referenced instance: {{ relation.name }}.
 *
@@ -20,6 +30,14 @@
 /**
 * Query derived referenced instance: {{ relation.name }}.
 *
+* @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
+
+/**
+* Query derived referenced instance: {{ relation.name }}.
+*
 * @param id of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
 * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
 */
@@ -34,6 +52,13 @@
 {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
 
 {{ else }}
+/**
+* Query {@link {{ className self }} } instance linked to a(n) {@link {{ className relation.target }} } instance by the reference '{{ releation.name }}'.
+*
+* @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+*/
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
 
 /**
 * Query {@link {{ className self }} } instance linked to a(n) {@link {{ className relation.target }} } instance by the reference '{{ releation.name }}'.
