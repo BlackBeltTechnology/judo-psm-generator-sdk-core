@@ -69,14 +69,16 @@ public interface {{ className self }} {
     /**
     * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
     *
-    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to add to
+    * @param first The first instance to add to {{{ relation.name }}}
+    * @param rest The other instance(s) to add to {{{ relation.name }}}
     */
     void addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
 
     /**
     * Remove instance(es) from the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
     *
-    * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} from which remove
+    * @param first The first instance to remove from {{{ relation.name }}}
+    * @param rest The other instance(s) to remove from {{{ relation.name }}}
     */
     void removeFrom{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
 

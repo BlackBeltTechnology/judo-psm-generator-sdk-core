@@ -46,7 +46,8 @@ public interface {{ builderClassName self }} {
     /**
      * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
-     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     * @param first The first instance to add to {{{ relation.name }}}
+     * @param rest  The other instance(s) to add to {{{ relation.name }}}
      * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
      */
     {{ builderClassName self }} addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
