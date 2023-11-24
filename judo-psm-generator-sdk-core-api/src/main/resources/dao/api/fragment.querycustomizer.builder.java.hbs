@@ -27,7 +27,7 @@
  * @param order Enum representing ordering options
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute, {{orderClassFqName queryCustomizer}} order);
+{{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute, {{ orderEnumFqName model }} order);
 
 /**
  * Order results.

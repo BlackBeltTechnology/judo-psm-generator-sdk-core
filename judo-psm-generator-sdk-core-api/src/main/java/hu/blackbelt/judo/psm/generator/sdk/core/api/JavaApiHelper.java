@@ -470,13 +470,20 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return className(transferObjectType) + "ForCreateBuilder";
     }
 
-    public static String orderClassName(TransferObjectType transferObjectType) {
-        return className(transferObjectType) + "Order";
+
+    public static String orderEnumFqName(Namespace namespace) {
+        return orderEnumPackage(namespace) + "." + "Order";
     }
 
-    public static String orderClassFqName(TransferObjectType transferObjectType) {
-        return classFqName(transferObjectType) + "Order";
+    public static String orderEnumPath(Namespace namespace) {
+        return apiPackageName().replaceAll("\\.","/") + fqName(namespace, "/", true);
     }
+
+    public static String orderEnumPackage(Namespace namespace) {
+        return apiPackageName() + fqName(namespace, ".", true);
+    }
+
+
 
 
 }

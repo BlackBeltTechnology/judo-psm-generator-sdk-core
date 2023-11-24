@@ -41,10 +41,10 @@ templates:
   factoryExpression: "#allTransferObjectType(#model)"
   actorTypeBased: false
 
-- name: dto.order.enum.java
-  pathExpression: "'/' + #namedElementApiParentPath(#self) + '/' + #orderClassName(#self) + '.java'"
-  templateName: dao/api/dto.order.enum.java.hbs
-  factoryExpression: "#allAttributesTransferObjectType(#model)"
+- name: order.enum.java
+  pathExpression: "'/' + #orderEnumPath(#self) + '/' + 'Order.java'"
+  templateName: dao/api/order.enum.java.hbs
+  factoryExpression: "#model"
   actorTypeBased: false
 
 - name: dto.attribute.java
