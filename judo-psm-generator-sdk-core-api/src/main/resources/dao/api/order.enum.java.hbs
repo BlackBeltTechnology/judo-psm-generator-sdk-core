@@ -6,16 +6,6 @@ package {{ orderEnumPackage model }};
 * Order enum for QueryCustomizer
 */
 public enum Order {
-    ASC("ASC"),
-    DESC("DESC");
-
-    private String name;
-
-    Order(String name) {
-        this.name = name;
-    }
-
-    public String getName() {
-        return this.name;
-    }
+    ASC,
+    DESC
 }
