@@ -21,14 +21,15 @@ public {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter) 
 }
 
 {{# if queryCustomizer.hasAttribute }}
+
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute) {
+public {{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute, {{orderClassFqName queryCustomizer}} order) {
     java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
     orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
         .attribute(asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + attribute.getName()).get())
-        .descending(false)
+        .descending(order.isDESC())
         .build());
     return this;
 }
@@ -36,13 +37,15 @@ public {{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCus
 /**
  * {@inheritDoc}
  */
+public {{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute) {
+    return orderBy(attribute, {{orderClassFqName queryCustomizer}}.ASC);
+}
+
+/**
+ * {@inheritDoc}
+ */
 public {{ queryCustomizerRetTypeName }} orderByDescending({{ attributeClassFqName queryCustomizer }} attribute) {
-    java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
-    orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
-        .attribute(asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + attribute.getName()).get())
-        .descending(true)
-        .build());
-    return this;
+    return orderBy(attribute, {{orderClassFqName queryCustomizer}}.DESC);
 }
 
 {{/ if }}

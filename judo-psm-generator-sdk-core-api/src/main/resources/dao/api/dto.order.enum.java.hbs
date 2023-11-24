@@ -1,0 +1,33 @@
+{{> fragment.header.hbs }}
+
+package {{ namedElementApiPackageName self }};
+
+/**
+* Order of {{ className self }}
+*/
+public enum {{ orderClassName self }} {
+    ASC("ASC", true),
+    DESC("DESC", false);
+
+    private String name;
+
+    private Boolean isASC;
+
+    {{ orderClassName self }}(String name, Boolean isASC) {
+        this.name = name;
+        this.isASC = isASC;
+    }
+
+    public String getByName() {
+        return this.name;
+    }
+
+    public boolean isASC() {
+        return isASC;
+    }
+
+    public boolean isDESC() {
+        return !isASC;
+    }
+
+}
