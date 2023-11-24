@@ -21,6 +21,24 @@ public interface {{ daoName self }} {
      */
     {{ className self }} create({{ forCreateName self }} data);
 
+    /**
+     * Creates new instances of a(n) {@link {{ className self }} }.
+     *
+     * @param data   An {@link java.lang.Iterable } of {@link {{ forCreateName self }} } instances to create
+     * @return       The created {@link {{ className self }} } instances as {@link java.util.List }
+     */
+    java.util.List<{{ className self }}> createAll(java.lang.Iterable<{{ forCreateName self }}> data);
+
+    /**
+     * Creates new instances of a(n) {@link {{ className self }} }.
+     *
+     * @param data1   First {@link {{ forCreateName self }} } instance to create
+     * @param data2   Second {@link {{ forCreateName self }} } instance to create
+     * @param data    The other {@link {{ forCreateName self }} } instance(s) to create
+     * @return        The created {@link {{ className self }} } instances as {@link java.util.List }
+     */
+    java.util.List<{{ className self }}> createAll({{ forCreateName self }} data1, {{ forCreateName self }} data2, {{ forCreateName self }}... data);
+
     {{/ unless }}
 
     /**
@@ -36,6 +54,40 @@ public interface {{ daoName self }} {
      * @param identifier the identifier of {@link {{ className self }} } instance to delete.
      */
     void delete({{ identifierClassName self }} identifier);
+
+    /**
+     * Deletes {@link {{ className self }} } instances.
+     *
+     * @param data An {@link java.lang.Iterable } of {@link {{ className self }} } or {@link {{ identifierClassName self }} } or {@link {{ java.util.UUID }} } to delete. To be able to perform the identifier(s) or instance(s) have to be presented.
+     */
+    void deleteAll(java.lang.Iterable<?> data);
+
+    /**
+     * Deletes {@link {{ className self }} } instances.
+     *
+     * @param data1 First {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     * @param data2 Second {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     * @param data  The other {@link {{ className self }} } instance(s) to delete. To be able to perform the identifier(s) have to be presented.
+     */
+    void deleteAll({{ className self }} data1, {{ className self }} data2, {{ className self }}... data);
+
+    /**
+     * Deletes {@link {{ className self }} } instances.
+     *
+     * @param id1 First identifier of {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     * @param id2 Second identifier of {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     * @param ids  The other identifier(s) of {@link {{ className self }} } instance(s) to delete. To be able to perform the identifier(s) have to be presented.
+     */
+    void deleteAll(java.util.UUID id1, java.util.UUID id2, java.util.UUID... ids);
+
+    /**
+     * Deletes {@link {{ className self }} } instances.
+     *
+     * @param id1 First identifier of {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     * @param id2 Second identifier of {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
+     * @param ids  The other identifier(s) of {@link {{ className self }} } instance(s) to delete. To be able to perform the identifier(s) have to be presented.
+     */
+    void deleteAll({{ identifierClassName self }} id1, {{ identifierClassName self }} id2, {{ identifierClassName self }}... ids);
 
     /**
      * Get all {@link {{ className self }} } instances.
@@ -82,6 +134,24 @@ public interface {{ daoName self }} {
      * @return {@link {{ className self }} }
      */
     {{ className self }} update({{ className self }} data);
+
+    /**
+     * Updates {@link {{ className self }} } instances.
+     *
+     * @param data   An {@link java.lang.Iterable } of {@link {{ className self }} } instances to update
+     * @return       The updated {@link {{ className self }} } instances as{@link java.util.List }
+     */
+    java.util.List<{{ className self }}> updateAll(java.lang.Iterable<{{ className self }}> data);
+
+    /**
+     * Updates {@link {{ className self }} } instances.
+     *
+     * @param data1   First {@link {{ forCreateName self }} } instance to update
+     * @param data2   Second {@link {{ forCreateName self }} } instance to update
+     * @param data    {@link {{ forCreateName self }} } instance(s) to update
+     * @return        The updated {@link {{ className self }} } instances as{@link java.util.List }
+     */
+    java.util.List<{{ className self }}> updateAll({{ className self }} data1, {{ className self }} data2, {{ className self }}... data);
 
 {{# each self.allSingleRelations as | relation | }}
     {{# if self.isMapped }}

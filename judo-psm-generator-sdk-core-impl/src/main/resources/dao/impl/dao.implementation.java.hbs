@@ -28,6 +28,48 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, null);
         return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ namedElementApiFqName self }}> createAll(java.lang.Iterable<{{ forCreateFqName self }}> data) {
+        org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = new  java.util.ArrayList<>();
+        data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(d))));
+        {{# if self.isGeneratePayloadValidator }}
+        final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
+        validationContext.put("location", "");
+        validationContext.put("validateForCreateOrUpdate", true);
+        for (hu.blackbelt.judo.dao.api.Payload payload : payloads) {
+            payloadValidator.validatePayload(eClass, payload, validationContext, true);
+        }
+        {{/ if }}
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.createAll(eClass, payloads, null);
+        return resultPayloads.stream().map(resultPayload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload)).toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ namedElementApiFqName self }}> createAll({{ forCreateFqName self }} data1, {{ forCreateFqName self }} data2, {{ forCreateFqName self }}... data) {
+        java.util.List instanceList;
+
+        if (data.length > 0) {
+            instanceList = new java.util.ArrayList(java.util.Arrays.asList(data));
+        } else {
+            instanceList = new java.util.ArrayList();
+        }
+
+        if (data1 != null) {
+            instanceList.add(data1);
+        }
+
+        if (data2 != null) {
+            instanceList.add(data2);
+        }
+
+        return createAll(instanceList);
+    }
     {{/ unless }}
 
     /**
@@ -42,6 +84,111 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
      */
     public void delete({{ identifierClassFqName self }} identifier) {
         dao.delete(getEClass(FQ_NAME), (java.util.UUID) identifier.getIdentifier());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public void deleteAll(java.lang.Iterable<?> data) {
+        java.lang.Class genericClass = null;
+        java.util.Iterator it = data.iterator();
+        if (it.hasNext()) {
+            Object first = it.next();
+            if (first instanceof {{ namedElementApiFqName self }}) {
+                genericClass = {{ namedElementApiFqName self }}.class;
+            } else if (first instanceof {{ identifierClassFqName self }}) {
+                genericClass = {{ identifierClassFqName self }}.class;
+            } else {
+                genericClass = first.getClass();
+            }
+        } else {
+            return;
+        }
+
+        if (genericClass.equals(java.util.UUID.class)) {
+            dao.deleteAll(getEClass(FQ_NAME), (java.lang.Iterable<java.util.UUID>) data);
+        } else {
+            java.util.List<java.util.UUID> ids = new java.util.ArrayList<>();
+
+            if (genericClass.equals({{ identifierClassFqName self }}.class)) {
+                ((java.lang.Iterable<{{ identifierClassFqName self }}>) data).forEach(d -> ids.add((java.util.UUID) d.getIdentifier()));
+            } else if (genericClass.equals({{ namedElementApiFqName self }}.class)) {
+                ((java.lang.Iterable<{{ namedElementApiFqName self }}>) data).forEach(d -> ids.add((java.util.UUID) d.identifier().getIdentifier()));
+            }
+
+            if (ids.size() > 0) {
+                dao.deleteAll(getEClass(FQ_NAME), ids);
+            }
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public void deleteAll({{ namedElementApiFqName self }} data1, {{ namedElementApiFqName self }} data2, {{ namedElementApiFqName self }}... data) {
+        java.util.List<{{ namedElementApiFqName self }}> instanceList;
+
+        if (data.length > 0) {
+            instanceList = new java.util.ArrayList(java.util.Arrays.asList(data));
+        } else {
+            instanceList = new java.util.ArrayList();
+        }
+
+        if (data1 != null) {
+            instanceList.add(data1);
+        }
+
+        if (data2 != null) {
+            instanceList.add(data2);
+        }
+
+        deleteAll(instanceList);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public void deleteAll(java.util.UUID id1, java.util.UUID id2, java.util.UUID... ids) {
+        java.util.List<java.util.UUID> instanceList;
+
+        if (ids.length > 0) {
+            instanceList = new java.util.ArrayList(java.util.Arrays.asList(ids));
+        } else {
+            instanceList = new java.util.ArrayList();
+        }
+
+        if (id1 != null) {
+            instanceList.add(id1);
+        }
+
+        if (id2 != null) {
+            instanceList.add(id2);
+        }
+
+        deleteAll(instanceList);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public void deleteAll({{ identifierClassFqName self }} id1, {{ identifierClassFqName self }} id2, {{ identifierClassFqName self }}... ids) {
+        java.util.List<{{ identifierClassFqName self }}> instanceList;
+
+        if (ids.length > 0) {
+            instanceList = new java.util.ArrayList(java.util.Arrays.asList(ids));
+        } else {
+            instanceList = new java.util.ArrayList();
+        }
+
+        if (id1 != null) {
+            instanceList.add(id1);
+        }
+
+        if (id2 != null) {
+            instanceList.add(id2);
+        }
+
+        deleteAll(instanceList);
     }
 
     /**
@@ -113,6 +260,48 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         {{/ if }}
         hu.blackbelt.judo.dao.api.Payload resultPayload = dao.update(eClass, payload, null);
         return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ namedElementApiFqName self }}> updateAll(java.lang.Iterable<{{ namedElementApiFqName self }}> data) {
+        org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = new  java.util.ArrayList<>();
+        data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(d))));
+        {{# if self.isGeneratePayloadValidator }}
+        final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
+        validationContext.put("location", "");
+        validationContext.put("validateForCreateOrUpdate", true);
+        for (hu.blackbelt.judo.dao.api.Payload payload : payloads) {
+            payloadValidator.validatePayload(eClass, payload, validationContext, true);
+        }
+        {{/ if }}
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.updateAll(eClass, payloads, null);
+        return resultPayloads.stream().map(resultPayload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload)).toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ namedElementApiFqName self }}> updateAll({{ namedElementApiFqName self }} data1, {{ namedElementApiFqName self }} data2, {{ namedElementApiFqName self }}... data) {
+        java.util.List instanceList;
+
+        if (data.length > 0) {
+            instanceList = new java.util.ArrayList(java.util.Arrays.asList(data));
+        } else {
+            instanceList = new java.util.ArrayList();
+        }
+
+        if (data1 != null) {
+            instanceList.add(data1);
+        }
+
+        if (data2 != null) {
+            instanceList.add(data2);
+        }
+
+        return updateAll(instanceList);
     }
 
 {{# each self.allSingleRelations as | relation | }}
