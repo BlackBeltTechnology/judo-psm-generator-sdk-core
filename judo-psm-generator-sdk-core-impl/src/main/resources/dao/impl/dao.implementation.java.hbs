@@ -47,6 +47,13 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritDoc}
      */
+    public void delete(java.util.UUID identifier) {
+        dao.delete(getEClass(FQ_NAME), identifier);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public java.util.List<{{ namedElementApiFqName self }}> getAll() {
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = dao.getAllOf(getEClass(FQ_NAME));
         return java.util.Collections.unmodifiableList(payloads.stream().map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload)).collect(java.util.stream.Collectors.toList()));
@@ -59,11 +66,18 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         return dao.countAllOf(getEClass(FQ_NAME));
     }
 
-     /**
-      * {@inheritDoc}
-      */
+    /**
+     * {@inheritDoc}
+     */
     public java.util.Optional<{{ namedElementApiFqName self }}> getById({{ identifierClassFqName self }} id) {
-        java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.getByIdentifier(getEClass(FQ_NAME), (java.util.UUID) id.getIdentifier());
+        return getById((java.util.UUID) id.getIdentifier());
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.Optional<{{ namedElementApiFqName self }}> getById(java.util.UUID id) {
+        java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.getByIdentifier(getEClass(FQ_NAME), id);
         if (payload.isPresent()) {
             return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload.get()));
         } else {
