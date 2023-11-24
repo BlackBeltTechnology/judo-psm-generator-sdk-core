@@ -20,12 +20,19 @@ public interface {{ builderForCreateName self }} {
     {{# unless attribute.isDerivedAttribute }}
     {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
     /**
+     {{# if attribute.attributeTargetBareTypeIsString }}
+     *  Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderForCreateName self }} } instance to the formatted {@link java.lang.String } value and the returns the updated builder instance.
+     {{ else }}
      * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderForCreateName self }} } instance and the returns the updated builder instance.
+     {{/ if }}
      *
      * @param {{ namedElementVariableName attribute }} of the {@link {{ forCreateName self }} } to be set
+     {{# if attribute.attributeTargetBareTypeIsString }}
+     * @param args Arguments to be substituted into '{{ namedElementVariableName attribute }}'.
+     {{/ if }}
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{ builderForCreateName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }});
+    {{ builderForCreateName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
     {{/ unless }}
     {{/ unless }}
 
