@@ -25,7 +25,7 @@ public interface {{ daoName self }} {
      * Creates new instances of a(n) {@link {{ className self }} }.
      *
      * @param data   An {@link java.lang.Iterable } of {@link {{ forCreateName self }} } instances to create
-     * @return       {@link java.util.List } of {@link {{ className self }} } The created instances
+     * @return       The created {@link {{ className self }} } instances as {@link java.util.List }
      */
     java.util.List<{{ className self }}> createAll(java.lang.Iterable<{{ forCreateName self }}> data);
 
@@ -35,7 +35,7 @@ public interface {{ daoName self }} {
      * @param data1   First {@link {{ forCreateName self }} } instance to create
      * @param data2   Second {@link {{ forCreateName self }} } instance to create
      * @param data    The other {@link {{ forCreateName self }} } instance(s) to create
-     * @return        {@link java.util.List } of {@link {{ className self }} } The created instances
+     * @return        The created {@link {{ className self }} } instances as {@link java.util.List }
      */
     java.util.List<{{ className self }}> createAll({{ forCreateName self }} data1, {{ forCreateName self }} data2, {{ forCreateName self }}... data);
 
@@ -139,7 +139,7 @@ public interface {{ daoName self }} {
      * Updates {@link {{ className self }} } instances.
      *
      * @param data   An {@link java.lang.Iterable } of {@link {{ className self }} } instances to update
-     * @return       {@link java.util.List } of {@link {{ className self }} } The updated instances
+     * @return       The updated {@link {{ className self }} } instances as{@link java.util.List }
      */
     java.util.List<{{ className self }}> updateAll(java.lang.Iterable<{{ className self }}> data);
 
@@ -149,7 +149,7 @@ public interface {{ daoName self }} {
      * @param data1   First {@link {{ forCreateName self }} } instance to update
      * @param data2   Second {@link {{ forCreateName self }} } instance to update
      * @param data    {@link {{ forCreateName self }} } instance(s) to update
-     * @return        {@link java.util.List } of {@link {{ className self }} } The created instances
+     * @return        The updated {@link {{ className self }} } instances as{@link java.util.List }
      */
     java.util.List<{{ className self }}> updateAll({{ className self }} data1, {{ className self }} data2, {{ className self }}... data);
 
