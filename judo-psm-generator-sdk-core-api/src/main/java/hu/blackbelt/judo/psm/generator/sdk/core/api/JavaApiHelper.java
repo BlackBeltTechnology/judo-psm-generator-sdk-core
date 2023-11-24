@@ -470,4 +470,13 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return className(transferObjectType) + "ForCreateBuilder";
     }
 
+    public static String orderClassName(TransferObjectType transferObjectType) {
+        return className(transferObjectType) + "Order";
+    }
+
+    public static String orderClassFqName(TransferObjectType transferObjectType) {
+        return classFqName(transferObjectType) + "Order";
+    }
+
+
 }
