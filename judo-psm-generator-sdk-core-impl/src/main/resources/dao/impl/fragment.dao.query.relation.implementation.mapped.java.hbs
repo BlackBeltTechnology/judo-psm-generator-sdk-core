@@ -23,8 +23,8 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 }
 
 /**
-* {@inheritDoc}
-*/
+ * {@inheritDoc}
+ */
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null);
 }

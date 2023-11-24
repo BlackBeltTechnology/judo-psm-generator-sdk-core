@@ -10,21 +10,21 @@
 {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter);
 
 /**
-* Query derived referenced instance: {{ relation.name }}.
-*
-* @param id of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
-* @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
-* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
-*/
+ * Query derived referenced instance: {{ relation.name }}.
+ *
+ * @param id of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+ */
 {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id, {{ relationParameterTypeFqName relation }} parameter);
 
 /**
-* Query derived referenced instance: {{ relation.name }}.
-*
-* @param instance of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
-* @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
-* @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
-*/
+ * Query derived referenced instance: {{ relation.name }}.
+ *
+ * @param instance of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+ */
 {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ className self }} object, {{ relationParameterTypeFqName relation }} parameter);
 
 {{/ if }}
