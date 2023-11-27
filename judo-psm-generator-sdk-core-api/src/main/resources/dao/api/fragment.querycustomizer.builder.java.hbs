@@ -19,6 +19,16 @@
 {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter);
 
 {{# if queryCustomizer.hasAttribute }}
+
+/**
+ * Order results.
+ *
+ * @param attribute order by attribute
+ * @param order Enum representing ordering options
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute, {{ orderEnumFqName model }} order);
+
 /**
  * Order results.
  *
