@@ -9,7 +9,16 @@
 {{ queryCustomizerRetTypeName }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter);
     {{/if}}
 {{/ each }}
-
+{{# if queryCustomizer.hasAttribute }}
+/**
+ * Filter by attribute name.
+ *
+ * @param name name of the attribute
+ * @param filter filter criteria
+ * @return query customizer (builder)
+ */
+public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.blackbelt.judo.sdk.query.Filter filter);
+{{/ if }}
 /**
  * Filter by custom filter.
  *
