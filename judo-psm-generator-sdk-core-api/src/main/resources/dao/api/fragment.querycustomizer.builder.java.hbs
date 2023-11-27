@@ -32,6 +32,15 @@ public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.b
 /**
  * Order results.
  *
+ * @param attribute order by attribute name
+ * @param order Enum representing ordering options
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerRetTypeName }} orderByName(java.lang.String attribute, {{ orderEnumFqName model }} order);
+
+/**
+ * Order results.
+ *
  * @param attribute order by attribute
  * @param order Enum representing ordering options
  * @return query customizer (builder)

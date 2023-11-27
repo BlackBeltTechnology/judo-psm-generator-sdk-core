@@ -38,6 +38,21 @@ public {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter) 
 {{# if queryCustomizer.hasAttribute }}
 
 /**
+* {@inheritDoc}
+*/
+public {{ queryCustomizerRetTypeName }} orderByName(java.lang.String attribute, {{ orderEnumFqName model }} order) {
+    java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
+    if (java.util.Arrays.stream({{ attributeClassFqName queryCustomizer }}.values()).noneMatch(e -> e.getName().equals(attribute))) {
+        throw new RuntimeException("No enum constant for {{attributeClassFqName queryCustomizer}}#" + attribute);
+    }
+    orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
+    .attribute(asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + attribute).get())
+    .descending(order == {{ orderEnumFqName model }}.DESC)
+    .build());
+    return this;
+}
+
+/**
  * {@inheritDoc}
  */
 public {{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute, {{ orderEnumFqName model }} order) {
