@@ -1,4 +1,13 @@
 {{# if relation.hasParam }}
+
+
+/**
+ * {@inheritDoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter);
+}
+
 /**
  * {@inheritDoc}
  */
@@ -13,6 +22,12 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), parameter);
 }
 
+/**
+ * {@inheritDoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null);
+}
 
 /**
  * {@inheritDoc}
@@ -29,6 +44,13 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 }
 
 {{ else }}
+
+/**
+ * {@inheritDoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id);
+}
 
 /**
  * {@inheritDoc}
