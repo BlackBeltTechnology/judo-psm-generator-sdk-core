@@ -47,12 +47,12 @@ public class {{ maskClassName self }} extends java.util.TreeMap<java.lang.String
 
 {{# if self.hasEmbeddedMappedRelation }}
     /**
-    * Include (aggregated) relation '{{ relation.name }}'.
-    *
-    * @param name name of included (aggregated) relation
-    * @param mask mask of a relation type
-    * @return {@link {{ maskClassName self }} } mask (builder)
-    */
+     * Include (aggregated) relation '{{ relation.name }}'.
+     *
+     * @param name name of included (aggregated) relation
+     * @param mask mask of a relation type
+     * @return {@link {{ maskClassName self }} } mask (builder)
+     */
     public {{ maskClassName self }} addByName(java.lang.String name, java.util.TreeMap<java.lang.String, java.lang.Object> mask) {
         put(name, mask);
         return this;

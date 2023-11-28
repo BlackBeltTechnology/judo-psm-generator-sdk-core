@@ -38,8 +38,8 @@ public {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter) 
 {{# if queryCustomizer.hasAttribute }}
 
 /**
-* {@inheritDoc}
-*/
+ * {@inheritDoc}
+ */
 public {{ queryCustomizerRetTypeName }} orderByName(java.lang.String name, {{ orderEnumFqName model }} order) {
     java.util.Objects.requireNonNull(name, "Attribute must not be null");
     java.util.Optional<org.eclipse.emf.ecore.EAttribute> attribute = asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + name);
