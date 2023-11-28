@@ -18,8 +18,8 @@ public {{ queryCustomizerRetTypeName }} filterBy{{ attribute.name.firstToUpperCa
 public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.blackbelt.judo.sdk.query.Filter filter) {
     java.util.Objects.requireNonNull(filter, "Filter must not be null");
     java.util.Objects.requireNonNull(name, "Name must not be null");
-    if (java.util.Arrays.stream({{ attributeClassFqName queryCustomizer }}.values()).noneMatch(e -> e.getName().equals(name))) {
-        throw new RuntimeException("No enum constant for " + name);
+    if(asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + name).isEmpty()) {
+        throw new RuntimeException("No enum constant for {{attributeClassFqName queryCustomizer}}#" + name);
     }
     filters.add(filter.toString(hu.blackbelt.judo.sdk.query.Filter.THIS_NAME + "." + name));
     return this;
@@ -40,13 +40,14 @@ public {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter) 
 /**
 * {@inheritDoc}
 */
-public {{ queryCustomizerRetTypeName }} orderByName(java.lang.String attribute, {{ orderEnumFqName model }} order) {
-    java.util.Objects.requireNonNull(attribute, "Attribute must not be null");
-    if (java.util.Arrays.stream({{ attributeClassFqName queryCustomizer }}.values()).noneMatch(e -> e.getName().equals(attribute))) {
-        throw new RuntimeException("No enum constant for {{attributeClassFqName queryCustomizer}}#" + attribute);
+public {{ queryCustomizerRetTypeName }} orderByName(java.lang.String name, {{ orderEnumFqName model }} order) {
+    java.util.Objects.requireNonNull(name, "Attribute must not be null");
+    java.util.Optional<org.eclipse.emf.ecore.EAttribute> attribute = asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + name);
+    if(attribute.isEmpty()) {
+        throw new RuntimeException("No enum constant for {{attributeClassFqName queryCustomizer}}#" + name);
     }
     orderByList.add(hu.blackbelt.judo.dao.api.DAO.OrderBy.builder()
-    .attribute(asmUtils.resolveAttribute("{{ namedElementAsmName queryCustomizer }}#" + attribute).get())
+    .attribute(attribute.get())
     .descending(order == {{ orderEnumFqName model }}.DESC)
     .build());
     return this;
