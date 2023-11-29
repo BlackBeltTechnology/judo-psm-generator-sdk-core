@@ -32,6 +32,39 @@ public class {{ maskClassName self }} extends java.util.TreeMap<java.lang.String
     }
 {{/ each }}
 
+{{# if self.hasStoredOrDerivedAttribute }}
+    /**
+     * Include attribute by name.
+     *
+     * @param name name of a stored or calculated member
+     * @return {@link {{ maskClassName self }} } mask (builder)
+     */
+    public {{ maskClassName self }} addByName(java.lang.String name) {
+        if (java.util.Arrays.stream({{ attributeClassFqName self }}.values()).noneMatch(e -> e.getName().equals(name))) {
+            throw new RuntimeException("No enum constant for {{attributeClassFqName self}}#" + name);
+        }
+        put(name, true);
+        return this;
+    }
+{{/if}}
+
+{{# if self.hasEmbeddedMappedRelation }}
+    /**
+     * Include (aggregated) relation by name.
+     *
+     * @param name name of included (aggregated) relation
+     * @param mask mask of a relation type
+     * @return {@link {{ maskClassName self }} } mask (builder)
+     */
+    public {{ maskClassName self }} addByName(java.lang.String name, java.util.TreeMap<java.lang.String, java.lang.Object> mask) {
+        if (java.util.Arrays.stream({{ referenceClassFqName self }}.values()).noneMatch(e -> e.getName().equals(name))) {
+            throw new RuntimeException("No enum constant for {{referenceClassFqName self}}#" + name);
+        }
+        put(name, mask);
+        return this;
+    }
+{{/if}}
+
     /**
      * Get empty mask of {{ className self }} for query customizer.
      *
