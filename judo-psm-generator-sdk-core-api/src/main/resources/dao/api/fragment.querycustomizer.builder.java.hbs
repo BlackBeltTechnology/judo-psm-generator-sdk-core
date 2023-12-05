@@ -9,7 +9,16 @@
 {{ queryCustomizerRetTypeName }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter);
     {{/if}}
 {{/ each }}
-
+{{# if queryCustomizer.hasAttribute }}
+/**
+ * Filter by attribute name.
+ *
+ * @param name name of the attribute
+ * @param filter filter criteria
+ * @return query customizer (builder)
+ */
+public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.blackbelt.judo.sdk.query.Filter filter);
+{{/ if }}
 /**
  * Filter by custom filter.
  *
@@ -19,6 +28,25 @@
 {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter);
 
 {{# if queryCustomizer.hasAttribute }}
+
+/**
+ * Order results.
+ *
+ * @param attribute order by attribute name
+ * @param order Enum representing ordering options
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerRetTypeName }} orderByName(java.lang.String attribute, {{ orderEnumFqName model }} order);
+
+/**
+ * Order results.
+ *
+ * @param attribute order by attribute
+ * @param order Enum representing ordering options
+ * @return query customizer (builder)
+ */
+{{ queryCustomizerRetTypeName }} orderBy({{ attributeClassFqName queryCustomizer }} attribute, {{ orderEnumFqName model }} order);
+
 /**
  * Order results.
  *

@@ -142,6 +142,15 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
 
+    public static boolean hasStoredOrDerivedAttribute(TransferObjectType transferObjectType) {
+        return !allStoredAndDerivedAttributes(transferObjectType).isEmpty();
+    }
+
+    public static boolean hasEmbeddedMappedRelation(TransferObjectType transferObjectType) {
+        return !allEmbeddedMappedRelation(transferObjectType).isEmpty();
+    }
+
+
 /*
     public static void collectOperations(TransferObjectType transferObjectType, Set<TransferOperation> operations) {
 

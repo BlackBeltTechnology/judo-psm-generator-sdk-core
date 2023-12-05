@@ -7,30 +7,38 @@ package {{ namedElementImplPackageName self.container }};
 */
 public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementImplPackageName self.target }}.{{ queryCustomizerImplName self.target }} implements {{ relationQueryCustomizerFqName self }} {
     {{# if self.container.isMapped }}
-    private {{ identifierClassFqName self.container }} id;
+    private java.util.UUID id;
     {{/ if }}
     {{# if self.hasParam }}
     private {{ relationParameterTypeFqName self }} parameter = null;
+    {{/ if  }}
 
+    {{# if self.container.isMapped }}
     public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator{{# if self.container.isMapped }}, {{ identifierClassFqName self.container }} id{{/ if}}) {
+        this(asmUtils, dao, payloadValidator, (java.util.UUID) id.getIdentifier(){{# if self.hasParam }}, null{{/ if }});
+    }
+    {{# if self.hasParam }}
+        public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator,{{ identifierClassFqName self.container }} id, {{ relationParameterTypeFqName self }} parameter) {
+            this(asmUtils, dao, payloadValidator, (java.util.UUID) id.getIdentifier(), parameter);
+        }
+    {{/ if}}
+    {{/ if}}
+
+    {{# if self.hasParam }}
+    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator{{# if self.container.isMapped }}, java.util.UUID id{{/ if}}) {
         this(asmUtils, dao, payloadValidator{{# if self.container.isMapped }}, id{{/ if}}, null);
     }
+    {{/ if}}
 
-    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{# if self.container.isMapped }}{{ identifierClassFqName self.container }} id, {{/ if}}{{ relationParameterTypeFqName self }} parameter) {
+    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator{{# if self.container.isMapped }}, java.util.UUID id{{/ if}}{{# if self.hasParam }}, {{ relationParameterTypeFqName self }} parameter{{/ if}}) {
         super(asmUtils, dao, payloadValidator);
         {{# if self.container.isMapped }}
         this.id = id;
         {{/ if }}
+        {{# if self.hasParam }}
         this.parameter = parameter;
+        {{/ if  }}
     }
-    {{ else }}
-    public {{ relationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator{{# if self.container.isMapped }}, {{ identifierClassFqName self.container }} id{{/ if}}) {
-        super(asmUtils, dao, payloadValidator);
-        {{# if self.container.isMapped }}
-        this.id = id;
-        {{/ if }}
-    }
-    {{/ if }}
 
     /**
      * {@inheritDoc}
@@ -74,7 +82,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
 
         return java.util.Collections.unmodifiableList(
             {{# if self.container.isMapped }}
-            dao.searchNavigationResultAt((java.util.UUID) id.getIdentifier(), asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+            dao.searchNavigationResultAt(id, asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
             {{ else }}
             dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
             {{/ if }}
@@ -125,7 +133,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
         }
         {{/ if }}
         {{# if self.container.isMapped }}
-        return dao.countNavigationResultAt((java.util.UUID) id.getIdentifier(), asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+        return dao.countNavigationResultAt(id, asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
         {{ else }}
         return dao.countReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
         {{/ if }}
