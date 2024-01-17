@@ -18,6 +18,7 @@ package {{ emptyCustomOperationOsgiPackageName self }};
 @org.osgi.service.component.annotations.Component(immediate = true, service = {{ transferOperationFqName self }}.class)
 public class {{ emptyCustomOperationOsgiName self }} implements {{ transferOperationFqName self }} {
 
+    @Override
     public {{{ extendedMethod self }}} {{ operationThrows self }} {
         throw new java.lang.UnsupportedOperationException("Operation not implemented: {{ operationsExchangeFunctionsOsgiPackageName self }}.{{ operationsExchangeFunctionsOsgiName self }}");
     }
