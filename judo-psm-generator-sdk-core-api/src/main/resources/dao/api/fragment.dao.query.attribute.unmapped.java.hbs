@@ -5,14 +5,14 @@
  * @param parameter query parameters
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter);
 
 /**
  * Query {{ attribute.name }} with default parameter
  *
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}();
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}();
 
 {{ else }}
 /**
@@ -20,6 +20,6 @@
  *
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}();
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}();
 
 {{/ if }}

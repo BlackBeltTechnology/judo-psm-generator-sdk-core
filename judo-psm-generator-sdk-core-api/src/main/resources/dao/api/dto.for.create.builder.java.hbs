@@ -32,7 +32,10 @@ public interface {{ builderForCreateName self }} {
      {{/ if }}
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{ builderForCreateName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
+    {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ attribute.name }}" )
+    {{/ if }}
+    {{ builderForCreateName self }} with{{ attribute.name.safeName.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
     {{/ unless }}
     {{/ unless }}
 
@@ -45,7 +48,10 @@ public interface {{ builderForCreateName self }} {
      * @param {{ namedElementVariableNameForCreate relation }} The relation {{{ relation.name }}} to be set
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
+    {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
+    {{/ if }}
+    {{ builderForCreateName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
 
     {{# if relation.collection}}
     /**
@@ -55,7 +61,10 @@ public interface {{ builderForCreateName self }} {
      * @param rest  The other instance(s) to add to {{{ relation.name }}}
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{ builderForCreateName self }} addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
+    {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
+    {{/ if }}
+    {{ builderForCreateName self }} addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
     {{/ if }}
 
     {{/ unless }}
@@ -69,7 +78,10 @@ public interface {{ builderForCreateName self }} {
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
+    {{/ if }}
+    {{ builderForCreateName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
 
     {{/ unless }}
 {{/ each }}
@@ -81,7 +93,10 @@ public interface {{ builderForCreateName self }} {
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{ builderForCreateName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
+    {{/ if }}
+    {{ builderForCreateName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
 
     {{/ unless }}
 {{/ each }}

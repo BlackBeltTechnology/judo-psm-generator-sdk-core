@@ -4,26 +4,26 @@
 * @param object  the {@link {{ className self }} } instance that the  {@link {{ relationTargetBareTypeDefinition relation }} } instances are linked to
 * @return number of {@link {{ relationTargetBareTypeDefinition relation }} } instances
 */
-long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
+long count{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object);
 
 {{# if relation.isCreateAllowed }}
 /**
-* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.safeName.firstToUpperCase }}.
 *
 * @param object the {@link {{ className self }} } that the new instances will be linked to
 * @param relatedObjects a collection of {@link {{ relationTargetForCreateTypeDefinition relation }} } instances to create
 * @return immutable collection of created {@link {{ relationTargetBareTypeDefinition relation }} } instances
 */
-{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObjects);
+{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObjects);
 
 /**
-* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.firstToUpperCase }}.
+* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.safeName.firstToUpperCase }}.
 *
 * @param object the {@link {{ className self }} } that the new instances will be linked to
 * @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be create
 * @return a {@link {{ relationTargetBareTypeDefinition relation }} } instance
 */
-{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject);
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject);
 {{/ if }}
 
 {{# if relation.isRemoveAllowed }}
@@ -33,7 +33,7 @@ long count{{ relation.name.firstToUpperCase }}({{ className self }} object);
  * @param object the {@link {{ className self }} } that the {@link {{ relationTargetBareTypeDefinition relation }} } instances are linked to
  * @param relatedObjects collection of {@link {{ relationTargetBareTypeDefinition relation }} } instances to be remove
  */
-void remove{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObjects);
+void remove{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObjects);
 
 /**
  * Removes the given {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name }}.
@@ -41,7 +41,7 @@ void remove{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{
  * @param object the {@link {{ className self }} } that the {@link {{ relationTargetBareTypeDefinition relation }} } instance is linked to
  * @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be remove
  */
-void remove{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
+void remove{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
 {{/ if }}
 
 {{# if relation.isAddAllowed }}
@@ -51,7 +51,7 @@ void remove{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{
  * @param object the {@link {{ className self }} } that has a collection of {@link {{ relationTargetBareTypeDefinition relation }} } instances
  * @param relatedObjects collection of {@link {{ relationTargetBareTypeDefinition relation }} } instances to be added
  */
-void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObjects);
+void add{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetTypeDefinition relation }}} relatedObjects);
 
 /**
  * Adds {@link {{ relationTargetBareTypeDefinition relation }} } instances to the '{{ relation.name }}' collection of a(n) {@link {{ className self }} } instance.
@@ -59,7 +59,7 @@ void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ re
  * @param object the {@link {{ className self }} } that has a one {@link {{ relationTargetBareTypeDefinition relation }} } instance
  * @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be added
  */
-void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
+void add{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject);
 {{/ if }}
 
 {{# if relation.relationHasRange }}
@@ -69,7 +69,7 @@ void add{{ relation.name.firstToUpperCase }}({{ className self }} object, {{{ re
  * @param object the {@link {{ className self }} } that has a {@link {{ relationTargetBareTypeDefinition relation }} } instance
  * @return a list of {@link {{{ relationTargetBareTypeDefinition relation }}} } instances
  */
-java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object);
+java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object);
 
 /**
  * Returns the number of the range of the '{{ relation.name }}' relation of a(n) {@link {{ className self }} } instance
@@ -77,6 +77,6 @@ java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ r
  * @param object the {@link {{ className self }} } that has a {@link {{ relationTargetBareTypeDefinition relation }} } instance
  * @return a list of {@link {{{ relationTargetBareTypeDefinition relation }}} } instances
  */
-long countRangeOf{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object);
+long countRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object);
 
 {{/ if }}

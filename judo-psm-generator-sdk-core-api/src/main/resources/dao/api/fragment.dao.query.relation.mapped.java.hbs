@@ -7,7 +7,7 @@
  * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
  * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
@@ -16,7 +16,7 @@
  * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
  * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id, {{ relationParameterTypeFqName relation }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassName self }} id, {{ relationParameterTypeFqName relation }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
@@ -25,7 +25,7 @@
  * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
  * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
  */
-{{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object, {{ relationParameterTypeFqName relation }} parameter);
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{ relationParameterTypeFqName relation }} parameter);
 
 {{/ if }}
 {{# if relation.hasParam }}
@@ -43,7 +43,7 @@
  * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
  */
 {{/ if }}
-{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id);
+{{ relationQueryCustomizerName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id);
 
 {{# if relation.hasParam }}
 /**
@@ -60,7 +60,7 @@
  * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
  */
 {{/ if }}
-{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassName self }} id);
+{{ relationQueryCustomizerName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassName self }} id);
 
 {{# if relation.hasParam }}
 /**
@@ -77,4 +77,4 @@
  * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
  */
 {{/ if }}
-{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}({{ className self }} object);
+{{ relationQueryCustomizerName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object);
