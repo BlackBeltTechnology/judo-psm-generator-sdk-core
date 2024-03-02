@@ -4,42 +4,42 @@
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), parameter);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), null);
 }
 
@@ -48,21 +48,21 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier());
 }
 {{/ if }}
