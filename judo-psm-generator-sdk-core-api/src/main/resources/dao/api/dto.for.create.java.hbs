@@ -91,9 +91,6 @@ public interface {{ forCreateName self }} {
      * @param first The first instance to add to {{{ relation.name }}}
      * @param rest  The other instance(s) to add to {{{ relation.name }}}
     */
-    {{# if isKeyAnnotationNeeded attribute.name }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
     void addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
 
     /**
@@ -102,9 +99,6 @@ public interface {{ forCreateName self }} {
     * @param first The first instance to remove from {{{ relation.name }}}
     * @param rest The other instance(s) to remove from {{{ relation.name }}}
     */
-    {{# if isKeyAnnotationNeeded attribute.name }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
     void removeFrom{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
     {{/ if }}
     {{/ unless }}

@@ -26,9 +26,6 @@ public class {{ maskClassName self }} extends java.util.TreeMap<java.lang.String
      * @param mask mask of relation type
      * @return {@link {{ maskClassName self }} } mask (builder)
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
     public {{ maskClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{ relationTargetBareTypeDefinition relation }}Mask mask) {
         put({{ referenceClassName self }}.{{ relation.name.camelCaseToSnakeCase }}.getName(), mask);
         return this;

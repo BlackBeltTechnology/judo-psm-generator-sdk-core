@@ -48,9 +48,6 @@ public interface {{ builderForCreateName self }} {
      * @param {{ namedElementVariableNameForCreate relation }} The relation {{{ relation.name }}} to be set
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
     {{ builderForCreateName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
 
     {{# if relation.collection}}
@@ -61,9 +58,6 @@ public interface {{ builderForCreateName self }} {
      * @param rest  The other instance(s) to add to {{{ relation.name }}}
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
     {{ builderForCreateName self }} addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
     {{/ if }}
 
@@ -78,9 +72,6 @@ public interface {{ builderForCreateName self }} {
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
     {{ builderForCreateName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
 
     {{/ unless }}
@@ -93,9 +84,6 @@ public interface {{ builderForCreateName self }} {
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
     {{ builderForCreateName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
 
     {{/ unless }}
