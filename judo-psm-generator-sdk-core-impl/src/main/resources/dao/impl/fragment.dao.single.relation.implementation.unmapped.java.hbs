@@ -2,7 +2,7 @@
 /**
 * {@inheritDoc}
 */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
     java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
@@ -19,7 +19,7 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 /**
 * {@inheritDoc}
 */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}() {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}() {
     java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}

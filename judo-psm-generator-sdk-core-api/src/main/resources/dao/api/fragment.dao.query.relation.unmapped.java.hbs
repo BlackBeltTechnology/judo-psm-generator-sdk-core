@@ -5,14 +5,14 @@
  * @param id of the {@link {{ className self }} } instance where the {@link {{ className relation.target }} } over {{ relation.name }} relation
  * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
 */
-{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter);
+{{ relationQueryCustomizerName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
  *
  * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
  */
-{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}();
+{{ relationQueryCustomizerName relation }} query{{ relation.name.safeName.firstToUpperCase }}();
 
 {{ else }}
 
@@ -21,5 +21,5 @@
  *
  * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
  */
-{{ relationQueryCustomizerName relation }} query{{ relation.name.firstToUpperCase }}();
+{{ relationQueryCustomizerName relation }} query{{ relation.name.safeName.firstToUpperCase }}();
 {{/ if }}

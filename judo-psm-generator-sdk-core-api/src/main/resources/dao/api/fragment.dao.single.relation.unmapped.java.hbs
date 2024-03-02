@@ -5,7 +5,7 @@
 * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
 * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
 */
-{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter);
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter);
 
 {{ else }}
 
@@ -14,6 +14,6 @@
 *
 * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
 */
-{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}();
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}();
 
 {{/ if }}
