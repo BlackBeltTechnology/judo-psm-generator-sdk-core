@@ -33,9 +33,6 @@ public interface {{ builderClassName self }} {
          {{/ if }}
          * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
          */
-        {{# if isKeyAnnotationNeeded attribute.name }}
-        @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ attribute.name }}" )
-        {{/ if }}
         {{ builderClassName self }} with{{ attribute.name.safeName.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
         {{/ unless }}
     {{/ unless }}
