@@ -56,7 +56,10 @@ public interface {{ className self }} {
      *
      * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetBareTypeDefinition relation }} }
      */
-    {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.firstToUpperCase }}();
+    {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
+    {{/ if }}
+    {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.safeName.firstToUpperCase }}();
         {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
@@ -64,7 +67,10 @@ public interface {{ className self }} {
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
             {{# if relation.collection }}
-    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+                {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
+                {{/ if }}
+    void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
 
     /**
     * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
@@ -72,7 +78,7 @@ public interface {{ className self }} {
     * @param first The first instance to add to {{{ relation.name }}}
     * @param rest The other instance(s) to add to {{{ relation.name }}}
     */
-    void addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
+    void addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
 
     /**
     * Remove instance(es) from the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
@@ -80,10 +86,13 @@ public interface {{ className self }} {
     * @param first The first instance to remove from {{{ relation.name }}}
     * @param rest The other instance(s) to remove from {{{ relation.name }}}
     */
-    void removeFrom{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
+    void removeFrom{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
 
             {{ else }}
-    void set{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+                {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
+                {{/ if }}
+    void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
             {{/ if}}
         {{/ unless }}
     {{/ each }}
@@ -95,7 +104,10 @@ public interface {{ className self }} {
      *
      * @return The {{# if attribute.isOptionalAttribute }} {@link java.util.Optional} of {{/if}}value of {{{ attribute.name }}} attribute
      */
-    {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.firstToUpperCase }}();
+    {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ attribute.name }}" )
+    {{/ if }}
+    {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.safeName.firstToUpperCase }}();
 
     {{/ unless }}
     {{# unless attribute.isDerivedAttribute }}
@@ -111,7 +123,10 @@ public interface {{ className self }} {
      * @param args Arguments to be substituted into '{{ namedElementVariableName attribute }}'.
      {{/ if }}
      */
-    void set{{ attribute.name.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
+    {{# if isKeyAnnotationNeeded attribute.name }}
+    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ attribute.name }}" )
+    {{/ if }}
+    void set{{ attribute.name.safeName.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
 
     {{/ unless }}
     {{/ each }}
