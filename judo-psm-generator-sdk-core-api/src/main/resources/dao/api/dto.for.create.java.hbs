@@ -69,7 +69,7 @@ public interface {{ forCreateName self }} {
      *
      * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetForCreateTypeDefinition relation }} }
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
+    {{# if isKeyAnnotationNeeded relation.name }}
     @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
     {{/ if }}
     {{{ relationTargetForCreateTypeDefinition relation }}} get{{ relation.name.safeName.firstToUpperCase }}();
@@ -79,7 +79,7 @@ public interface {{ forCreateName self }} {
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
+    {{# if isKeyAnnotationNeeded relation.name }}
     @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
     {{/ if }}
     void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
@@ -145,7 +145,7 @@ public interface {{ forCreateName self }} {
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
+    {{# if isKeyAnnotationNeeded relation.name }}
     @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
     {{/ if }}
     void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
@@ -159,7 +159,7 @@ public interface {{ forCreateName self }} {
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
+    {{# if isKeyAnnotationNeeded relation.name }}
     @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
     {{/ if }}
     void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});

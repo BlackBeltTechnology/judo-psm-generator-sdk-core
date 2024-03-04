@@ -56,7 +56,7 @@ public interface {{ className self }} {
      *
      * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetBareTypeDefinition relation }} }
      */
-    {{# if isKeyAnnotationNeeded attribute.name }}
+    {{# if isKeyAnnotationNeeded relation.name }}
     @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
     {{/ if }}
     {{{ relationTargetTypeDefinition relation }}} get{{ relation.name.safeName.firstToUpperCase }}();
@@ -67,7 +67,7 @@ public interface {{ className self }} {
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
             {{# if relation.collection }}
-                {{# if isKeyAnnotationNeeded attribute.name }}
+                {{# if isKeyAnnotationNeeded relation.name }}
     @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
                 {{/ if }}
     void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
@@ -89,7 +89,7 @@ public interface {{ className self }} {
     void removeFrom{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
 
             {{ else }}
-                {{# if isKeyAnnotationNeeded attribute.name }}
+                {{# if isKeyAnnotationNeeded relation.name }}
     @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
                 {{/ if }}
     void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
