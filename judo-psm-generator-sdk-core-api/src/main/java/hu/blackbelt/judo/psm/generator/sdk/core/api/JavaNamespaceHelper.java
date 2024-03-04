@@ -135,4 +135,8 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
         return safeName(StringUtils.uncapitalize(namedElement.getName()) + "ForCreate");
     }
 
+    public static Boolean isKeyAnnotationNeeded(NamedElement namedElement) {
+        return safeName(namedElement.getName()).endsWith("_");
+    }
+
 }

@@ -6,7 +6,7 @@
   * @param parameter query parameters
   * @return value
   */
- {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter);
+ {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter);
 
 /**
  * Query {{ attribute.name }} from the given instance identifier and parameter
@@ -15,7 +15,7 @@
  * @param parameter query parameters
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ identifierClassName self }} id, {{ attributeParameterTypeFqName attribute }} parameter);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierClassName self }} id, {{ attributeParameterTypeFqName attribute }} parameter);
 
 /**
  * Query {{ attribute.name }} from the given instance and parameter
@@ -24,7 +24,7 @@
  * @param parameter query parameters
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ className self }} object, {{ attributeParameterTypeFqName attribute }} parameter);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ className self }} object, {{ attributeParameterTypeFqName attribute }} parameter);
 {{/ if }}
 
 /**
@@ -33,7 +33,7 @@
  * @param id id of instance.
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}(java.util.UUID id);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id);
 
 /**
  * Query {{ attribute.name }} from the given instance identifier {{# if attribute.hasParam }}and default parameter{{/ if }}
@@ -41,7 +41,7 @@
  * @param identifier identifier of instance.
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ identifierClassName self }} id);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierClassName self }} id);
 
 /**
  * Query {{ attribute.name }} from the given instance {{# if attribute.hasParam }}and default parameter{{/ if }}
@@ -49,5 +49,5 @@
  * @param instance instance.
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ className self }} object);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ className self }} object);
 

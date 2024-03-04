@@ -3,7 +3,7 @@
 /**
  * {@inheritDoc}
  */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
     java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
@@ -18,21 +18,21 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter) {
-    return query{{ relation.name.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), parameter);
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), parameter);
 }
 
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter) {
-    return query{{ relation.name.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), parameter);
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), parameter);
 }
 
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
     java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
@@ -47,15 +47,15 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    return query{{ relation.name.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
 }
 
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return query{{ relation.name.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
 }
 
 {{ else }}
@@ -63,7 +63,7 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 /**
  * {@inheritDoc}
  */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}(java.util.UUID id) {
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
     java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
@@ -78,15 +78,15 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    return query{{ relation.name.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
 }
 
 /**
 * {@inheritDoc}
 */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return query{{ relation.name.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
 }
 {{/ if }}
 
@@ -94,7 +94,7 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.first
 /**
  * {@inheritDoc}
  */
-public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject) {
+public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject) {
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(relatedObject));
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
@@ -113,7 +113,7 @@ public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.
 /**
  * {@inheritDoc}
  */
-public void set{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject) {
+public void set{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetBareTypeDefinition relation }}} relatedObject) {
     dao.setReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}"), (java.util.UUID) object.identifier().getIdentifier(), java.util.Arrays.asList((java.util.UUID) relatedObject.identifier().getIdentifier()));
 }
 {{/if}}
@@ -122,7 +122,7 @@ public void set{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName sel
 /**
  * {@inheritDoc}
  */
-public void unset{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+public void unset{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     dao.unsetReference(hu.blackbelt.judo.sdk.SdkUtil.getReference(getEClass(FQ_NAME), "{{ relation.name }}"), (java.util.UUID) object.identifier().getIdentifier());
 }
 {{/if}}
@@ -131,7 +131,7 @@ public void unset{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName s
 /**
  * {@inheritDoc}
  */
-public java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+public java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(object));
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
@@ -142,7 +142,7 @@ public java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRang
 /**
  * {@inheritDoc}
  */
-public long countRangeOf{{ relation.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+public long countRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(object));
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");

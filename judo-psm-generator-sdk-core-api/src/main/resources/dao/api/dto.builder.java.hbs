@@ -33,7 +33,7 @@ public interface {{ builderClassName self }} {
          {{/ if }}
          * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
          */
-        {{ builderClassName self }} with{{ attribute.name.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
+        {{ builderClassName self }} with{{ attribute.name.safeName.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
         {{/ unless }}
     {{/ unless }}
 {{/ each }}
@@ -47,7 +47,7 @@ public interface {{ builderClassName self }} {
      * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
      */
         {{# if relation.collection }}
-    {{ builderClassName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    {{ builderClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
 
     /**
      * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
@@ -56,9 +56,9 @@ public interface {{ builderClassName self }} {
      * @param rest  The other instance(s) to add to {{{ relation.name }}}
      * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
      */
-    {{ builderClassName self }} addTo{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
+    {{ builderClassName self }} addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
         {{ else }}
-    {{ builderClassName self }} with{{ relation.name.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    {{ builderClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
         {{/ if }}
     {{/ unless }}
 {{/ each }}

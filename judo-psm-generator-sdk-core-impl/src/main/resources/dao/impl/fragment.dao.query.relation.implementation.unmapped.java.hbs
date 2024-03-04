@@ -2,14 +2,14 @@
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}() {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}() {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator);
 }
 
@@ -18,7 +18,7 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstT
 /**
  * {@inheritDoc}
  */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.firstToUpperCase }}() {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}() {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator);
 }
 
