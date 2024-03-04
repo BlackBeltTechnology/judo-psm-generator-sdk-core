@@ -4,7 +4,7 @@
  * {@inheritDoc}
  */
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter) {
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter) {
 java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
     .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
     .instanceIds(java.util.Collections.singleton(id))
@@ -17,40 +17,40 @@ java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getECl
  * {@inheritDoc}
  */
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ attributeParameterTypeFqName attribute }} parameter) {
-    return query{{ attribute.name.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), parameter);
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ attributeParameterTypeFqName attribute }} parameter) {
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), parameter);
 }
 
 
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ attributeParameterTypeFqName attribute }} parameter) {
-    return query{{ attribute.name.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), parameter);
-}
-
-/**
- * {@inheritDoc}
- */
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}(java.util.UUID id) {
-    return query{{ attribute.name.firstToUpperCase }}(id, null);
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ attributeParameterTypeFqName attribute }} parameter) {
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), parameter);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    return query{{ attribute.name.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), null);
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id) {
+    return query{{ attribute.name.safeName.firstToUpperCase }}(id, null);
 }
 
 /**
  * {@inheritDoc}
  */
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return query{{ attribute.name.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), null);
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), null);
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), null);
 }
 
 {{ else }}
 
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}(java.util.UUID id) {
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id) {
     java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
     .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
     .instanceIds(java.util.Collections.singleton(id))
@@ -59,14 +59,14 @@ public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.fi
 }
 
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-        return query{{ attribute.name.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+        return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
 }
 
 /**
  * {@inheritDoc}
  */
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return query{{ attribute.name.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
 }
 {{/ if }}

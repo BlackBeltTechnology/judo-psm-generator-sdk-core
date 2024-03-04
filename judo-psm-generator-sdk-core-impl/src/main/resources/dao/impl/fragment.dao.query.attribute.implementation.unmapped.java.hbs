@@ -3,7 +3,7 @@
  * {@inheritDoc}
  */
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter) {
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter) {
     org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName attribute.container }}#{{ attribute.name }}").get();
     return java.util.Optional.ofNullable(
             dao.getParameterizedStaticData(attribute, hu.blackbelt.judo.sdk.SdkUtil.asMap(parameter)))
@@ -13,8 +13,8 @@ public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.fi
 /**
  * {@inheritDoc}
  */
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}() {
-    return query{{ attribute.name.firstToUpperCase }}(null);
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}() {
+    return query{{ attribute.name.safeName.firstToUpperCase }}(null);
 }
 
 {{ else }}
@@ -23,7 +23,7 @@ public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.fi
  * {@inheritDoc}
  */
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.firstToUpperCase }}() {
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}() {
     org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName attribute.container }}#{{ attribute.name }}").get();
     return java.util.Optional.ofNullable(
             dao.getStaticData(attribute))

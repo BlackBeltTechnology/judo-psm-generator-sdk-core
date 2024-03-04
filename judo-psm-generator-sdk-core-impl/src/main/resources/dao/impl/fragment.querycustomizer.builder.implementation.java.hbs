@@ -4,7 +4,7 @@
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetTypeName }} filterBy{{ attribute.name.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter) {
+public {{ queryCustomizerRetTypeName }} filterBy{{ attribute.name.safeName.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter) {
     java.util.Objects.requireNonNull(filter, "Filter must not be null");
     filters.add(filter.toString(hu.blackbelt.judo.sdk.query.Filter.THIS_NAME + ".{{ attribute.name }}"));
     return this;
