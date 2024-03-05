@@ -22,12 +22,30 @@ public interface {{ daoName self }} {
     {{ className self }} create({{ forCreateName self }} data);
 
     /**
+     * Creates a new instance of a(n) {@link {{ className self }} }.
+     *
+     * @param data   {@link {{ forCreateName self }} } instance to create
+     * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+     * @return {@link {{ className self }} } The created instance
+     */
+    {{ className self }} create({{ forCreateName self }} data, {{ maskClassName self }} mask);
+
+    /**
      * Creates new instances of a(n) {@link {{ className self }} }.
      *
      * @param data   An {@link java.lang.Iterable } of {@link {{ forCreateName self }} } instances to create
      * @return       The created {@link {{ className self }} } instances as {@link java.util.List }
      */
     java.util.List<{{ className self }}> createAll(java.lang.Iterable<{{ forCreateName self }}> data);
+
+    /**
+     * Creates new instances of a(n) {@link {{ className self }} }.
+     *
+     * @param data   An {@link java.lang.Iterable } of {@link {{ forCreateName self }} } instances to create
+     * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+     * @return       The created {@link {{ className self }} } instances as {@link java.util.List }
+     */
+    java.util.List<{{ className self }}> createAll(java.lang.Iterable<{{ forCreateName self }}> data, {{ maskClassName self }} mask);
 
     /**
      * Creates new instances of a(n) {@link {{ className self }} }.
@@ -121,10 +139,28 @@ public interface {{ daoName self }} {
     /**
      * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
      *
+     * @param id the identifier of a(n) {@link {{ className self }} } instance
+     * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+     * @return optional value of {@link {{ className self }} }
+     */
+    java.util.Optional<{{ className self }}> getById({{ identifierClassName self }} id, {{ maskClassName self }} mask);
+
+    /**
+     * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
+     *
      * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } instance
      * @return optional value of {@link {{ className self }} }
      */
     java.util.Optional<{{ className self }}> getById(java.util.UUID id);
+
+    /**
+     * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
+     *
+     * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } instance
+     * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+     * @return optional value of {@link {{ className self }} }
+     */
+    java.util.Optional<{{ className self }}> getById(java.util.UUID id, {{ maskClassName self }} mask);
 
     /**
      * Checks if a(n) {@link {{ className self }} } instance with the specified unique identifier exists.
@@ -143,6 +179,15 @@ public interface {{ daoName self }} {
     java.util.List<{{ className self }}> findAllById(java.lang.Iterable<java.util.UUID> ids);
 
     /**
+     * Get a collection of instances of {@link {{ className self }} } by the given identifiers.
+     *
+     * @param ids A collection of UUIDs that implements the Iterable interface
+     * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+     * @return A list of {@link {{ className self }} } instances
+     */
+    java.util.List<{{ className self }}> findAllById(java.lang.Iterable<java.util.UUID> ids, {{ maskClassName self }} mask);
+
+    /**
      * Updates a(n) {@link {{ className self }} } instance.
      *
      * @param data the {@link {{ className self }} } instance to update
@@ -151,12 +196,30 @@ public interface {{ daoName self }} {
     {{ className self }} update({{ className self }} data);
 
     /**
+     * Updates a(n) {@link {{ className self }} } instance.
+     *
+     * @param data the {@link {{ className self }} } instance to update
+     * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+     * @return {@link {{ className self }} }
+     */
+    {{ className self }} update({{ className self }} data, {{ maskClassName self }} mask);
+
+    /**
      * Updates {@link {{ className self }} } instances.
      *
      * @param data   An {@link java.lang.Iterable } of {@link {{ className self }} } instances to update
      * @return       The updated {@link {{ className self }} } instances as{@link java.util.List }
      */
     java.util.List<{{ className self }}> updateAll(java.lang.Iterable<{{ className self }}> data);
+
+    /**
+     * Updates {@link {{ className self }} } instances.
+     *
+     * @param data   An {@link java.lang.Iterable } of {@link {{ className self }} } instances to update
+     * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+     * @return       The updated {@link {{ className self }} } instances as{@link java.util.List }
+     */
+    java.util.List<{{ className self }}> updateAll(java.lang.Iterable<{{ className self }}> data, {{ maskClassName self }} mask);
 
     /**
      * Updates {@link {{ className self }} } instances.

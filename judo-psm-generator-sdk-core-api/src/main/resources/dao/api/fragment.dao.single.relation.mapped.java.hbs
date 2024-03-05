@@ -73,6 +73,17 @@
  * @return created {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance
  */
 {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObject);
+
+/**
+ * Creates a(n) {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.safeName.firstToUpperCase }}.
+ *
+ * @param object the {@link {{ className self }} } that the new instance will be linked to
+ * @param relatedObject the {@link {{{ relationTargetForCreateTypeDefinition relation }}} } instance to create
+ * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+ * @return created {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance
+ */
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObject, {{ maskClassFqName relation.target }} mask);
+
 {{/if}}
 
 {{# if relation.isSetAllowed }}
@@ -102,6 +113,15 @@ void unset{{ relation.name.safeName.firstToUpperCase }}({{ className self }} obj
  * @return a list of {@link {{{ relationTargetBareTypeDefinition relation }}} } instances
  */
 java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object);
+
+/**
+ * Queries the range of the '{{ relation.name }}' relation of a(n) {@link {{ className self }} } instance
+ *
+ * @param object the {@link {{ className self }} } that has a {@link {{ relationTargetBareTypeDefinition relation }} } instance
+ * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+ * @return a list of {@link {{{ relationTargetBareTypeDefinition relation }}} } instances
+ */
+java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ maskClassFqName relation.target }} mask);
 
 /**
  * Returns the number of the range of the '{{ relation.name }}' relation of a(n) {@link {{ className self }} } instance

@@ -20,10 +20,31 @@ long count{{ relation.name.safeName.firstToUpperCase }}({{ className self }} obj
 * Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.safeName.firstToUpperCase }}.
 *
 * @param object the {@link {{ className self }} } that the new instances will be linked to
+* @param relatedObjects a collection of {@link {{ relationTargetForCreateTypeDefinition relation }} } instances to create
+* @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+* @return immutable collection of created {@link {{ relationTargetBareTypeDefinition relation }} } instances
+*/
+{{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObjects, {{ maskClassFqName relation.target }} mask);
+
+/**
+* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.safeName.firstToUpperCase }}.
+*
+* @param object the {@link {{ className self }} } that the new instances will be linked to
 * @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be create
 * @return a {@link {{ relationTargetBareTypeDefinition relation }} } instance
 */
 {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject);
+
+/**
+* Creates  {@link {{ relationTargetBareTypeDefinition relation }} } instances linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.safeName.firstToUpperCase }}.
+*
+* @param object the {@link {{ className self }} } that the new instances will be linked to
+* @param relatedObject the {@link {{ relationTargetBareTypeDefinition relation }} } instance to be create
+* @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+* @return a {@link {{ relationTargetBareTypeDefinition relation }} } instance
+*/
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject, {{ maskClassFqName relation.target }} mask);
+
 {{/ if }}
 
 {{# if relation.isRemoveAllowed }}
@@ -70,6 +91,15 @@ void add{{ relation.name.safeName.firstToUpperCase }}({{ className self }} objec
  * @return a list of {@link {{{ relationTargetBareTypeDefinition relation }}} } instances
  */
 java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object);
+
+/**
+ * Queries the range of the '{{ relation.name }}' relation of a(n) {@link {{ className self }} } instance
+ *
+ * @param object the {@link {{ className self }} } that has a {@link {{ relationTargetBareTypeDefinition relation }} } instance
+ * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
+ * @return a list of {@link {{{ relationTargetBareTypeDefinition relation }}} } instances
+ */
+java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ maskClassFqName relation.target }} mask);
 
 /**
  * Returns the number of the range of the '{{ relation.name }}' relation of a(n) {@link {{ className self }} } instance
