@@ -16,7 +16,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritDoc}
      */
-    public {{ namedElementApiFqName self }} create({{ forCreateFqName self }} data) {
+    public {{ namedElementApiFqName self }} create({{ forCreateFqName self }} data, {{ maskClassFqName self }} mask) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
         {{# if self.isGeneratePayloadValidator }}
@@ -25,14 +25,21 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         validationContext.put("validateForCreateOrUpdate", true);
         payloadValidator.validatePayload(eClass, payload, validationContext, true);
         {{/ if }}
-        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, null);
+        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build());
         return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
     }
 
     /**
      * {@inheritDoc}
      */
-    public java.util.List<{{ namedElementApiFqName self }}> createAll(java.lang.Iterable<{{ forCreateFqName self }}> data) {
+    public {{ namedElementApiFqName self }} create({{ forCreateFqName self }} data) {
+        return create(data, null);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ namedElementApiFqName self }}> createAll(java.lang.Iterable<{{ forCreateFqName self }}> data, {{ maskClassFqName self }} mask) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = new  java.util.ArrayList<>();
         data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(d))));
@@ -44,8 +51,15 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
             payloadValidator.validatePayload(eClass, payload, validationContext, true);
         }
         {{/ if }}
-        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.createAll(eClass, payloads, null);
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.createAll(eClass, payloads, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build());
         return resultPayloads.stream().map(resultPayload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload)).toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ namedElementApiFqName self }}> createAll(java.lang.Iterable<{{ forCreateFqName self }}> data) {
+        return createAll(data, null);
     }
 
     /**
@@ -220,8 +234,27 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     /**
      * {@inheritDoc}
      */
+    public java.util.Optional<{{ namedElementApiFqName self }}> getById({{ identifierClassFqName self }} id, {{ maskClassFqName self }} mask) {
+        return getById((java.util.UUID) id.getIdentifier(), mask);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     public java.util.Optional<{{ namedElementApiFqName self }}> getById(java.util.UUID id) {
         java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.getByIdentifier(getEClass(FQ_NAME), id);
+        if (payload.isPresent()) {
+            return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload.get()));
+        } else {
+            return java.util.Optional.empty();
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.Optional<{{ namedElementApiFqName self }}> getById(java.util.UUID id, {{ maskClassFqName self }} mask) {
+        java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.searchByIdentifier(getEClass(FQ_NAME), id, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build());
         if (payload.isPresent()) {
             return java.util.Optional.of(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload.get()));
         } else {
@@ -257,10 +290,28 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         .collect(java.util.stream.Collectors.toList());
     }
 
+
+    /**
+      * {@inheritDoc}
+      */
+    public java.util.List<{{ namedElementApiFqName self }}> findAllById(java.lang.Iterable<java.util.UUID> ids, {{ maskClassFqName self }} mask) {
+        java.util.Collection<java.util.UUID> identifiers = new java.util.ArrayList<>();
+        ids.forEach(identifiers::add);
+
+        if (identifiers.size() == 0) {
+            return java.util.Collections.EMPTY_LIST;
+        }
+
+        return dao.searchByIdentifiers(getEClass(FQ_NAME), identifiers, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build())
+        .stream()
+        .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, payload))
+        .collect(java.util.stream.Collectors.toList());
+    }
+
     /**
      * {@inheritDoc}
      */
-    public {{ namedElementApiFqName self }} update({{ namedElementApiFqName self }} data) {
+    public {{ namedElementApiFqName self }} update({{ namedElementApiFqName self }} data, {{ maskClassFqName self }} mask) {
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(data));
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         {{# if self.isGeneratePayloadValidator }}
@@ -269,14 +320,20 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         validationContext.put("validateForCreateOrUpdate", true);
         payloadValidator.validatePayload(eClass, payload, validationContext, true);
         {{/ if }}
-        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.update(eClass, payload, null);
+        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.update(eClass, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build());
         return hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
+    }
+    /**
+     * {@inheritDoc}
+     */
+    public {{ namedElementApiFqName self }} update({{ namedElementApiFqName self }} data) {
+        return update(data, null);
     }
 
     /**
      * {@inheritDoc}
      */
-    public java.util.List<{{ namedElementApiFqName self }}> updateAll(java.lang.Iterable<{{ namedElementApiFqName self }}> data) {
+    public java.util.List<{{ namedElementApiFqName self }}> updateAll(java.lang.Iterable<{{ namedElementApiFqName self }}> data, {{ maskClassFqName self }} mask) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = new  java.util.ArrayList<>();
         data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(d))));
@@ -288,8 +345,16 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
             payloadValidator.validatePayload(eClass, payload, validationContext, true);
         }
         {{/ if }}
-        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.updateAll(eClass, payloads, null);
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.updateAll(eClass, payloads, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build());
         return resultPayloads.stream().map(resultPayload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload)).toList();
+    }
+
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ namedElementApiFqName self }}> updateAll(java.lang.Iterable<{{ namedElementApiFqName self }}> data) {
+        return updateAll(data, null);
     }
 
     /**
