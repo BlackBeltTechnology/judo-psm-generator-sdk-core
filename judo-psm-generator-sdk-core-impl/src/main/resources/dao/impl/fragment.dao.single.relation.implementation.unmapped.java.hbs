@@ -3,7 +3,14 @@
 * {@inheritDoc}
 */
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter).selectList();
+    return query{{ relation.name.safeName.firstToUpperCase }}(parameter, null);
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask) {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, parameter).maskedBy(mask).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
@@ -17,10 +24,17 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeNa
 {{ else }}
 
 /**
-* {@inheritDoc}
-*/
+ * {@inheritDoc}
+ */
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}() {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator).selectList();
+    return query{{ relation.name.safeName.firstToUpperCase }}(null);
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ maskClassFqName relation.target }} mask) {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator).maskedBy(mask).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");

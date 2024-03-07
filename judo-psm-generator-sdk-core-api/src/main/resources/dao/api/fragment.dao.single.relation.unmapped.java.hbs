@@ -1,19 +1,36 @@
 {{# if relation.hasParam }}
 /**
-* Query derived referenced instance: {{ relation.name }}.
-*
-* @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
-* @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
-*/
+ * Query derived referenced instance: {{ relation.name }}.
+ *
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
+ */
 {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter);
+
+/**
+ * Query derived referenced instance: {{ relation.name }}.
+ *
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @param mask   Mask of {{ className relation.target }} - which field(s) / relation(s) to be fetched
+ * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
+ */
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask);
 
 {{ else }}
 
 /**
-* Query derived referenced instance: {{ relation.name }}.
-*
-* @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
-*/
+ * Query derived referenced instance: {{ relation.name }}.
+ *
+ * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
+ */
 {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}();
+
+/**
+ * Query derived referenced instance: {{ relation.name }}.
+ *
+ * @param mask   Mask of {{ className relation.target }} - which field(s) / relation(s) to be fetched
+ * @return {@link {{ relationQueryCustomizerName relation }} } query filter builder instance.
+ */
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ maskClassFqName relation.target }} mask);
 
 {{/ if }}
