@@ -3,37 +3,44 @@
 /**
  * {@inheritDoc}
  */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask) {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter).maskedBy(mask).selectList();
+    if (result.isEmpty()) {
+    {{# if relation.required }}
+        throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
+    {{ else }}
+        return java.util.Optional.empty();
+    {{/if}}
+    }
+    return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
+}
+
+/**
+ * {@inheritDoc}
+ */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter).selectList();
-    if (result.isEmpty()) {
-    {{# if relation.required }}
-        throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
-    {{ else }}
-        return java.util.Optional.empty();
-    {{/if}}
-    }
-    return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
+     return query{{ relation.name.safeName.firstToUpperCase }}(id, parameter, null);
 }
 
 /**
-* {@inheritDoc}
-*/
+ * {@inheritDoc}
+ */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter) {
-    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), parameter);
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), parameter, null);
 }
 
 /**
-* {@inheritDoc}
-*/
+ * {@inheritDoc}
+ */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter) {
-    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), parameter);
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), parameter, null);
 }
 
 /**
-* {@inheritDoc}
-*/
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null).selectList();
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ maskClassFqName relation.target }} mask) {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null).maskedBy(mask).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
@@ -45,17 +52,24 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeN
 }
 
 /**
-* {@inheritDoc}
-*/
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
+     return query{{ relation.name.safeName.firstToUpperCase }}(id, ({{ maskClassFqName relation.target }})null);
 }
 
 /**
-* {@inheritDoc}
-*/
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), ({{ maskClassFqName relation.target }})null);
+}
+
+/**
+ * {@inheritDoc}
+ */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), ({{ maskClassFqName relation.target }})null);
 }
 
 {{ else }}
@@ -63,8 +77,8 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeN
 /**
  * {@inheritDoc}
  */
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
-    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id).selectList();
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ maskClassFqName relation.target }} mask) {
+    java.util.List<{{ relationTargetBareTypeDefinition relation }}> result = new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id).maskedBy(mask).selectList();
     if (result.isEmpty()) {
     {{# if relation.required }}
         throw new java.lang.IllegalStateException("Empty query result for required reference: {{ relation.name }}");
@@ -76,17 +90,24 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeN
 }
 
 /**
-* {@inheritDoc}
-*/
-public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
+    return query{{ relation.name.safeName.firstToUpperCase }}(id, null);
 }
 
 /**
-* {@inheritDoc}
-*/
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), null);
+}
+
+/**
+ * {@inheritDoc}
+ */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), null);
 }
 {{/ if }}
 
