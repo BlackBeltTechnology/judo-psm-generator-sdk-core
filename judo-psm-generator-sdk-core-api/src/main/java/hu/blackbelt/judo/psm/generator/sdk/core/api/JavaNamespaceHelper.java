@@ -136,7 +136,7 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
     }
 
     public static Boolean isKeyAnnotationNeeded(NamedElement namedElement) {
-        return safeName(namedElement.getName()).endsWith("_");
+        return safeName(namedElement.getName()).endsWith("_") || Character.isUpperCase(namedElement.getName().charAt(0));
     }
 
 }
