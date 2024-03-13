@@ -18,6 +18,20 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeN
 /**
  * {@inheritDoc}
  */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), parameter, mask);
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), parameter, mask);
+}
+
+/**
+ * {@inheritDoc}
+ */
 public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
      return query{{ relation.name.safeName.firstToUpperCase }}(id, parameter, null);
 }
@@ -49,6 +63,21 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeN
     {{/if}}
     }
     return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
+}
+
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ maskClassFqName relation.target }} mask) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), mask);
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ maskClassFqName relation.target }} mask) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), mask);
 }
 
 /**
@@ -87,6 +116,20 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeN
     {{/if}}
     }
     return {{# unless relation.required }}java.util.Optional.of({{/unless}}result.get(0){{# unless relation.required }}){{/unless}};
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ maskClassFqName relation.target }} mask) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(), mask);
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ maskClassFqName relation.target }} mask) {
+    return query{{ relation.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(), mask);
 }
 
 /**
