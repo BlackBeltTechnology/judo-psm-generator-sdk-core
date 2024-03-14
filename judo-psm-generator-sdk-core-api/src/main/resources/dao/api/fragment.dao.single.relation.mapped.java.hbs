@@ -13,6 +13,26 @@
 /**
  * Query derived referenced instance: {{ relation.name }}.
  *
+ * @param id of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @param mask Mask of {{ className relation.target }} - which field(s) / relation(s) to be fetched
+ * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+ */
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassName self }} id, {{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask);
+
+/**
+ * Query derived referenced instance: {{ relation.name }}.
+ *
+ * @param instance of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @param mask Mask of {{ className relation.target }} - which field(s) / relation(s) to be fetched
+ * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+ */
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask);
+
+/**
+ * Query derived referenced instance: {{ relation.name }}.
+ *
  * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
  * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
  * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
@@ -51,6 +71,32 @@
  * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
  */
 {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ maskClassFqName relation.target }} mask);
+
+/**
+{{# if relation.hasParam }}
+ * Query derived referenced instance: {{ relation.name }}.
+{{ else }}
+ *  Query {@link {{ className self }} } instance linked to a(n) {@link {{ className relation.target }} } instance by the reference '{{ releation.name }}'.
+{{/ if }}
+ *
+ * @param id of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param mask Mask of {{ className relation.target }} - which field(s) / relation(s) to be fetched
+ * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+ */
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassName self }} id, {{ maskClassFqName relation.target }} mask);
+
+/**
+{{# if relation.hasParam }}
+ * Query derived referenced instance: {{ relation.name }}.
+{{ else }}
+ * Query {@link {{ queryCustomizerName self }} } instance linked to a(n) {@link {{ className relation.target }} } instance by the reference '{{ releation.name }}'.
+{{/ if }}
+ *
+ * @param instance of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param mask Mask of {{ className relation.target }} - which field(s) / relation(s) to be fetched
+ * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
+ */
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{ maskClassFqName relation.target }} mask);
 
 /**
 {{# if relation.hasParam }}
