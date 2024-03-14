@@ -41,10 +41,10 @@
         <surefire-version>3.0.0-M5</surefire-version>
 
         <judo-dao-api-version>1.0.4.20240129_105710_5ca64071_develop</judo-dao-api-version>
-        <judo-sdk-common-version>1.0.4.20240313_121319_ec43fce0_feature_JNG_5266_Test_the_eager_modifier_SDK_functionality</judo-sdk-common-version>
+        <judo-sdk-common-version>1.0.4.20240314_040548_8e0c5d0b_develop</judo-sdk-common-version>
         <judo-meta-psm-version>1.3.0.20240127_122224_4f1de775_develop</judo-meta-psm-version>
         <judo-generator-commons-version>1.0.0.20231009_184136_321053b3_develop</judo-generator-commons-version>
-        <structured-map-proxy-version>2.0.0.20240313_121149_64c000e2_feature_JNG_5266_Test_the_eager_modifier_SDK_functionality</structured-map-proxy-version>
+        <structured-map-proxy-version>2.0.0.20240304_134724_72ade506_develop</structured-map-proxy-version>
 
         <judo-dispatcher-api-version>1.0.3.20230826_230134_1ce94d88_develop</judo-dispatcher-api-version>
 
