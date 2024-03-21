@@ -95,7 +95,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
             {{/ if }}
             .build())
             .stream()
-            .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareTypeDefinition self }}.class, payload))
+            .map(payload -> {{ relationTargetBareTypeDefinition self }}.from(payload))
             .collect(java.util.stream.Collectors.toList()));
     }
 

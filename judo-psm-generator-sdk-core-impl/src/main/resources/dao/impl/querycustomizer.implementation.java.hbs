@@ -58,7 +58,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
                 .seek(seek)
                 .build())
                 .stream()
-                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
+                .map(payload -> {{ classFqName self }}.from(payload))
                 .toList();
     }
 
