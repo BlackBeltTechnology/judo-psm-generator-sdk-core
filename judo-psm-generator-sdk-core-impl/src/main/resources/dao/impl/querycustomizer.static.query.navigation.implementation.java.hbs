@@ -83,7 +83,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
             {{/ if }}
                 .build())
                 .stream()
-                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ staticQueryNavigationTargetTypeFqName self }}.class, payload))
+                .map(payload -> {{ staticQueryNavigationTargetTypeFqName self }}.from(payload))
                 .toList();
     }
 

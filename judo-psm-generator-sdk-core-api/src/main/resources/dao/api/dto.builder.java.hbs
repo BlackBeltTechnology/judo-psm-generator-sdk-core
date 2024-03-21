@@ -8,33 +8,40 @@ package {{ namedElementApiPackageName self }};
  */
 {{/ if  }}
 
-public interface {{ builderClassName self }} {
-    /**
-     * Sets the __identifier of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
-     *
-     * @param __identifier the {@link {{ identifierClassName self }} } instance to be set
-     * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
-     */
-    {{ builderClassName self }} with__identifier({{ identifierClassName self }} identifier);
+public class {{ builderClassName self }} {
+
+    private final {{ className self }} instance;
+
+    private {{ builderClassName self }}(java.util.Map<java.lang.String, java.lang.Object> map) {
+        this.instance = {{ className self }}.from(map);
+    }
+
+    public static {{ builderClassName self }} from(java.util.Map<java.lang.String, java.lang.Object> map) {
+        return new {{ builderClassName self }}(map);
+    }
 
 {{# each self.attributes as | attribute | }}
     {{# unless attribute.isDerivedAttribute }}
-        {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
-        /**
-         {{# if attribute.attributeTargetBareTypeIsString }}
-         *  Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance to the formatted {@link java.lang.String } value and the returns the updated builder instance.
-         {{ else }}
-         * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
-         {{/ if }}
-         *
-         * @param {{ namedElementVariableName attribute }} of the {@link {{ className self }} } to be set
-         {{# if attribute.attributeTargetBareTypeIsString }}
-         * @param args Arguments to be substituted into '{{ namedElementVariableName attribute }}'.
-         {{/ if }}
-         * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
-         */
-        {{ builderClassName self }} with{{ attribute.name.safeName.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
-        {{/ unless }}
+    {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
+    /**
+     {{# if attribute.attributeTargetBareTypeIsString }}
+     *  Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance to the formatted {@link java.lang.String } value and the returns the updated builder instance.
+     {{ else }}
+     * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderClassName self }} } instance and the returns the updated builder instance.
+     {{/ if }}
+     *
+     * @param {{ namedElementVariableName attribute }} of the {@link {{ className self }} } to be set
+     {{# if attribute.attributeTargetBareTypeIsString }}
+     * @param args Arguments to be substituted into '{{ namedElementVariableName attribute }}'.
+     {{/ if }}
+     * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
+     */
+    public {{ builderClassName self }} with{{ attribute.name.safeName.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }}) {
+        {{ builderClassName self }} builder = new {{ builderClassName self }}({{ className self }}.toMap(instance));
+        builder.instance.set{{ attribute.name.safeName.firstToUpperCase }}({{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, args{{/ if }});
+        return builder;
+    }
+    {{/ unless }}
     {{/ unless }}
 {{/ each }}
 
@@ -47,18 +54,30 @@ public interface {{ builderClassName self }} {
      * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
      */
         {{# if relation.collection }}
-    {{ builderClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    public {{ builderClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }}) {
+        {{ builderClassName self }} builder = new {{ builderClassName self }}({{ className self }}.toMap(instance));
+        builder.instance.set{{ relation.name.safeName.firstToUpperCase }}({{ namedElementVariableName relation }});
+        return builder;
+    }
 
     /**
      * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
      * @param first The first instance to add to {{{ relation.name }}}
-     * @param rest  The other instance(s) to add to {{{ relation.name }}}
+     * @param rest{{ namedElementVariableName relation }}  The other instance(s) to add to {{{ relation.name }}}
      * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
      */
-    {{ builderClassName self }} addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }});
+    public {{ builderClassName self }} addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }}) {
+        {{ builderClassName self }} builder = new {{ builderClassName self }}({{ className self }}.toMap(instance));
+        builder.instance.addTo{{ relation.name.safeName.firstToUpperCase }}(first, rest{{ namedElementVariableName relation }});
+        return builder;
+    }
         {{ else }}
-    {{ builderClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    public {{ builderClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }}) {
+        {{ builderClassName self }} builder = new {{ builderClassName self }}({{ className self }}.toMap(instance));
+        builder.instance.set{{ relation.name.safeName.firstToUpperCase }}({{ namedElementVariableName relation }});
+        return builder;
+    }
         {{/ if }}
     {{/ unless }}
 {{/ each }}
@@ -68,6 +87,8 @@ public interface {{ builderClassName self }} {
      *
      * @return {@link {{ className self }} } instance.
      */
-    {{ className self }} build();
+    public {{ className self }} build() { 
+        return {{ className self }}.from({{ className self }}.toMap(instance));
+    }
 
 }

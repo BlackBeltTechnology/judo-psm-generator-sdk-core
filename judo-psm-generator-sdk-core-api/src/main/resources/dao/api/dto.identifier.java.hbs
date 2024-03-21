@@ -2,5 +2,41 @@
 
 package {{ namedElementApiPackageName self }};
 
-public interface {{ identifierClassName self }} extends hu.blackbelt.judo.sdk.Identifiable {
+public class {{ identifierClassName self }} implements hu.blackbelt.judo.sdk.Identifiable {
+
+    java.io.Serializable serializable;
+    java.lang.String entityType;
+    java.lang.Integer version;
+
+    @Override
+    public java.io.Serializable getIdentifier() {
+        return serializable;
+    }
+
+    @Override
+    public java.lang.String getEntityType() {
+        return entityType;
+    }
+
+    @Override
+    public java.lang.Integer getVersion() {
+        return version;
+    }
+
+    public {{ identifierClassName self }}(java.io.Serializable serializable, java.lang.String entityType, java.lang.Integer version) {
+        this.serializable = serializable;
+        this.entityType = entityType;
+        this.version = version;
+    }
+
+    @Override
+    public <T> T adaptTo(Class<T> target) {
+        try {
+            java.lang.reflect.Constructor<T> constructor = target.getConstructor(java.io.Serializable.class, java.lang.String.class, java.lang.Integer.class);
+            return constructor.newInstance(getIdentifier(), getEntityType(), getVersion());
+        } catch (java.lang.NoSuchMethodException | java.lang.IllegalAccessException | java.lang.reflect.InvocationTargetException | java.lang.InstantiationException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
