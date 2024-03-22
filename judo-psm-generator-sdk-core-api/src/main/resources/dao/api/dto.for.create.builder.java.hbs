@@ -54,13 +54,13 @@ public class {{ builderForCreateName self }} {
      * @param {{ namedElementVariableNameForCreate relation }} The relation {{{ relation.name }}} to be set
      * @return {@link {{ builderForCreateName self }} } The builder for {@link {{ forCreateName self }} } object type
      */
+    {{# if relation.collection}}
     public {{ builderForCreateName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }}) {
         {{ builderForCreateName self }} builder = new {{ builderForCreateName self }}({{ forCreateName self }}.toMap(instance));
         builder.instance.set{{ relation..name.safeName.firstToUpperCase }}({{ namedElementVariableNameForCreate relation }});
         return builder;
     }
 
-    {{# if relation.collection}}
     /**
      * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
@@ -73,8 +73,13 @@ public class {{ builderForCreateName self }} {
         builder.instance.addTo{{ relation.name.safeName.firstToUpperCase }}(first, rest{{ namedElementVariableNameForCreate relation }});
         return builder;
     }
+    {{ else }}
+    public {{ builderForCreateName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }}) {
+        {{ builderForCreateName self }} builder = new {{ builderForCreateName self }}({{ forCreateName self }}.toMap(instance));
+        builder.instance.set{{ relation..name.safeName.firstToUpperCase }}({{ namedElementVariableNameForCreate relation }});
+        return builder;
+    }
     {{/ if }}
-
     {{/ unless }}
 
 {{/ each }}

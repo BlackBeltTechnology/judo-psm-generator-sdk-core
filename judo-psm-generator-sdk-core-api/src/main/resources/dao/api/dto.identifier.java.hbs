@@ -39,4 +39,23 @@ public class {{ identifierClassName self }} implements hu.blackbelt.judo.sdk.Ide
         }
     }
 
+    @Override
+    public String toString() {
+        return "{{ identifierClassName self }}{" +
+                "serializable=" + serializable +
+                ", entityType='" + entityType + '\'' +
+                ", version=" + version +
+                '}';
+    }
+
+    @Override
+    public boolean equals(java.lang.Object object) {
+        return hu.blackbelt.judo.sdk.Identifiable.equals(this, object);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(serializable);
+    }
+
 }

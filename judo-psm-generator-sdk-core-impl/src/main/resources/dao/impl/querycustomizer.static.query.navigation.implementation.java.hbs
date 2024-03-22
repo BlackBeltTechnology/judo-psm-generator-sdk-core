@@ -79,7 +79,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
                 .mask(mask)
                 .seek(seek)
             {{# if self.hasParam }}
-                .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+                .parameters({{ staticQueryNavigationParameterTypeFqName self }}.toMap(effectiveParams))
             {{/ if }}
                 .build())
                 .stream()
@@ -122,7 +122,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .mask(mask)
             {{# if self.hasParam }}
-                .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+                .parameters({{ staticQueryNavigationParameterTypeFqName self }}.toMap(effectiveParams))
             {{/ if }}
                 .build());
     }

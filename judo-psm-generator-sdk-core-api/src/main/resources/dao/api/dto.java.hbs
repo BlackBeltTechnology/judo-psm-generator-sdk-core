@@ -179,15 +179,14 @@ public class {{ className self }} {
     public void addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }}) {
         {{{ relationTargetTypeDefinition relation }}} list = ({{{ relationTargetTypeDefinition relation }}}) this.internal.get("{{ relation.name }}");
         if (list == null) {
-            return;
+            list = new java.util.ArrayList<>();
+        } else {
+            list = new java.util.ArrayList<>(list);
         }
-        if (!list.contains(first)) {
-            list.add(first);
-        }
+        this.internal.put("{{ relation.name }}", list);
+        list.add(first);
         for ({{ relationTargetBareTypeDefinition relation }} rest : rest{{ namedElementVariableName relation }}) {
-            if (!list.contains(rest)) {
                 list.add(rest);
-            }
         }
     }
 
@@ -200,8 +199,11 @@ public class {{ className self }} {
     public void removeFrom{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }}) {
         {{{ relationTargetTypeDefinition relation }}} list = ({{{ relationTargetTypeDefinition relation }}}) this.internal.get("{{ relation.name }}");
         if (list == null) {
-            return;
+            list = new java.util.ArrayList<>();
+        } else {
+            list = new java.util.ArrayList<>(list);
         }
+        this.internal.put("{{ relation.name }}", list);
         list.remove(first);
         for ({{ relationTargetBareTypeDefinition relation }} rest : rest{{ namedElementVariableName relation }}) {
             list.remove(rest);
@@ -224,14 +226,14 @@ public class {{ className self }} {
      * @return The {{# if attribute.isOptionalAttribute }} {@link java.util.Optional} of {{/if}}value of {{{ attribute.name }}} attribute
      */
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.safeName.firstToUpperCase }}() {
-    {{# if attribute.isEnum }}
+    {{# if attribute.dataType.isEnum }}
         java.lang.Integer ordinal = (java.lang.Integer) this.internal.get("{{ attribute.name }}");
         {{ attributeTargetBareTypeDefinition attribute }} ret = null;
         if( ordinal != null ) {
             ret = {{ attributeTargetBareTypeDefinition attribute }}.getByOrdinal(ordinal);
         }
         {{# if attribute.isOptionalAttribute }}
-        return this.internal.containsKey("{{ attribute.name }}") ? java.util.? Optional.ofNullable(ret) : null;
+        return this.internal.containsKey("{{ attribute.name }}") ? java.util.Optional.ofNullable(ret) : null;
         {{ else }}
         return ret;
         {{/ if }}
@@ -259,7 +261,19 @@ public class {{ className self }} {
      {{/ if }}
      */
     public void set{{ attribute.name.safeName.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }}) {
-        this.internal.put("{{ attribute.name }}", {{ namedElementVariableName attribute }}{{# if isEnum attribute }}.getOrdinal(){{/ if }});
+        {{# if attribute.dataType.isEnum }}
+        this.internal.put("{{ attribute.name }}", {{ namedElementVariableName attribute }} != null ? {{ namedElementVariableName attribute }}.getOrdinal() : null);
+        {{ else }}
+        {{# if attribute.attributeTargetBareTypeIsString }}
+        java.lang.String _value = {{ namedElementVariableName attribute }};
+        if ( args.length > 0 ) {
+            _value = java.lang.String.format(_value, args);
+        }
+        this.internal.put("{{ attribute.name }}", _value);
+        {{ else }}
+        this.internal.put("{{ attribute.name }}", {{ namedElementVariableName attribute }});
+        {{/ if }}
+        {{/ if }}
     }
 
     {{/ unless }}
@@ -273,10 +287,30 @@ public class {{ className self }} {
             if (target.equals(java.util.Map.class)) {
                 return (T) toMap(this);
             }
+            {{# if self.isMapped }}
+            if (hu.blackbelt.judo.sdk.Identifiable.class.isAssignableFrom(target)) {
+                java.lang.reflect.Constructor<T> constructor = target.getConstructor(java.io.Serializable.class, java.lang.String.class, java.lang.Integer.class);
+                return constructor.newInstance(this.identifier().getIdentifier(), this.identifier().getEntityType(), this.identifier().getVersion());
+            }
+            {{/ if }}
             java.lang.reflect.Method method = target.getMethod("from", java.util.Map.class);
             return (T) method.invoke(null, toMap(this));
-        } catch (java.lang.NoSuchMethodException | java.lang.IllegalAccessException | java.lang.reflect.InvocationTargetException e) {
+        } catch (java.lang.NoSuchMethodException | java.lang.IllegalAccessException | java.lang.reflect.InvocationTargetException {{# if self.isMapped }}| java.lang.InstantiationException{{/ if }} e) {
             throw new RuntimeException(e);
         }
     }
+
+    {{# if self.isMapped }}
+    @Override
+    public boolean equals(java.lang.Object object) {
+        if (this == object) return true;
+        if (!(object instanceof {{ className self }} that)) return false;
+        return java.util.Objects.equals(internal, that.internal);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(internal);
+    }
+    {{/ if }}
 }
