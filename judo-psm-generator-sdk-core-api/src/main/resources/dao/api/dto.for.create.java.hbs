@@ -19,7 +19,7 @@ public class {{ forCreateName self }} {
     // description
     private {{ forCreateName self }}() {
         // initial capacity
-        this.internal = new java.util.HashMap<>();
+        this.internal = new java.util.HashMap<>({{ optimizedHashMapInitNumberForCreate self }});
     }
 
     /**
@@ -64,7 +64,7 @@ public class {{ forCreateName self }} {
     public static {{ forCreateName self }} from(java.util.Map<java.lang.String, java.lang.Object> map) {
         {{ forCreateName self }} dto = new {{ forCreateName self }}();
         {{# if self.isMapped }}
-        java.util.Map<java.lang.String, java.lang.Object> identifierMap = new java.util.HashMap<>();
+        java.util.Map<java.lang.String, java.lang.Object> identifierMap = new java.util.HashMap<>({{ optimizedHashMapInitNumberForCreate self }});
         {{/ if }}
         for (java.lang.String key : map.keySet()) {
             java.lang.Object value = map.get(key);
@@ -123,7 +123,7 @@ public class {{ forCreateName self }} {
 
     // toMap
     public static java.util.Map<java.lang.String, java.lang.Object> toMap({{ forCreateName self }} instance) {
-        java.util.HashMap<java.lang.String, java.lang.Object> map = new java.util.HashMap<>();
+        java.util.HashMap<java.lang.String, java.lang.Object> map = new java.util.HashMap<>({{ optimizedHashMapInitNumberForCreate self }});
         for (java.lang.String key : instance.internal.keySet()) {
             java.lang.Object value = instance.internal.get(key);
             if (key == null) {

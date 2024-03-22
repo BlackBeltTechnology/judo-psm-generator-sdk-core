@@ -37,10 +37,10 @@ import hu.blackbelt.judo.meta.psm.type.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isOptionalAttribute;
-import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.isParametrizedAttribute;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.AttributeHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.*;
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isRelationOptionalType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.relationParameterType;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticDataHelper.staticDataParameterType;
@@ -355,6 +355,25 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         return relatedType;
     }
 
+    public static Long optimizedHashMapInitNumberForDto(TransferObjectType transferObjectType) {
+        long number = 6;
+        if (isMapped(transferObjectType)) {
+            number = 9;
+        }
+        number += allAttributes(transferObjectType).stream().filter(a -> !isQueryOrDefaultValueAttribute(a)).count();
+        number += allEmbeddedMappedRelation(transferObjectType).size();
+        return number;
+    }
+
+    public static Long optimizedHashMapInitNumberForCreate(TransferObjectType transferObjectType) {
+        long number = 6;
+        if (isMapped(transferObjectType)) {
+            number = 9;
+        }
+        number += allAttributes(transferObjectType).stream().filter(a -> !isQueryOrDefaultValueAttribute(a)).count();
+        number += allRelations(transferObjectType).size();
+        return number;
+    }
 
     public static String queryCustomizerName(TransferObjectType transferObjectType) {
         return StringUtils.capitalize(safeName(transferObjectType.getName()) + "QueryCustomizer");
