@@ -198,6 +198,8 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         String relatedType = forCreateFqName(transferObjectRelation.getTarget());
         if (transferObjectRelation.isCollection()) {
             relatedType = "java.util.List<" + relatedType + ">";
+        } else if (isRelationOptionalType(transferObjectRelation)) {
+            relatedType = "java.util.Optional<" + relatedType + ">";
         }
         return relatedType;
     }

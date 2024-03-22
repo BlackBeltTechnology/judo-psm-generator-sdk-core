@@ -8,7 +8,7 @@ public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.sa
 java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
     .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
     .instanceIds(java.util.Collections.singleton(id))
-    .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(parameter))
+    .parameters({{ attributeParameterTypeFqName attribute }}.toMap(parameter))
     .build()).stream().findAny();
     return result.map(r -> ({{{ attributeTargetBareTypeDefinition attribute }}}) r.get("{{ attribute.name }}")){{# unless isOptionalAttribute attribute }}.orElse(null){{/ unless}};
 }
