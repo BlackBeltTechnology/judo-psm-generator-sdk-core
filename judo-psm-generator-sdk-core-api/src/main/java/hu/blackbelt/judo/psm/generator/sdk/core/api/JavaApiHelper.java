@@ -356,9 +356,9 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static Long optimizedHashMapInitNumberForDto(TransferObjectType transferObjectType) {
-        long number = 6;
+        long number = 7;
         if (isMapped(transferObjectType)) {
-            number = 9;
+            number = 10;
         }
         number += allAttributes(transferObjectType).stream().filter(a -> !isQueryOrDefaultValueAttribute(a)).count();
         number += allEmbeddedMappedRelation(transferObjectType).size();
@@ -366,9 +366,9 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static Long optimizedHashMapInitNumberForCreate(TransferObjectType transferObjectType) {
-        long number = 6;
+        long number = 7;
         if (isMapped(transferObjectType)) {
-            number = 9;
+            number = 10;
         }
         number += allAttributes(transferObjectType).stream().filter(a -> !isQueryOrDefaultValueAttribute(a)).count();
         number += allRelations(transferObjectType).size();

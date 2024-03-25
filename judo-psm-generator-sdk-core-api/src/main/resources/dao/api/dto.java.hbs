@@ -16,10 +16,8 @@ public class {{ className self }} {
 
     private final java.util.Map<java.lang.String, java.lang.Object> internal;
 
-    // description
     private {{ className self }}() {
-        // initial capacity
-        this.internal = new java.util.HashMap<>({{ optimizedHashMapInitNumberForDto self }});
+        this.internal = new java.util.HashMap<>({{ optimizedHashMapInitNumberForDto self }}, 1);
     }
 
     /**
@@ -44,34 +42,32 @@ public class {{ className self }} {
      * Creates a builder from a(n) {@link {{ className self }} } instance.
      *
      * @param instance the {@link {{ className self }} } instance from which the builder is created
-     * @return A crated {@link {{ builderClassName self }} }
+     * @return A created {@link {{ builderClassName self }} }
      */
     public static {{ builderClassName self }} builderFrom({{ className self }} instance) {
         return {{ builderClassName self }}.from({{ className self }}.toMap(instance));
     }
 
-    // fromMap
+    /**
+     * Transform a java.util.Map<java.lang.String, java.lang.Object> collection into a(n) {@link {{ className self }} } instance.
+     *
+     * @param map a java.util.Map<java.lang.String, java.lang.Object> collection
+     * @return a(n) {@link {{ className self }} } instance 
+     */
     public static {{ className self }} from(java.util.Map<java.lang.String, java.lang.Object> map) {
         {{ className self }} dto = new {{ className self }}();
         {{# if self.isMapped }}
-        java.util.Map<java.lang.String, java.lang.Object> identifierMap = new java.util.HashMap<>({{ optimizedHashMapInitNumberForDto self }});
+        java.util.Map<java.lang.String, java.lang.Object> identifierMap = new java.util.HashMap<>({{ optimizedHashMapInitNumberForDto self }}, 1);
         {{/ if }}
         for (java.lang.String key : map.keySet()) {
             java.lang.Object value = map.get(key);
             if (key == null) {
                 throw new RuntimeException("Key should not be null");
-            }
-            {{# each self.attributes as | attribute | }}
-            {{# unless attribute.isQueryOrDefaultValueAttribute }}
-            else if (key.equals("{{ attribute.name }}")) {
+            }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
                 dto.internal.put("{{ attribute.name }}", value);
-            }
-            {{/ unless }}
-            {{/ each  }}
-            {{# each self.allEmbeddedMappedRelation as | relation | }}
-            else if (key.equals("{{ relation.name }}")) {
+            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
             {{# if relation.collection }}
-                if (value == null || value instanceof java.util.Collection<?>) {
+                if (value != null && value instanceof java.util.Collection<?>) {
                     dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) o)).toList()));
                 }
             {{ else }}
@@ -79,14 +75,9 @@ public class {{ className self }} {
                     dto.internal.put("{{ relation.name }}", value != null ? {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) value) : null);
                 }
             {{/ if }}
-            }
-            {{/ each }}
-            {{# if self.isMapped }}
-            else if (identifierKeys.contains(key)) {
+            }{{/ each }}{{# if self.isMapped }} else if (identifierKeys.contains(key)) {
                 identifierMap.put(key, value);
-            }
-            {{/ if }}
-            else if (baseKeys.contains(key)) {
+            }{{/ if }} else if (baseKeys.contains(key)) {
                 dto.internal.put(key, value);
             }
         }
@@ -98,25 +89,23 @@ public class {{ className self }} {
         return dto;
     }
 
-    // toMap
+    /**
+     * Transform a(n) {@link {{ className self }} } instance into a java.util.Map<java.lang.String, java.lang.Object> collection.
+     *
+     * @param instance a(n) {@link {{ className self }} } instance
+     * @return a java.util.Map<java.lang.String, java.lang.Object> collection created from the {@link {{ className self }} } instance
+     */
     public static java.util.Map<java.lang.String, java.lang.Object> toMap({{ className self }} instance) {
-        java.util.HashMap<java.lang.String, java.lang.Object> map = new java.util.HashMap<>({{ optimizedHashMapInitNumberForDto self }});
+        java.util.HashMap<java.lang.String, java.lang.Object> map = new java.util.HashMap<>({{ optimizedHashMapInitNumberForDto self }}, 1);
         for (java.lang.String key : instance.internal.keySet()) {
             java.lang.Object value = instance.internal.get(key);
             if (key == null) {
                 throw new RuntimeException("Key should not be null");
-            }
-            {{# each self.attributes as | attribute | }}
-            {{# unless attribute.isQueryOrDefaultValueAttribute }}
-            else if (key.equals("{{ attribute.name }}")) {
+            }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
                 map.put("{{ attribute.name }}", value);
-            }
-            {{/ unless }}
-            {{/ each  }}
-            {{# each self.allEmbeddedMappedRelation as | relation | }}
-            else if (key.equals("{{ relation.name }}")) {
+            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
             {{# if relation.collection }}
-                if (value == null || value instanceof java.util.List<?>) {
+                if (value != null && value instanceof java.util.List<?>) {
                     map.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {{relationTargetBareTypeDefinition relation }}.toMap(({{relationTargetBareTypeDefinition relation }}) o)).toList()));
                 }
             {{ else }}
@@ -124,17 +113,12 @@ public class {{ className self }} {
                     map.put("{{ relation.name }}", value != null ? {{relationTargetBareTypeDefinition relation }}.toMap(({{relationTargetBareTypeDefinition relation }}) value) : null);
                 }
             {{/ if }}
-            }
-            {{/ each }}
-            {{# if self.isMapped }}
-            else if (key.equals("__identifier")) {
+            }{{/ each }}{{# if self.isMapped }} else if (key.equals("__identifier")) {
                 {{ identifierClassName self }} identifier = ({{ identifierClassName self }}) instance.internal.get("__identifier");
                 map.put("__identifier", identifier.getIdentifier());
                 map.put("__entityType", identifier.getEntityType());
                 map.put("__version", identifier.getVersion());
-            }
-            {{/ if }}
-            else if (baseKeys.contains(key)) {
+            }{{/ if }} else if (baseKeys.contains(key)) {
                 map.put(key, value);
             }
         }
@@ -159,13 +143,13 @@ public class {{ className self }} {
             return ({{{ relationTargetTypeDefinition }}}) this.internal.get("{{ relation.name }}") ;
         {{/ if }}
     }
-        {{# unless relation.isDerivedRelation }}
+    {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
-            {{# if relation.collection }}
+    {{# if relation.collection }}
     public void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }}) {
         this.internal.put("{{ relation.name }}", {{ namedElementVariableName relation }});
     }
@@ -210,12 +194,12 @@ public class {{ className self }} {
         }
     }
 
-            {{ else }}
+    {{ else }}
     public void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }}) {
         this.internal.put("{{ relation.name }}", {{ namedElementVariableName relation }});
     }
-            {{/ if}}
-        {{/ unless }}
+    {{/ if}}
+    {{/ unless }}
     {{/ each }}
 
     {{# each self.attributes as | attribute | }}
@@ -250,7 +234,7 @@ public class {{ className self }} {
     {{# unless attribute.isDerivedAttribute }}
     /**
      {{# if attribute.attributeTargetBareTypeIsString }}
-     *  Sets the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance to the formatted {@link java.lang.String } value.
+     * Sets the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance to the formatted {@link java.lang.String } value.
      {{ else }}
      * Sets the {{{ attribute.name }}} of a(n) {@link {{ className self }} } instance.
      {{/ if }}
@@ -280,7 +264,7 @@ public class {{ className self }} {
     {{/ each }}
 
     /**
-     * @param target The interface or bean adaptTo.
+     * @param target can be either structured DTO classes, an identifier interface, or the Map interface..
      */
     public <T> T adaptTo(Class<T> target) {
         try {
