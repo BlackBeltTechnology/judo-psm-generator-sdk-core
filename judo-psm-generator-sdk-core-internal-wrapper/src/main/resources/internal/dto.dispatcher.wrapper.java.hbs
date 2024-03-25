@@ -47,7 +47,7 @@ public class {{ operationsDispatcherWrapperName self }} implements {{ operationC
             }
             {{# each operation.faults as | fault | }}
             if ("{{ namedElementAsmName fault.type }}".equals(ex.getType())) {
-                throw new {{ exceptionClassFqName fault.type }}(ex.getErrorCode(), fromPayload({{ namedElementApiFqName fault.type }}.class, ex.getDetails()), ex.getCause());
+                throw new {{ exceptionClassFqName fault.type }}(ex.getErrorCode(), {{ namedElementApiFqName fault.type }}.from(ex.getDetails()), ex.getCause());
             }
             {{/ each }}
             throw new java.lang.IllegalStateException(ex);
