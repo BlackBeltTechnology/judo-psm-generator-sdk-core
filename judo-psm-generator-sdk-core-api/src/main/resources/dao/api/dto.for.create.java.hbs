@@ -7,17 +7,26 @@ package {{ namedElementApiPackageName self }};
  * {{ self.documentation.decorateWithAsterisks }}
  */
 {{/ if  }}
-public interface {{ forCreateName self }} {
+public class {{ forCreateName self }} {
+
+    private final static java.util.List<java.lang.String> baseKeys = java.util.List.of( "__updatedById", "__updatedBy", "__updateTimestamp", "__createTimestamp", "__createdBy", "__createdById" );
+    {{# if self.isMapped }}
+    private final static java.util.List<java.lang.String> identifierKeys = java.util.List.of( "__identifier", "__entityType", "__version");
+    {{/ if }}
+
+    private final java.util.Map<java.lang.String, java.lang.Object> internal;
+
+    private {{ forCreateName self }}() {
+        this.internal = new java.util.HashMap<>({{ optimizedHashMapInitNumberForCreate self }}, 1);
+    }
 
     /**
      * Creates an {@link {{ forCreateName self }} } instance.
      *
      * @return Created {@link {{ forCreateName self }} }
      */
-    static {{ forCreateName self }} create() {
-        return hu.blackbelt.structured.map.proxy.MapProxy.builder({{ forCreateName self }}.class)
-                .withEnumMappingMethod("getOrdinal")
-                .newInstance();
+    public static {{ forCreateName self }} create() {
+        return from(java.util.Map.of());
     }
 
     /**
@@ -25,38 +34,127 @@ public interface {{ forCreateName self }} {
      *
      * @return A new {@link {{ builderForCreateName self }} }
      */
-    static {{ builderForCreateName self }} builder() {
-        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderForCreateName self }}.class, {{ forCreateName self }}.class)
-                .withEnumMappingMethod("getOrdinal")
-                .withBuilderMethodPrefix("with")
-                .newInstance();
+    public static {{ builderForCreateName self }} builder() {
+        return {{ builderForCreateName self }}.from(java.util.Map.of());
     }
 
     /**
      * Creates a builder from a(n) {@link {{ forCreateName self }} } instance.
      *
      * @param instance the {@link {{ forCreateName self }} } instance from which the builder is created
-     * @return A crated {@link {{ builderForCreateName self }} }
+     * @return A created {@link {{ builderForCreateName self }} }
      */
-    static {{ builderForCreateName self }} builderFrom({{ forCreateName self }} instance) {
-        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderForCreateName self }}.class, instance)
-                .withEnumMappingMethod("getOrdinal")
-                .withBuilderMethodPrefix("with")
-                .newInstance();
+    public static {{ builderForCreateName self }} builderFrom({{ forCreateName self }} instance) {
+        return {{ builderForCreateName self }}.from({{ forCreateName self }}.toMap(instance));
     }
 
     /**
      * Creates a builder from a(n) {@link {{ className self }} } instance.
      *
      * @param instance the {@link {{ className self }} } instance from which the builder is created
-     * @return A crated {@link {{ builderForCreateName self }} }
+     * @return A created {@link {{ builderForCreateName self }} }
      */
-    static {{ builderForCreateName self }} builderFrom({{ className self }} instance) {
-        return hu.blackbelt.structured.map.proxy.MapBuilderProxy.builder({{ builderForCreateName self }}.class, instance.adaptTo({{forCreateName self}}.class))
-                .withEnumMappingMethod("getOrdinal")
-                .withBuilderMethodPrefix("with")
-                .newInstance();
+    public static {{ builderForCreateName self }} builderFrom({{ className self }} instance) {
+        return {{ builderForCreateName self }}.from({{ className self }}.toMap(instance));
     }
+
+    /**
+     * Transform a java.util.Map<java.lang.String, java.lang.Object> collection into a(n) {@link {{ forCreateName self }} } instance.
+     *
+     * @param map a java.util.Map<java.lang.String, java.lang.Object> collection
+     * @return a(n) {@link {{ forCreateName self }} } instance 
+     */
+    public static {{ forCreateName self }} from(java.util.Map<java.lang.String, java.lang.Object> map) {
+        {{ forCreateName self }} dto = new {{ forCreateName self }}();
+        {{# if self.isMapped }}
+        java.util.Map<java.lang.String, java.lang.Object> identifierMap = new java.util.HashMap<>({{ optimizedHashMapInitNumberForCreate self }}, 1);
+        {{/ if }}
+        for (java.lang.String key : map.keySet()) {
+            java.lang.Object value = map.get(key);
+            if (key == null) {
+                throw new RuntimeException("Key should not be null");
+            }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
+                dto.internal.put("{{ attribute.name }}", value);
+            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
+            {{# if relation.collection }}
+                if (value != null && value instanceof java.util.Collection<?>) {
+                    dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {{relationTargetForCreateBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) o)).toList()));
+                }
+            {{ else }}
+                if (value == null || value instanceof java.util.Map<?, ?>) {
+                    dto.internal.put("{{ relation.name }}", value != null ? {{relationTargetForCreateBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) value) : null);
+                }
+            {{/ if }}
+            }{{/ each }}{{# each self.allAssociations as | relation | }} else if (key.equals("{{ relation.name }}")) {
+            {{# if relation.collection }}
+                if (value != null && value instanceof java.util.Collection<?>) {
+                    dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) o)).toList()));
+                }
+            {{ else }}
+                if (value == null || value instanceof java.util.Map<?, ?>) {
+                    dto.internal.put("{{ relation.name }}", value != null ? {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) value) : null);
+                }
+            {{/ if }}
+            }{{/ each }}{{# if self.isMapped }} else if (identifierKeys.contains(key)) {
+                identifierMap.put(key, value);
+            }{{/ if }} else if (baseKeys.contains(key)) {
+                dto.internal.put(key, value);
+            }
+        }
+        {{# if self.isMapped }}
+        if (!identifierMap.isEmpty()) {
+            dto.internal.put("__identifier", new {{ identifierClassName self }}((java.util.UUID) identifierMap.get("__identifier"), (java.lang.String) identifierMap.get("__entityType"), (Integer) identifierMap.get("__version")));
+        }
+        {{/ if }}
+        return dto;
+    }
+
+    /**
+     * Transform a(n) {@link {{ forCreateName self }} } instance into a java.util.Map<java.lang.String, java.lang.Object> collection.
+     *
+     * @param instance a(n) {@link {{ forCreateName self }} } instance
+     * @return a java.util.Map<java.lang.String, java.lang.Object> collection created from the {@link {{ forCreateName self }} } instance
+     */
+    public static java.util.Map<java.lang.String, java.lang.Object> toMap({{ forCreateName self }} instance) {
+        java.util.HashMap<java.lang.String, java.lang.Object> map = new java.util.HashMap<>({{ optimizedHashMapInitNumberForCreate self }}, 1);
+        for (java.lang.String key : instance.internal.keySet()) {
+            java.lang.Object value = instance.internal.get(key);
+            if (key == null) {
+                throw new RuntimeException("Key should not be null");
+            }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
+                map.put("{{ attribute.name }}", value);
+            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
+            {{# if relation.collection }}
+                if (value != null && value instanceof java.util.List<?>) {
+                    map.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {{relationTargetForCreateBareTypeDefinition relation }}.toMap(({{relationTargetForCreateBareTypeDefinition relation }}) o)).toList()));
+                }
+            {{ else }}
+                if (value == null || value instanceof {{relationTargetForCreateBareTypeDefinition relation }}) {
+                    map.put("{{ relation.name }}", value != null ? {{relationTargetForCreateBareTypeDefinition relation }}.toMap(({{relationTargetForCreateBareTypeDefinition relation }}) value) : null);
+                }
+            {{/ if }}
+            }{{/ each }}{{# each self.allAssociations as | relation | }} else if (key.equals("{{ relation.name }}")) {
+            {{# if relation.collection }}
+                if (value != null && value instanceof java.util.List<?>) {
+                    map.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {{relationTargetBareTypeDefinition relation }}.toMap(({{relationTargetBareTypeDefinition relation }}) o)).toList()));
+                }
+            {{ else }}
+                if (value == null || value instanceof {{relationTargetBareTypeDefinition relation }}) {
+                    map.put("{{ relation.name }}", value != null ? {{relationTargetBareTypeDefinition relation }}.toMap(({{relationTargetBareTypeDefinition relation }}) value) : null);
+                }
+            {{/ if }}
+            }{{/ each }}{{# if self.isMapped }} else if (key.equals("__identifier")) {
+                {{ identifierClassName self }} identifier = ({{ identifierClassName self }}) instance.internal.get("__identifier");
+                map.put("__identifier", identifier.getIdentifier());
+                map.put("__entityType", identifier.getEntityType());
+                map.put("__version", identifier.getVersion());
+            }{{/ if }} else if (baseKeys.contains(key)) {
+                map.put(key, value);
+            }
+        }
+        return map;
+    }
+
 
 {{# if self.isMapped }}
     {{# if isDebugPrint }}// include: dao/api/fragment.dto.identifier.java.hbs{{/ if }}
@@ -67,60 +165,106 @@ public interface {{ forCreateName self }} {
     /**
      * Get the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
-     * @return {{# if relation.isRelationOptionalType }} {@link java.util.Optional} of {{/if}}{@link {{ relationTargetForCreateTypeDefinition relation }} }
+     * @return {{# if relation.isRelationOptionalTypeAndNotCollection }} {@link java.util.Optional} of {{/if}}{@link {{{ relationTargetForCreateTypeDefinition relation }}} }
      */
-    {{# if isKeyAnnotationNeeded relation }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
-    {{{ relationTargetForCreateTypeDefinition relation }}} get{{ relation.name.safeName.firstToUpperCase }}();
+    public {{{ relationTargetForCreateTypeDefinition relation }}} get{{ relation.name.safeName.firstToUpperCase }}() {
+        {{# if isRelationOptionalTypeAndNotCollection relation }}
+            return this.internal.containsKey("{{ relation.name }}") ? java.util.Optional.ofNullable(({{ relationTargetForCreateBareTypeDefinition }}) this.internal.get("{{ relation.name }}")) : null;
+        {{ else }}
+            return ({{{ relationTargetForCreateTypeDefinition }}}) this.internal.get("{{ relation.name }}") ;
+        {{/ if }}
+    }
     {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
-     * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
+     * @param {{ namedElementVariableNameForCreate relation }} The relation {{{ relation.name }}} to be set
      */
-    {{# if isKeyAnnotationNeeded relation }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
-    void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }});
-
     {{# if relation.collection }}
+    public void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }}) {
+        this.internal.put("{{ relation.name }}", {{ namedElementVariableNameForCreate relation }});
+    }
+
     /**
     * Add instance(es) to the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
     *
      * @param first The first instance to add to {{{ relation.name }}}
-     * @param rest  The other instance(s) to add to {{{ relation.name }}}
+     * @param rest{{ namedElementVariableNameForCreate relation }}  The other instance(s) to add to {{{ relation.name }}}
     */
-    void addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
+    public void addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }}) {
+        {{{ relationTargetForCreateTypeDefinition relation }}} list = ({{{ relationTargetForCreateTypeDefinition relation }}}) this.internal.get("{{ relation.name }}");
+        if (list == null) {
+            list = new java.util.ArrayList<>();
+        } else {
+            list = new java.util.ArrayList<>(list);
+        }
+        this.internal.put("{{ relation.name }}", list);
+            list.add(first);
+        for ({{ relationTargetForCreateBareTypeDefinition relation }} rest : rest{{ namedElementVariableNameForCreate relation }}) {
+            list.add(rest);
+        }
+    }
 
     /**
     * Remove instance(es) from the {{{ relation.name }}} of a(n) {@link {{ forCreateName self }} } instance.
     *
     * @param first The first instance to remove from {{{ relation.name }}}
-    * @param rest The other instance(s) to remove from {{{ relation.name }}}
+    * @param rest{{ namedElementVariableNameForCreate relation }} The other instance(s) to remove from {{{ relation.name }}}
     */
-    void removeFrom{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }});
+    public void removeFrom{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} first, {{{ relationTargetForCreateBareTypeDefinition relation }}}... rest{{ namedElementVariableNameForCreate relation }}) {
+        {{{ relationTargetForCreateTypeDefinition relation }}} list = ({{{ relationTargetForCreateTypeDefinition relation }}}) this.internal.get("{{ relation.name }}");
+        if (list == null) {
+            list = new java.util.ArrayList<>();
+        } else {
+            list = new java.util.ArrayList<>(list);
+        }
+        this.internal.put("{{ relation.name }}", list);
+        list.remove(first);
+        for ({{ relationTargetForCreateBareTypeDefinition relation }} rest : rest{{ namedElementVariableNameForCreate relation }}) {
+            list.remove(rest);
+        }
+    }
+    {{ else }}
+    public void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetForCreateBareTypeDefinition relation }}} {{ namedElementVariableNameForCreate relation }}) {
+        this.internal.put("{{ relation.name }}", {{ namedElementVariableNameForCreate relation }});
+    }
     {{/ if }}
     {{/ unless }}
     {{/ each }}
-
     {{# each self.attributes as | attribute | }}
+    // Attribute
     {{# unless attribute.isQueryOrDefaultValueAttribute }}
     /**
      * Get the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      *
      * @return The {{# if attribute.isOptionalAttribute }} {@link java.util.Optional} of {{/if}}value of {{{ attribute.name }}} attribute
      */
-    {{# if isKeyAnnotationNeeded attribute }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ attribute.name }}" )
+    public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.safeName.firstToUpperCase }}() {
+    {{# if attribute.dataType.isEnum }}
+        java.lang.Integer ordinal = (java.lang.Integer) this.internal.get("{{ attribute.name }}");
+        {{ attributeTargetBareTypeDefinition attribute }} ret = null;
+        if( ordinal != null ) {
+            ret = {{ attributeTargetBareTypeDefinition attribute }}.getByOrdinal(ordinal);
+        }
+        {{# if attribute.isOptionalAttribute }}
+        return this.internal.containsKey("{{ attribute.name }}") ? java.util.Optional.ofNullable(ret) : null;
+        {{ else }}
+        return ret;
+        {{/ if }}
+    {{ else }}
+        {{# if attribute.isOptionalAttribute }}
+        return this.internal.containsKey("{{ attribute.name }}") ? java.util.Optional.ofNullable(({{ attributeTargetBareTypeDefinition attribute }}) this.internal.get("{{ attribute.name }}")) : null;
+        {{ else }}
+        return ({{ attributeTargetBareTypeDefinition attribute }}) this.internal.get("{{ attribute.name }}") ;
+        {{/ if }}
     {{/ if }}
-    {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.safeName.firstToUpperCase }}();
+    }
 
     {{/ unless }}
     {{# unless attribute.isDerivedAttribute }}
     /**
      {{# if attribute.attributeTargetBareTypeIsString }}
-     *  Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance to the formatted {@link java.lang.String } value.
+     *  Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance to the formatted {@link java.lang.java.lang.String } value.
      {{ else }}
      * Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      {{/ if }}
@@ -130,10 +274,21 @@ public interface {{ forCreateName self }} {
      * @param args Arguments to be substituted into '{{ namedElementVariableName attribute }}'.
      {{/ if }}
      */
-    {{# if isKeyAnnotationNeeded attribute }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ attribute.name }}" )
-    {{/ if }}
-    void set{{ attribute.name.safeName.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }});
+    public void set{{ attribute.name.safeName.firstToUpperCase }}({{{ attributeTargetBareTypeDefinition attribute }}} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }}) {
+        {{# if attribute.dataType.isEnum }}
+        this.internal.put("{{ attribute.name }}", {{ namedElementVariableName attribute }} != null ? {{ namedElementVariableName attribute }}.getOrdinal() : null);
+        {{ else }}
+        {{# if attribute.attributeTargetBareTypeIsString }}
+        java.lang.String _value = {{ namedElementVariableName attribute }};
+        if ( args.length > 0 ) {
+            _value = java.lang.String.format(_value, args);
+        }
+        this.internal.put("{{ attribute.name }}", _value);
+        {{ else }}
+        this.internal.put("{{ attribute.name }}", {{ namedElementVariableName attribute }});
+        {{/ if }}
+        {{/ if }}
+    }
 
     {{/ unless }}
     {{/ each }}
@@ -145,10 +300,9 @@ public interface {{ forCreateName self }} {
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
-    {{# if isKeyAnnotationNeeded relation }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
-    void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    public void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }}) {
+        this.internal.put("{{ relation.name }}", {{ namedElementVariableName relation }});
+    }
     {{/ unless }}
     {{/ each }}
 
@@ -159,15 +313,44 @@ public interface {{ forCreateName self }} {
      *
      * @param {{ namedElementVariableName relation }} The relation {{{ relation.name }}} to be set
      */
-    {{# if isKeyAnnotationNeeded relation }}
-    @hu.blackbelt.structured.map.proxy.annotation.Key( name = "{{ relation.name }}" )
-    {{/ if }}
-    void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }});
+    public void set{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }}) {
+        this.internal.put("{{ relation.name }}", {{ namedElementVariableName relation }});
+    }
     {{/ unless }}
     {{/ each }}
 
     /**
      * @param target The interface or bean adaptTo.
      */
-    <T> T adaptTo(Class<T> target);
+    public <T> T adaptTo(Class<T> target) {
+        try {
+            if (target.equals(java.util.Map.class)) {
+                return (T) toMap(this);
+            }
+            {{# if self.isMapped }}
+            if (hu.blackbelt.judo.sdk.Identifiable.class.isAssignableFrom(target)) {
+                java.lang.reflect.Constructor<T> constructor = target.getConstructor(java.io.Serializable.class, java.lang.String.class, java.lang.Integer.class);
+                return constructor.newInstance(this.identifier().getIdentifier(), this.identifier().getEntityType(), this.identifier().getVersion());
+            }
+            {{/ if }}
+            java.lang.reflect.Method method = target.getMethod("from", java.util.Map.class);
+            return (T) method.invoke(null, toMap(this));
+        } catch (java.lang.NoSuchMethodException | java.lang.IllegalAccessException | java.lang.reflect.InvocationTargetException {{# if self.isMapped }}| java.lang.InstantiationException{{/ if }} e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    {{# if self.isMapped }}
+    @Override
+    public boolean equals(java.lang.Object object) {
+        if (this == object) return true;
+        if (!(object instanceof {{ forCreateName self }} that)) return false;
+        return java.util.Objects.equals(internal, that.internal);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(internal);
+    }
+    {{/ if }}
 }

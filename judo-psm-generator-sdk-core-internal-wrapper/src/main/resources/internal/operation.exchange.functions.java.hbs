@@ -20,7 +20,7 @@ public class {{ operationsExchangeFunctionsName self }} implements java.util.fun
             {{{ exchangeFunctionImpl self }}}
         {{# each self.faults as | fault | }}
         } catch ({{ exceptionClassFqName fault.type }} ex) {
-            java.util.Map<String, Object> map = asMap(ex.getDetails());
+            java.util.Map<String, Object> map = {{classFqName fault.type}}.toMap(ex.getDetails());
             map.put("_errorCode", ex.getErrorCode());
             map.put("_cause", ex.getCause());
             map.put("_type", "{{ namedElementAsmName fault.type  }}");
