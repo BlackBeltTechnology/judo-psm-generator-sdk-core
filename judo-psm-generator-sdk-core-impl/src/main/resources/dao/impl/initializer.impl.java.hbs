@@ -11,7 +11,7 @@ public class {{ initializerImplName self }} extends hu.blackbelt.judo.sdk.Abstra
 	public {{ builderClassFqName self }} initBuilder() {
 		org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
 		hu.blackbelt.judo.dao.api.Payload resultPayload = dao.getStaticFeatures(eClass);
-		{{ namedElementApiFqName self }} obj = hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ namedElementApiFqName self }}.class, resultPayload);
+		{{ namedElementApiFqName self }} obj = {{ namedElementApiFqName self }}.from(resultPayload);
 		return {{ namedElementApiFqName self }}.builderFrom(obj);
 	}
 
