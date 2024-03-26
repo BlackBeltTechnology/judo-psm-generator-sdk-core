@@ -91,7 +91,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
             .mask(mask)
             .seek(seek)
             {{# if self.hasParam }}
-            .parameters({{ relationParameterTypeFqName self }}.toMap(effectiveParams))
+            .parameters(effectiveParams.toMap())
             {{/ if }}
             .build())
             .stream()
@@ -139,7 +139,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
         {{/ if }}
             .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
             {{# if self.hasParam }}
-            .parameters({{ relationParameterTypeFqName self }}.toMap(effectiveParams))
+            .parameters(effectiveParams.toMap())
             {{/ if }}
             .build());
     }

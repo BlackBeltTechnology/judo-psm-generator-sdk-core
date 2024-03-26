@@ -152,9 +152,8 @@ public class OperationHelper {
         String exchangeReturn;
         String exchangeVariable;
         if (opHasReturn) {
-            String exchangeReturnMap = opHasParamMany ? "result.stream().map( r -> {ReturnTypeSingle}.toMap(r) )" : "{ReturnTypeSingle}.toMap(result)";
             exchangeVariable = "        {ReturnType} result = ";
-            exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.map(\"{ReturnName}\", result != null ? " + exchangeReturnMap + " : hu.blackbelt.judo.dao.api.Payload.empty());";
+            exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.map(\"{ReturnName}\", result != null ? asMap(result) : hu.blackbelt.judo.dao.api.Payload.empty());";
         } else {
             exchangeVariable = "";
             exchangeReturn = "        return hu.blackbelt.judo.dao.api.Payload.empty();";
@@ -163,7 +162,7 @@ public class OperationHelper {
         String exchangeInput;
         if (opHasParam) {
             if (opHasParamMany) {
-                exchangeInput = "exchange.getAsCollectionPayload(\"{InputName}\").stream().map(payload -> ({InputTypeSingle}.from(payload)).collect(java.util.stream.Collectors.toList())";
+                exchangeInput = "exchange.getAsCollectionPayload(\"{InputName}\").stream().map(payload -> {InputTypeSingle}.from(payload)).collect(java.util.stream.Collectors.toList())";
             } else {
                 exchangeInput = "{InputTypeSingle}.from((java.util.Map<String, Object>) exchange.get(\"{InputName}\"))";
             }
@@ -177,8 +176,7 @@ public class OperationHelper {
                     "        {ThisType} _this = {ThisType}.from(thisPayload);\n";
         }
         if (opIsBound && opHasParam) {
-            String inputNameMap = opHasParamMany ? "input.stream().map( i -> {InputTypeSingle}.toMap(i) )" : "{InputTypeSingle}.toMap({InputName})";
-            String call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.identifier().getIdentifier(), \"__this\", {ThisType}.toMap(_this), \"__entityType\", _this.identifier().getEntityType(), \"{InputName}\", " + inputNameMap + "));";
+            String call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.identifier().getIdentifier(), \"__this\", asMap(_this), \"__entityType\", _this.identifier().getEntityType(), \"{InputName}\", asMap({InputName})));";
             if (!opHasReturn) {
                 extendedInterface = "java.util.function.BiConsumer<{ThisType}, {InputType}>";
                 extendedMethod = "void accept({ThisType} _this, {InputType} {InputName})";
@@ -200,7 +198,7 @@ public class OperationHelper {
             }
 
         } else if (opIsBound && !opHasParam) {
-            String call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.identifier().getIdentifier(), \"__this\", {ThisType}.toMap(_this), \"__entityType\", _this.identifier().getEntityType()));";
+            String call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.identifier().getIdentifier(), \"__this\", asMap(_this), \"__entityType\", _this.identifier().getEntityType()));";
             if (!opHasReturn) {
                 extendedInterface = "java.util.function.Consumer<{ThisType}>";
                 extendedMethod = "void accept({ThisType} _this)";
@@ -222,8 +220,7 @@ public class OperationHelper {
             }
 
         } else if (!opIsBound && opHasParam) {
-            String inputNameMap = opHasParamMany ? "input.stream().map( i -> {InputTypeSingle}.toMap(i) )" : "{InputTypeSingle}.toMap({InputName})";
-            String call = "dispatcher.callOperation(fqName, asMap(\"{InputName}\", " + inputNameMap + "));";
+            String call = "dispatcher.callOperation(fqName, asMap(\"{InputName}\", asMap({InputName})));";
             if (!opHasReturn) {
                 extendedInterface = "java.util.function.Consumer<{InputType}>";
                 extendedMethod = "void accept({InputType} {InputName})";

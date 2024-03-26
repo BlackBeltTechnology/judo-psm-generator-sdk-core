@@ -37,7 +37,7 @@ public class {{ builderClassName self }} {
      * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
      */
     public {{ builderClassName self }} with{{ attribute.name.safeName.firstToUpperCase }}({{ attributeTargetBareTypeDefinition attribute }} {{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, java.lang.Object... args{{/ if }}) {
-        {{ builderClassName self }} builder = new {{ builderClassName self }}({{ className self }}.toMap(instance));
+        {{ builderClassName self }} builder = new {{ builderClassName self }}(instance.toMap());
         builder.instance.set{{ attribute.name.safeName.firstToUpperCase }}({{ namedElementVariableName attribute }}{{# if attribute.attributeTargetBareTypeIsString }}, args{{/ if }});
         return builder;
     }
@@ -55,7 +55,7 @@ public class {{ builderClassName self }} {
      */
         {{# if relation.collection }}
     public {{ builderClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetTypeDefinition relation }}} {{ namedElementVariableName relation }}) {
-        {{ builderClassName self }} builder = new {{ builderClassName self }}({{ className self }}.toMap(instance));
+        {{ builderClassName self }} builder = new {{ builderClassName self }}(instance.toMap());
         builder.instance.set{{ relation.name.safeName.firstToUpperCase }}({{ namedElementVariableName relation }});
         return builder;
     }
@@ -68,13 +68,13 @@ public class {{ builderClassName self }} {
      * @return {@link {{ builderClassName self }} } The builder for {@link {{ className self }} } object type
      */
     public {{ builderClassName self }} addTo{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} first, {{{ relationTargetBareTypeDefinition relation }}}... rest{{ namedElementVariableName relation }}) {
-        {{ builderClassName self }} builder = new {{ builderClassName self }}({{ className self }}.toMap(instance));
+        {{ builderClassName self }} builder = new {{ builderClassName self }}(instance.toMap());
         builder.instance.addTo{{ relation.name.safeName.firstToUpperCase }}(first, rest{{ namedElementVariableName relation }});
         return builder;
     }
         {{ else }}
     public {{ builderClassName self }} with{{ relation.name.safeName.firstToUpperCase }}({{{ relationTargetBareTypeDefinition relation }}} {{ namedElementVariableName relation }}) {
-        {{ builderClassName self }} builder = new {{ builderClassName self }}({{ className self }}.toMap(instance));
+        {{ builderClassName self }} builder = new {{ builderClassName self }}(instance.toMap());
         builder.instance.set{{ relation.name.safeName.firstToUpperCase }}({{ namedElementVariableName relation }});
         return builder;
     }
@@ -88,7 +88,7 @@ public class {{ builderClassName self }} {
      * @return {@link {{ className self }} } instance.
      */
     public {{ className self }} build() {
-        return {{ className self }}.from({{ className self }}.toMap(instance));
+        return {{ className self }}.from(instance.toMap());
     }
 
 }

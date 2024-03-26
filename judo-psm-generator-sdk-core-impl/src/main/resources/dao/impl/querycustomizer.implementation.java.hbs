@@ -88,7 +88,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .mask(mask)
             {{# if self.hasParam }}
-                .parameters({{ relationParameterTypeFqName self }}.toMap(effectiveParams))
+                .parameters(effectiveParams.toMap())
             {{/ if }}
                 .build());
     }

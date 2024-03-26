@@ -18,7 +18,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
      */
     public {{ namedElementApiFqName self }} create({{ forCreateFqName self }} data, {{ maskClassFqName self }} mask) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
-        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload({{ forCreateFqName self }}.toMap(data));
+        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(data.toMap());
         {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
         validationContext.put("location", "");
@@ -42,7 +42,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     public java.util.List<{{ namedElementApiFqName self }}> createAll(java.lang.Iterable<{{ forCreateFqName self }}> data, {{ maskClassFqName self }} mask) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = new  java.util.ArrayList<>();
-        data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload({{ forCreateFqName self }}.toMap(d))));
+        data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload(d.toMap())));
         {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
         validationContext.put("location", "");
@@ -312,7 +312,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
      * {@inheritDoc}
      */
     public {{ namedElementApiFqName self }} update({{ namedElementApiFqName self }} data, {{ maskClassFqName self }} mask) {
-        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload({{ namedElementApiFqName self }}.toMap(data));
+        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(data.toMap());
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
@@ -336,7 +336,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     public java.util.List<{{ namedElementApiFqName self }}> updateAll(java.lang.Iterable<{{ namedElementApiFqName self }}> data, {{ maskClassFqName self }} mask) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = new  java.util.ArrayList<>();
-        data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload({{ namedElementApiFqName self }}.toMap(d))));
+        data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload(d.toMap())));
         {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
         validationContext.put("location", "");

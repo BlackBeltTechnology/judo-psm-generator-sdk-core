@@ -6,7 +6,7 @@
 public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter) {
     org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName attribute.container }}#{{ attribute.name }}").get();
     return java.util.Optional.ofNullable(
-            dao.getParameterizedStaticData(attribute, {{ attributeParameterTypeFqName attribute }}.toMap(parameter)))
+            dao.getParameterizedStaticData(attribute, parameter.toMap()))
             .map(r -> ({{{ attributeTargetBareTypeDefinition attribute }}}) r.get("{{ attribute.name }}")){{# unless isOptionalAttribute attribute }}.orElse(null){{/ unless}};
 }
 
