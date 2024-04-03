@@ -91,11 +91,11 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
             .mask(mask)
             .seek(seek)
             {{# if self.hasParam }}
-            .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            .parameters(effectiveParams.toMap())
             {{/ if }}
             .build())
             .stream()
-            .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareTypeDefinition self }}.class, payload))
+            .map(payload -> {{ relationTargetBareTypeDefinition self }}.from(payload))
             .collect(java.util.stream.Collectors.toList()));
     }
 
@@ -139,7 +139,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
         {{/ if }}
             .filter(!filters.isEmpty() ? filters.stream().collect(java.util.stream.Collectors.joining(" and ")) : null)
             {{# if self.hasParam }}
-            .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+            .parameters(effectiveParams.toMap())
             {{/ if }}
             .build());
     }
