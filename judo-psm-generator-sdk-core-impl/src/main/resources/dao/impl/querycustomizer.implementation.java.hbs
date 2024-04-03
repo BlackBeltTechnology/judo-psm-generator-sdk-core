@@ -58,7 +58,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
                 .seek(seek)
                 .build())
                 .stream()
-                .map(payload -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ classFqName self }}.class, payload))
+                .map(payload -> {{ classFqName self }}.from(payload))
                 .toList();
     }
 
@@ -88,7 +88,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .mask(mask)
             {{# if self.hasParam }}
-                .parameters(hu.blackbelt.judo.sdk.SdkUtil.asMap(effectiveParams))
+                .parameters(effectiveParams.toMap())
             {{/ if }}
                 .build());
     }
