@@ -4,9 +4,9 @@ package {{ namedElementApiPackageName self }};
 
 public class {{ identifierClassName self }} implements hu.blackbelt.judo.sdk.Identifiable {
 
-    java.io.Serializable serializable;
-    java.lang.String entityType;
-    java.lang.Integer version;
+    final java.io.Serializable serializable;
+    final java.lang.String entityType;
+    final java.lang.Integer version;
 
     @Override
     public java.io.Serializable getIdentifier() {

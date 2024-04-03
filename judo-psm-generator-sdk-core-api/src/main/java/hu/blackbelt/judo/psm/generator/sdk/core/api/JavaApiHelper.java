@@ -50,6 +50,9 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.StaticNavigationHelpe
 @TemplateHelper
 public class JavaApiHelper extends StaticMethodValueResolver {
 
+    final static long MAP_INITIAL_CAPACITY = 7;
+    final static long IDENTIFIER_MEMBER = 3;
+
     public static String namespaceElementApiFqPath(NamespaceElement namespaceElement) {
         return ((StoredVariableHelper.getApiPrefixLocal().equals("")
                     ? ""
@@ -356,9 +359,9 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static Long optimizedHashMapInitNumberForDto(TransferObjectType transferObjectType) {
-        long number = 7;
+        long number = MAP_INITIAL_CAPACITY;
         if (isMapped(transferObjectType)) {
-            number = 10;
+            number += IDENTIFIER_MEMBER;
         }
         number += allAttributes(transferObjectType).stream().filter(a -> !isQueryOrDefaultValueAttribute(a)).count();
         number += allEmbeddedMappedRelation(transferObjectType).size();
@@ -366,9 +369,9 @@ public class JavaApiHelper extends StaticMethodValueResolver {
     }
 
     public static Long optimizedHashMapInitNumberForCreate(TransferObjectType transferObjectType) {
-        long number = 7;
+        long number = MAP_INITIAL_CAPACITY;
         if (isMapped(transferObjectType)) {
-            number = 10;
+            number += IDENTIFIER_MEMBER;
         }
         number += allAttributes(transferObjectType).stream().filter(a -> !isQueryOrDefaultValueAttribute(a)).count();
         number += allRelations(transferObjectType).size();

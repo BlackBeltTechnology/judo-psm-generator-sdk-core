@@ -26,7 +26,7 @@ public class {{ builderForCreateName self }} {
     {{# unless (hasAnnotation attribute.annotations 'TransferObjectAttributeWithDefaultValue') }}
     /**
      {{# if attribute.attributeTargetBareTypeIsString }}
-     * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderForCreateName self }} } instance to the formatted {@link java.lang.String } value and the returns the updated builder instance.
+     * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderForCreateName self }} } instance to the formatted {@link java.lang.String } value and then returns the updated builder instance.
      {{ else }}
      * Sets the '{{ attribute.name }}' value of a(n) {@link {{ builderForCreateName self }} } instance and the returns the updated builder instance.
      {{/ if }}

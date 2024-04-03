@@ -9,9 +9,9 @@ package {{ namedElementApiPackageName self }};
 {{/ if  }}
 public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder {
 
-    private final static java.util.List<java.lang.String> baseKeys = java.util.List.of( "__updatedById", "__updatedBy", "__updateTimestamp", "__createTimestamp", "__createdBy", "__createdById" );
+    private static final java.util.List<java.lang.String> BASE_KEYS = java.util.List.of( "__updatedById", "__updatedBy", "__updateTimestamp", "__createTimestamp", "__createdBy", "__createdById" );
     {{# if self.isMapped }}
-    private final static java.util.List<java.lang.String> identifierKeys = java.util.List.of( "__identifier", "__entityType", "__version");
+    private static final java.util.List<java.lang.String> IDENTIFIER_KEYS = java.util.List.of( "__identifier", "__entityType", "__version");
     {{/ if }}
 
     private final java.util.Map<java.lang.String, java.lang.Object> internal;
@@ -77,7 +77,7 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
                 dto.internal.put("{{ attribute.name }}", value);
             }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
             {{# if relation.collection }}
-                if (value != null && value instanceof java.util.Collection<?>) {
+                if (value instanceof java.util.Collection<?>) {
                     dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {
                         if (o instanceof hu.blackbelt.judo.sdk.MapHolder) {
                             return {{relationTargetForCreateBareTypeDefinition relation }}.from(((hu.blackbelt.judo.sdk.MapHolder) o).toMap());
@@ -86,7 +86,9 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
                         }).toList()));
                 }
             {{ else }}
-                if (value == null || value instanceof java.util.Map<?, ?>) {
+                if (value == null) {
+                    dto.internal.put("{{ relation.name }}", null);
+                } else if (value instanceof java.util.Map<?, ?>) {
                     dto.internal.put("{{ relation.name }}", value != null ? {{relationTargetForCreateBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) value) : null );
                 } else if (value instanceof hu.blackbelt.judo.sdk.MapHolder) {
                     dto.internal.put("{{ relation.name }}", {{relationTargetForCreateBareTypeDefinition relation }}.from(((hu.blackbelt.judo.sdk.MapHolder) value).toMap()));
@@ -94,7 +96,7 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
             {{/ if }}
             }{{/ each }}{{# each self.allAssociations as | relation | }} else if (key.equals("{{ relation.name }}")) {
             {{# if relation.collection }}
-                if (value != null && value instanceof java.util.Collection<?>) {
+                if (value instanceof java.util.Collection<?>) {
                     dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {
                         if (o instanceof hu.blackbelt.judo.sdk.MapHolder) {
                             return {{relationTargetBareTypeDefinition relation }}.from(((hu.blackbelt.judo.sdk.MapHolder) o).toMap());
@@ -103,15 +105,17 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
                         }).toList()));
                 }
             {{ else }}
-                if (value == null || value instanceof java.util.Map<?, ?>) {
+                if (value == null) {
+                    dto.internal.put("{{ relation.name }}", null);
+                } else if (value instanceof java.util.Map<?, ?>) {
                     dto.internal.put("{{ relation.name }}", value != null ? {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) value) : null );
                 } else if (value instanceof hu.blackbelt.judo.sdk.MapHolder) {
                     dto.internal.put("{{ relation.name }}", {{relationTargetBareTypeDefinition relation }}.from(((hu.blackbelt.judo.sdk.MapHolder) value).toMap()));
                 }
             {{/ if }}
-            }{{/ each }}{{# if self.isMapped }} else if (identifierKeys.contains(key)) {
+            }{{/ each }}{{# if self.isMapped }} else if (IDENTIFIER_KEYS.contains(key)) {
                 identifierMap.put(key, value);
-            }{{/ if }} else if (baseKeys.contains(key)) {
+            }{{/ if }} else if (BASE_KEYS.contains(key)) {
                 dto.internal.put(key, value);
             }
         }
@@ -144,18 +148,22 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
                     map.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> (({{relationTargetForCreateBareTypeDefinition relation }}) o).toMap()).toList()));
                 }
             {{ else }}
-                if (value == null || value instanceof {{relationTargetForCreateBareTypeDefinition relation }}) {
-                    map.put("{{ relation.name }}", value != null ? (({{relationTargetForCreateBareTypeDefinition relation }})value).toMap() : null);
+                if (value == null) {
+                    map.put("{{ relation.name }}", null);
+                } else if (value == null || value instanceof {{relationTargetForCreateBareTypeDefinition relation }}) {
+                    map.put("{{ relation.name }}", (({{relationTargetForCreateBareTypeDefinition relation }})value).toMap());
                 }
             {{/ if }}
             }{{/ each }}{{# each self.allAssociations as | relation | }} else if (key.equals("{{ relation.name }}")) {
             {{# if relation.collection }}
-                if (value != null && value instanceof java.util.List<?>) {
+                if (value instanceof java.util.List<?>) {
                     map.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> (({{relationTargetBareTypeDefinition relation }}) o).toMap()).toList()));
                 }
             {{ else }}
-                if (value == null || value instanceof {{relationTargetBareTypeDefinition relation }}) {
-                    map.put("{{ relation.name }}", value != null ? (({{relationTargetBareTypeDefinition relation }})value).toMap() : null);
+                if (value == null) {
+                    map.put("{{ relation.name }}", null);
+                } else if (value instanceof {{relationTargetBareTypeDefinition relation }}) {
+                    map.put("{{ relation.name }}", (({{relationTargetBareTypeDefinition relation }})value).toMap());
                 }
             {{/ if }}
             }{{/ each }}{{# if self.isMapped }} else if (key.equals("__identifier")) {
@@ -163,7 +171,7 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
                 map.put("__identifier", identifier.getIdentifier());
                 map.put("__entityType", identifier.getEntityType());
                 map.put("__version", identifier.getVersion());
-            }{{/ if }} else if (baseKeys.contains(key)) {
+            }{{/ if }} else if (BASE_KEYS.contains(key)) {
                 map.put(key, value);
             }
         }
@@ -186,7 +194,7 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
         {{# if isRelationOptionalTypeAndNotCollection relation }}
             return this.internal.containsKey("{{ relation.name }}") ? java.util.Optional.ofNullable(({{ relationTargetForCreateBareTypeDefinition }}) this.internal.get("{{ relation.name }}")) : null;
         {{ else }}
-            return ({{{ relationTargetForCreateTypeDefinition }}}) this.internal.get("{{ relation.name }}") ;
+            return this.internal.containsKey("{{ relation.name }}") ? ({{{ relationTargetForCreateTypeDefinition }}}) this.internal.get("{{ relation.name }}") : null;
         {{/ if }}
     }
     {{# unless relation.isDerivedRelation }}
@@ -256,7 +264,7 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
      */
     public {{{ attributeTargetTypeDefinition attribute }}} get{{ attribute.name.safeName.firstToUpperCase }}() {
     {{# if attribute.dataType.isEnum }}
-        java.lang.Integer ordinal = (java.lang.Integer) this.internal.get("{{ attribute.name }}");
+        java.lang.Integer ordinal = this.internal.containsKey("{{ attribute.name }}") ? (java.lang.Integer) this.internal.get("{{ attribute.name }}") : null;
         {{ attributeTargetBareTypeDefinition attribute }} ret = null;
         if( ordinal != null ) {
             ret = {{ attributeTargetBareTypeDefinition attribute }}.getByOrdinal(ordinal);
@@ -270,7 +278,7 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
         {{# if attribute.isOptionalAttribute }}
         return this.internal.containsKey("{{ attribute.name }}") ? java.util.Optional.ofNullable(({{ attributeTargetBareTypeDefinition attribute }}) this.internal.get("{{ attribute.name }}")) : null;
         {{ else }}
-        return ({{ attributeTargetBareTypeDefinition attribute }}) this.internal.get("{{ attribute.name }}") ;
+        return this.internal.containsKey("{{ attribute.name }}") ? ({{ attributeTargetBareTypeDefinition attribute }}) this.internal.get("{{ attribute.name }}") : null;
         {{/ if }}
     {{/ if }}
     }
@@ -279,7 +287,7 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
     {{# unless attribute.isDerivedAttribute }}
     /**
      {{# if attribute.attributeTargetBareTypeIsString }}
-     *  Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance to the formatted {@link java.lang.java.lang.String } value.
+     *  Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance to the formatted {@link java.lang.String } value.
      {{ else }}
      * Sets the {{{ attribute.name }}} of a(n) {@link {{ forCreateName self }} } instance.
      {{/ if }}
