@@ -139,20 +139,20 @@
  * Creates a(n) {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.safeName.firstToUpperCase }}.
  *
  * @param object the {@link {{ className self }} } that the new instance will be linked to
- * @param relatedObject the {@link {{{ relationTargetForCreateTypeDefinition relation }}} } instance to create
+ * @param relatedObject the {@link {{{ relationTargetForCreateBareTypeDefinition relation }}} } instance to create
  * @return created {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance
  */
-{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObject);
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject);
 
 /**
  * Creates a(n) {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance linked to a(n) {@link {{ className self }} } instance by the reference {{ relation.name.safeName.firstToUpperCase }}.
  *
  * @param object the {@link {{ className self }} } that the new instance will be linked to
- * @param relatedObject the {@link {{{ relationTargetForCreateTypeDefinition relation }}} } instance to create
+ * @param relatedObject the {@link {{{ relationTargetForCreateBareTypeDefinition relation }}} } instance to create
  * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
  * @return created {@link  {{{ relationTargetBareTypeDefinition relation }}} } instance
  */
-{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateTypeDefinition relation }}} relatedObject, {{ maskClassFqName relation.target }} mask);
+{{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ className self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject, {{ maskClassFqName relation.target }} mask);
 
 {{/if}}
 

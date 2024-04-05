@@ -18,7 +18,7 @@ public class {{ staticQueryDataImplName self }} extends hu.blackbelt.judo.sdk.Ab
         org.eclipse.emf.ecore.EAttribute attribute = asmUtils.resolveAttribute("{{ namedElementAsmName self }}#{{ self.name }}").get();
         return java.util.Optional.ofNullable(
             {{# if self.hasParam }}
-                dao.getParameterizedStaticData(attribute, hu.blackbelt.judo.sdk.SdkUtil.asMap(parameter)))
+                dao.getParameterizedStaticData(attribute, parameter.toMap()))
             {{ else }}
                 dao.getStaticData(attribute))
             {{/ if }}
