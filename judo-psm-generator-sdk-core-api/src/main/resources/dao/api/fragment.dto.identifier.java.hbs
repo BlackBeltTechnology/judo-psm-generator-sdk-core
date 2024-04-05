@@ -1,7 +1,8 @@
 /**
-* Returns the identifier of a(n) {{ className self }} instance.
-*
-* @return {{ identifierClassName self }}
-*/
-@hu.blackbelt.structured.map.proxy.annotation.Embedded
-{{ identifierClassName self }} identifier();
+ * Returns the identifier of a(n) {{ className self }} instance.
+ *
+ * @return {{ identifierClassName self }}
+ */
+public {{ identifierClassName self }} identifier() {
+    return ({{ identifierClassName self }})this.internal.get("__identifier");
+}
