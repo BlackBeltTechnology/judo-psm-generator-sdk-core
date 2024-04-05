@@ -17,7 +17,7 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safe
     {{/ if}}
 
     for ({{{ relation.relationTargetForCreateBareTypeDefinition }}} element : relatedObjects) {
-        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(element));
+        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(element.toMap());
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
 
@@ -30,7 +30,7 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safe
     {{/ if}}
 
         hu.blackbelt.judo.dao.api.Payload resultPayload = dao.createNavigationInstanceAt((java.util.UUID) object.identifier().getIdentifier(), eReference, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build());
-        result.add(hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{ relationTargetBareTypeDefinition relation }}.class, resultPayload));
+        result.add({{ relationTargetBareTypeDefinition relation }}.from(resultPayload));
     }
     return java.util.Collections.unmodifiableList(result);
 }
@@ -95,11 +95,11 @@ public void add{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiF
  * {@inheritDoc}
  */
 public java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ maskClassFqName relation.target }} mask) {
-    hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(object));
+    hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(object.toMap());
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
     java.util.Collection<hu.blackbelt.judo.dao.api.Payload> resultPayload = dao.getRangeOf(eReference, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build(), false);
-    return java.util.Collections.unmodifiableList(resultPayload.stream().map(p -> hu.blackbelt.judo.sdk.SdkUtil.fromPayload({{{ relationTargetBareTypeDefinition relation }}}.class, p)).collect(java.util.stream.Collectors.toList()));
+    return java.util.Collections.unmodifiableList(resultPayload.stream().map(p -> {{{ relationTargetBareTypeDefinition relation }}}.from(p)).collect(java.util.stream.Collectors.toList()));
 }
 
 /**
@@ -113,7 +113,7 @@ public java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRang
  * {@inheritDoc}
  */
 public long countRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(hu.blackbelt.judo.sdk.SdkUtil.asMap(object));
+    hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(object.toMap());
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
     return dao.countRangeOf(eReference, payload, null, false);

@@ -180,6 +180,11 @@ public class RelationHelper extends StaticMethodValueResolver {
         return StoredVariableHelper.isGenerateOptionalTypes() && !transferObjectRelation.isRequired();
     }
 
+    public static boolean isRelationOptionalTypeAndNotCollection(TransferObjectRelation transferObjectRelation) {
+        return isRelationOptionalType(transferObjectRelation) && !transferObjectRelation.isCollection();
+    }
+
+
     public static boolean isParameterTypeEmpty(TransferObjectRelation transferObjectRelation) {
         if (isParameterizedRelation(transferObjectRelation)) {
             TransferObjectType parameterType = ((ReferenceAccessor) transferObjectRelation.getBinding())
