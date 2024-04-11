@@ -69,8 +69,9 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
         {{# if self.isMapped }}
         java.util.Map<java.lang.String, java.lang.Object> identifierMap = new java.util.HashMap<>({{ optimizedHashMapInitNumberForCreate self }}, 1);
         {{/ if }}
-        for (java.lang.String key : map.keySet()) {
-            java.lang.Object value = map.get(key);
+        for (java.util.Map.Entry<java.lang.String, java.lang.Object> entry : map.entrySet()) {
+            java.lang.String key = entry.getKey();
+            java.lang.Object value = entry.getValue();
             if (key == null) {
                 throw new RuntimeException("Key should not be null");
             }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
@@ -136,8 +137,9 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
     @Override
     public java.util.Map<java.lang.String, java.lang.Object> toMap() {
         java.util.HashMap<java.lang.String, java.lang.Object> map = new java.util.HashMap<>({{ optimizedHashMapInitNumberForCreate self }}, 1);
-        for (java.lang.String key : this.internal.keySet()) {
-            java.lang.Object value = this.internal.get(key);
+        for (java.util.Map.Entry<java.lang.String, java.lang.Object> entry : this.internal.entrySet()) {
+            java.lang.String key = entry.getKey();
+            java.lang.Object value = entry.getValue();
             if (key == null) {
                 throw new RuntimeException("Key should not be null");
             }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
