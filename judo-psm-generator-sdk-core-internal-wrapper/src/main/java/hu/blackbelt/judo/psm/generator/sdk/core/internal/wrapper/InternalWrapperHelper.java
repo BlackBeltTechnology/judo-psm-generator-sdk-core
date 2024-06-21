@@ -91,8 +91,6 @@ public class InternalWrapperHelper extends StaticMethodValueResolver {
 
     public static List<TransferOperation> allExchangeOperations(Model model) {
         return modelWrapper(model).getStreamOfPsmServiceTransferOperation()
-                .filter(o -> (isMapped((TransferObjectType) o.eContainer()) && isEntity((MappedTransferObjectType) o.eContainer())
-                        || (o instanceof UnboundOperation)))
                 .filter(o -> o.getBehaviour() == null)
                 .collect(Collectors.toList());
     }
