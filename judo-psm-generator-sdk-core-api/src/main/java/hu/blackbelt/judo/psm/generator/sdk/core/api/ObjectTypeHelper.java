@@ -193,6 +193,14 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return !allEmbeddedMappedRelation(transferObjectType).isEmpty();
     }
 
+    public static boolean hasEmbeddedTransientRelation(TransferObjectType transferObjectType) {
+        return !allEmbeddedTransientRelation(transferObjectType).isEmpty();
+    }
+
+    public static boolean hasEmbeddedMappedOrTransientRelation(TransferObjectType transferObjectType) {
+        return !allEmbeddedMappedOrTransientRelation(transferObjectType).isEmpty();
+    }
+
 
 /*
     public static void collectOperations(TransferObjectType transferObjectType, Set<TransferOperation> operations) {
@@ -247,6 +255,21 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
                 .filter(r -> r.isEmbedded()
                         && !isParameterizedRelation(r)
                         && isMapped(r.getTarget()))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allEmbeddedTransientRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isEmbedded()
+                        && !isParameterizedRelation(r)
+                        && !isMapped(r.getTarget()))
+                .collect(Collectors.toList());
+    }
+
+    public static List<TransferObjectRelation> allEmbeddedMappedOrTransientRelation(TransferObjectType transferObjectType) {
+        return transferObjectType.getRelations().stream()
+                .filter(r -> r.isEmbedded()
+                        && !isParameterizedRelation(r))
                 .collect(Collectors.toList());
     }
 
