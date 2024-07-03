@@ -45,7 +45,7 @@ public class {{ builderClassName self }} {
     {{/ unless }}
 {{/ each }}
 
-{{# each self.allEmbeddedMappedRelation as | relation | }}
+{{# each self.allEmbeddedMappedOrTransientRelation as | relation | }}
     {{# unless relation.isDerivedRelation }}
     /**
      * Sets the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.

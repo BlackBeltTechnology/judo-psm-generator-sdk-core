@@ -66,7 +66,7 @@ public class {{ className self }} implements hu.blackbelt.judo.sdk.MapHolder {
                 throw new RuntimeException("Key should not be null");
             }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
                 dto.internal.put("{{ attribute.name }}", value);
-            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
+            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedOrTransientRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
             {{# if relation.collection }}
                 if (value instanceof java.util.Collection<?>) {
                     dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {
@@ -115,7 +115,7 @@ public class {{ className self }} implements hu.blackbelt.judo.sdk.MapHolder {
                 throw new RuntimeException("Key should not be null");
             }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
                 map.put("{{ attribute.name }}", value);
-            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
+            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedOrTransientRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
             {{# if relation.collection }}
                 if (value != null && value instanceof java.util.List<?>) {
                     map.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> (({{relationTargetBareTypeDefinition relation }}) o).toMap()).toList()));
@@ -144,7 +144,7 @@ public class {{ className self }} implements hu.blackbelt.judo.sdk.MapHolder {
     {{> dao/api/fragment.dto.identifier.java.hbs self=self }}
     {{/ if }}
     
-    {{# each self.allEmbeddedMappedRelation as | relation | }}
+    {{# each self.allEmbeddedMappedOrTransientRelation as | relation | }}
     /**
      * Get the {{{ relation.name }}} of a(n) {@link {{ className self }} } instance.
      *
