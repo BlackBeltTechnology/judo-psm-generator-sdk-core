@@ -158,6 +158,10 @@ public class RelationHelper extends StaticMethodValueResolver {
         return transferObjectRelation.getCardinality().getUpper() == -1;
     }
 
+    public static boolean isTransient(TransferObjectRelation transferObjectRelation) {
+        return transferObjectRelation.isEmbedded() && !isMapped(transferObjectRelation.getTarget());
+    }
+
     public static boolean isContainment(TransferObjectRelation transferObjectRelation) {
         return transferObjectRelation.getBinding() instanceof Containment;
     }

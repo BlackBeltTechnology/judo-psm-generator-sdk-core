@@ -365,6 +365,8 @@ public class JavaApiHelper extends StaticMethodValueResolver {
         }
         number += allAttributes(transferObjectType).stream().filter(a -> !isQueryOrDefaultValueAttribute(a)).count();
         number += allEmbeddedMappedRelation(transferObjectType).size();
+        number += allEmbeddedTransientRelation(transferObjectType).size();
+
         return number;
     }
 
