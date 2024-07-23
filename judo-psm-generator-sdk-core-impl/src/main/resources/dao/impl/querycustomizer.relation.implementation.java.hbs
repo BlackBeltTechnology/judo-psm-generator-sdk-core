@@ -45,7 +45,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      */
     @Override
     public java.util.List<{{ relationTargetBareTypeDefinition self }}> selectList() {
-        return selectList(null, null);
+        return selectList((hu.blackbelt.judo.dao.api.DAO.Seek) null);
     }
 
     /**
@@ -53,7 +53,7 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      */
     @Override
     public java.util.List<{{ relationTargetBareTypeDefinition self }}> selectList(java.lang.Integer limit) {
-        return selectList(limit, null);
+        return selectList(limit, (java.lang.Integer)null);
     }
 
     /**
@@ -61,6 +61,33 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
      */
     @Override
     public java.util.List<{{ relationTargetBareTypeDefinition self }}> selectList(java.lang.Integer limit, java.lang.Integer offset) {
+        hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
+        if(limit != null) {
+            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+            java.util.Optional.ofNullable(offset).ifPresent(seekBuilder::offset);
+            seek = seekBuilder.build();
+        }
+        return selectList(seek);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ relationTargetBareTypeDefinition self }}> selectList(java.lang.Integer limit, {{ relationTargetBareTypeDefinition self }} lastItem) {
+        hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
+        if(limit != null) {
+            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+            java.util.Optional.ofNullable(lastItem).ifPresent(l -> seekBuilder.lastItem(hu.blackbelt.judo.dao.api.Payload.asPayload(l.toMap())));
+            seek = seekBuilder.build();
+        }
+        return selectList(seek);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    private java.util.List<{{ relationTargetBareTypeDefinition self }}> selectList(hu.blackbelt.judo.dao.api.DAO.Seek seek) {
         {{# unless self.container.isMapped }}
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self.container }}#{{ self.name }}").get();
         {{/ unless }}
@@ -71,14 +98,6 @@ public class {{ relationQueryCustomizerImplName self }} extends {{ namedElementI
             effectiveParams = {{ relationParameterTypeFqName self }}.create();
         }
         {{/ if }}
-        hu.blackbelt.judo.dao.api.DAO.Seek seek;
-        if(limit != null) {
-            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
-            java.util.Optional.ofNullable(offset).ifPresent(seekBuilder::offset);
-            seek = seekBuilder.build();
-        } else {
-            seek = null;
-        }
 
         return java.util.Collections.unmodifiableList(
             {{# if self.container.isMapped }}

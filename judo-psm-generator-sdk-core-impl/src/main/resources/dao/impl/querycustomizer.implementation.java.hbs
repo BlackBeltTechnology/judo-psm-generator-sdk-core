@@ -27,30 +27,46 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
      * {@inheritDoc}
      */
     public java.util.List<{{ classFqName self }}> selectList() {
-
-        return selectList(null, null);
+        return selectList((hu.blackbelt.judo.dao.api.DAO.Seek) null);
     }
 
     /**
      * {@inheritDoc}
      */
     public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit) {
-        return selectList(limit, null);
+        return selectList(limit, (java.lang.Integer)null);
     }
 
     /**
      * {@inheritDoc}
      */
     public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, java.lang.Integer offset) {
-        hu.blackbelt.judo.dao.api.DAO.Seek seek;
+        hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
         if(limit != null) {
             hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
             java.util.Optional.ofNullable(offset).ifPresent(seekBuilder::offset);
             seek = seekBuilder.build();
-        } else {
-            seek = null;
         }
+        return selectList(seek);
+    }
 
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, {{ classFqName self }} lastItem) {
+        hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
+        if(limit != null) {
+            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+            java.util.Optional.ofNullable(lastItem).ifPresent(l -> seekBuilder.lastItem(hu.blackbelt.judo.dao.api.Payload.asPayload(l.toMap())));
+            seek = seekBuilder.build();
+        }
+        return selectList(seek);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    private java.util.List<{{ classFqName self }}> selectList(hu.blackbelt.judo.dao.api.DAO.Seek seek) {
         return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
