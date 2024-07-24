@@ -40,7 +40,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      */
     @Override
     public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> selectList() {
-        return selectList(null, null);
+        return selectList((hu.blackbelt.judo.dao.api.DAO.Seek) null);
     }
 
     /**
@@ -48,7 +48,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      */
     @Override
     public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> selectList(java.lang.Integer limit) {
-        return selectList(limit, null);
+        return selectList(limit, (java.lang.Integer)null);
     }
 
     /**
@@ -56,6 +56,33 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
      */
     @Override
     public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> selectList(java.lang.Integer limit, java.lang.Integer offset) {
+        hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
+        if(limit != null) {
+            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+            java.util.Optional.ofNullable(offset).ifPresent(seekBuilder::offset);
+            seek = seekBuilder.build();
+        }
+        return selectList(seek);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> selectList(java.lang.Integer limit, {{ staticQueryNavigationTargetTypeFqName self }} lastItem) {
+        hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
+        if(limit != null) {
+            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+            java.util.Optional.ofNullable(lastItem).ifPresent(l -> seekBuilder.lastItem(hu.blackbelt.judo.dao.api.Payload.asPayload(l.toMap())));
+            seek = seekBuilder.build();
+        }
+        return selectList(seek);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    private java.util.List<{{ staticQueryNavigationTargetTypeFqName self }}> selectList(hu.blackbelt.judo.dao.api.DAO.Seek seek) {
         org.eclipse.emf.ecore.EReference reference = asmUtils.resolveReference("{{ namedElementAsmName self }}#{{ self.name }}").get();
         {{# if self.hasParam }}
         {{ staticQueryNavigationParameterTypeFqName self }} effectiveParams = this.parameter;
@@ -63,16 +90,6 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
             effectiveParams = {{ staticQueryNavigationParameterTypeFqName self }}.create();
         }
         {{/ if }}
-
-        hu.blackbelt.judo.dao.api.DAO.Seek seek;
-        if(limit != null) {
-            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
-            java.util.Optional.ofNullable(offset).ifPresent(seekBuilder::offset);
-            seek = seekBuilder.build();
-        } else {
-            seek = null;
-        }
-
         return dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
