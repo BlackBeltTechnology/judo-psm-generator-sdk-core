@@ -185,8 +185,8 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
 
-    public static boolean hasStoredOrDerivedAttribute(TransferObjectType transferObjectType) {
-        return !allStoredAndDerivedAttributes(transferObjectType).isEmpty();
+    public static boolean hasNonQueryAndNonDefaultValueAttributes(TransferObjectType transferObjectType) {
+        return !allNonQueryAndNonDefaultValueAttributes(transferObjectType).isEmpty();
     }
 
     public static boolean hasEmbeddedMappedRelation(TransferObjectType transferObjectType) {
@@ -199,6 +199,10 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static boolean hasEmbeddedMappedOrTransientRelation(TransferObjectType transferObjectType) {
         return !allEmbeddedMappedOrTransientRelation(transferObjectType).isEmpty();
+    }
+
+    public static boolean hasRelation(TransferObjectType transferObjectType) {
+        return !transferObjectType.getRelations().isEmpty();
     }
 
 
@@ -232,7 +236,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.getAttributes().stream().filter(a -> !isParametrizedAttribute(a)).collect(Collectors.toList());
     }
 
-    public static List<TransferAttribute> allStoredAndDerivedAttributes(TransferObjectType transferObjectType) {
+    public static List<TransferAttribute> allNonQueryAndNonDefaultValueAttributes(TransferObjectType transferObjectType) {
         return transferObjectType.getAttributes().stream()
                 .filter(a -> !isQueryOrDefaultValueAttribute(a))
                 .toList();
