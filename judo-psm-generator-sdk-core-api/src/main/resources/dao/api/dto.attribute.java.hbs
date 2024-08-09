@@ -16,6 +16,21 @@ public enum {{ attributeClassName self }} implements hu.blackbelt.judo.sdk.Named
         this.name = name;
     }
 
+
+    {{# if self.hasStoredOrDerivedAttribute }}
+    public static {{ attributeClassName self }} getByName(java.lang.String name) {
+        if (name == null) {
+            throw new java.lang.IllegalArgumentException("Invalid name: null");
+        }
+        return switch (name) {
+        {{# each self.allStoredAndDerivedAttributes as | attribute | }}
+            case "{{ attribute.name }}" -> {{ attributeClassName self }}.{{ attribute.name.camelCaseToSnakeCase }};
+        {{/each}}
+            default -> throw new java.lang.IllegalArgumentException("Invalid name: " + name);
+        };
+    }
+    {{/if}}
+
     /**
      * {@inheritDoc}
      */

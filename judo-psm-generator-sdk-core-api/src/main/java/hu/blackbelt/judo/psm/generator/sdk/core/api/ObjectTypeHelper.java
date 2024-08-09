@@ -201,6 +201,10 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return !allEmbeddedMappedOrTransientRelation(transferObjectType).isEmpty();
     }
 
+    public static boolean hasRelation(TransferObjectType transferObjectType) {
+        return !transferObjectType.getRelations().isEmpty();
+    }
+
 
 /*
     public static void collectOperations(TransferObjectType transferObjectType, Set<TransferOperation> operations) {
