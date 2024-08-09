@@ -1,4 +1,4 @@
-{{# each queryCustomizer.allStoredAndDerivedAttributes as | attribute | }}
+{{# each queryCustomizer.allNonQueryAndNonDefaultValueAttributes as | attribute | }}
     {{# if attribute.hasFilterType }}
 /**
  * Filter by attribute '{{ attribute.name }}'.

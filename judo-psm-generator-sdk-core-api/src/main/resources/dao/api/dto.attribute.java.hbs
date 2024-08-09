@@ -6,7 +6,7 @@ package {{ namedElementApiPackageName self }};
  * Attributes of {{ className self }}
  */
 public enum {{ attributeClassName self }} implements hu.blackbelt.judo.sdk.NamedElement {
-    {{# each self.allStoredAndDerivedAttributes as | attribute | }}
+    {{# each self.allNonQueryAndNonDefaultValueAttributes as | attribute | }}
     {{ attribute.name.camelCaseToSnakeCase }}("{{ attribute.name }}"){{#unless @last}}, {{/unless}}
     {{/ each }};
 
@@ -17,13 +17,13 @@ public enum {{ attributeClassName self }} implements hu.blackbelt.judo.sdk.Named
     }
 
 
-    {{# if self.hasStoredOrDerivedAttribute }}
+    {{# if self.hasNonQueryAndNonDefaultValueAttributes }}
     public static {{ attributeClassName self }} getByName(java.lang.String name) {
         if (name == null) {
             throw new java.lang.IllegalArgumentException("Invalid name: null");
         }
         return switch (name) {
-        {{# each self.allStoredAndDerivedAttributes as | attribute | }}
+        {{# each self.allNonQueryAndNonDefaultValueAttributes as | attribute | }}
             case "{{ attribute.name }}" -> {{ attributeClassName self }}.{{ attribute.name.camelCaseToSnakeCase }};
         {{/each}}
             default -> throw new java.lang.IllegalArgumentException("Invalid name: " + name);
