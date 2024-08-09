@@ -31,11 +31,24 @@ public enum {{ enumName self }} implements hu.blackbelt.judo.sdk.Enumeration {
         }
         return switch (ordinal) {
         {{# each self.members as | member | }}
-            case {{ member.ordinal }} -> {{ safeName member.name }};
+            case {{ member.ordinal }} -> {{ enumName self }}.{{ safeName member.name }};
         {{/each}}
             default -> throw new java.lang.IllegalArgumentException("Invalid ordinal: " + ordinal);
         };
     }
+
+    public static {{ enumName self }} getByName(java.lang.String name) {
+        if (name == null) {
+            throw new java.lang.IllegalArgumentException("Invalid name: null");
+        }
+        return switch (name) {
+        {{# each self.members as | member | }}
+            case "{{ member.name }}" -> {{ enumName self }}.{{ safeName member.name }};
+        {{/each}}
+            default -> throw new java.lang.IllegalArgumentException("Invalid name: " + name);
+        };
+    }
+
 
     @Override
     public String getName() { return __name; }

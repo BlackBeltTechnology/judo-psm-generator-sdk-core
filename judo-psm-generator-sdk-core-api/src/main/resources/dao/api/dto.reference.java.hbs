@@ -16,6 +16,20 @@ public enum {{ referenceClassName self }} implements hu.blackbelt.judo.sdk.Named
         this.name = name;
     }
 
+    {{# if self.hasRelation }}
+    public static {{ referenceClassName self }} getByName(java.lang.String name) {
+        if (name == null) {
+        throw new java.lang.IllegalArgumentException("Invalid name: null");
+        }
+        return switch (name) {
+        {{# each self.relations as | relation | }}
+            case "{{ relation.name }}" -> {{ referenceClassName self }}.{{ relation.name.camelCaseToSnakeCase }};
+        {{/each}}
+            default -> throw new java.lang.IllegalArgumentException("Invalid name: " + name);
+        };
+    }
+    {{/if}}
+
     /**
      * {@inheritDoc}
      */
