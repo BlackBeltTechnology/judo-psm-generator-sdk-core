@@ -1,3 +1,7 @@
+{{ queryCustomizerRetTypeName }} appendBy(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<java.util.UUID> queryCustomizer);
+
+{{ queryCustomizerRetTypeName }} copy();
+
 {{# each queryCustomizer.allNonQueryAndNonDefaultValueAttributes as | attribute | }}
     {{# if attribute.hasFilterType }}
 /**
@@ -26,6 +30,9 @@ public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.b
  * @return query customizer (builder)
  */
 {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter);
+
+
+{{ queryCustomizerRetTypeName }} clearFilter();
 
 {{# if queryCustomizer.hasAttribute }}
 
@@ -65,6 +72,8 @@ public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.b
 
 {{/ if }}
 
+{{ queryCustomizerRetTypeName }} clearOrder();
+
 /**
  * Mask result.
  *
@@ -73,3 +82,4 @@ public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.b
  */
 {{ queryCustomizerRetTypeName }} maskedBy({{ maskClassFqName queryCustomizer }} mask);
 
+{{ queryCustomizerRetTypeName }} clearMask();

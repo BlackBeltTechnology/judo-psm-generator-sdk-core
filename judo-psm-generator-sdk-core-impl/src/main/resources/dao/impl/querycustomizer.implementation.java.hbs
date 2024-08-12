@@ -20,7 +20,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
     }
 
     {{# if isDebugPrint }}// include: dao/impl/fragment.querycustomizer.builder.implementation.java.hbs{{/ if }}
-    {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.queryCustomizerFqName queryCustomizer=self }}
+    {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.queryCustomizerFqName queryCustomizerImplName=self.queryCustomizerImplName queryCustomizer=self }}
 
 
     /**
