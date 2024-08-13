@@ -1,7 +1,7 @@
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetTypeName }} appendBy(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<java.util.UUID> queryCustomizer) {
+public {{ queryCustomizerRetTypeName }} append(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<java.util.UUID> queryCustomizer) {
     if (queryCustomizer.getFilter() != null) {
         filters.add("(" + queryCustomizer.getFilter() + ")");
     }
@@ -119,7 +119,7 @@ public {{ queryCustomizerRetTypeName }} orderByDescending({{ attributeClassFqNam
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetTypeName }} clearOrder() {
+public {{ queryCustomizerRetTypeName }} clearOrderBy() {
     orderByList.clear();
     return this;
 }
