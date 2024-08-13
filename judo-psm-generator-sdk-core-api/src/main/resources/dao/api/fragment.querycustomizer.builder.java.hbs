@@ -1,5 +1,16 @@
+/**
+ * Append the filters, orderBys, Mask of the hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.
+ *
+ * @param Query Customizer interface
+ * @return query customizer (builder)
+ */
 {{ queryCustomizerRetTypeName }} appendBy(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<java.util.UUID> queryCustomizer);
 
+/**
+ * Copy the Query Customizer instance.
+ *
+ * @return query customizer (builder)
+ */
 {{ queryCustomizerRetTypeName }} copy();
 
 {{# each queryCustomizer.allNonQueryAndNonDefaultValueAttributes as | attribute | }}
@@ -11,6 +22,7 @@
  * @return query customizer (builder)
  */
 {{ queryCustomizerRetTypeName }} filterBy{{ attribute.name.safeName.firstToUpperCase }}({{ attributeFilterTypeName attribute }} filter);
+
     {{/if}}
 {{/ each }}
 {{# if queryCustomizer.hasAttribute }}
@@ -22,6 +34,7 @@
  * @return query customizer (builder)
  */
 public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.blackbelt.judo.sdk.query.Filter filter);
+
 {{/ if }}
 /**
  * Filter by custom filter.
@@ -31,11 +44,14 @@ public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.b
  */
 {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter);
 
-
+/**
+ * Clear the Query Customizer filters.
+ *
+ * @return query customizer (builder)
+ */
 {{ queryCustomizerRetTypeName }} clearFilter();
 
 {{# if queryCustomizer.hasAttribute }}
-
 /**
  * Order results.
  *
@@ -72,6 +88,11 @@ public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.b
 
 {{/ if }}
 
+/**
+ * Clear the Query Customizer orderBys.
+ *
+ * @return query customizer (builder)
+ */
 {{ queryCustomizerRetTypeName }} clearOrder();
 
 /**
@@ -82,4 +103,9 @@ public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.b
  */
 {{ queryCustomizerRetTypeName }} maskedBy({{ maskClassFqName queryCustomizer }} mask);
 
+/**
+ * Clear the Query Customizer clearMask.
+ *
+ * @return query customizer (builder)
+ */
 {{ queryCustomizerRetTypeName }} clearMask();

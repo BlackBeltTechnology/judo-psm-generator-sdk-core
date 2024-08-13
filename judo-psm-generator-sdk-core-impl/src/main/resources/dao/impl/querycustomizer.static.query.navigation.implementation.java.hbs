@@ -33,7 +33,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
     }
     {{/ if }}
     {{# if isDebugPrint }}// include: dao/impl/fragment.querycustomizer.builder.implementation.java.hbs{{/ if }}
-    {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.staticQueryNavigationQueryCustomizerFqName queryCustomizerImplName=self.staticQueryNavigationQueryCustomizerImplName queryCustomizer=self.staticNavigationTargetTransferObjectType }}
+    {{> dao/impl/fragment.querycustomizer.builder.implementation.java.hbs queryCustomizerRetTypeName=self.staticQueryNavigationQueryCustomizerFqName queryCustomizerImplTypeName=self.staticQueryNavigationQueryCustomizerImplName queryCustomizer=self.staticNavigationTargetTransferObjectType }}
 
     /**
      * {@inheritDoc}

@@ -8,7 +8,9 @@ public {{ queryCustomizerRetTypeName }} appendBy(hu.blackbelt.judo.dao.api.DAO.Q
     if (queryCustomizer.getOrderByList() != null) {
         orderByList.addAll(queryCustomizer.getOrderByList());
     }
-    mask = queryCustomizer.getMask();
+    if (queryCustomizer.getMask() != null) {
+        mask = java.util.Map.copyOf(queryCustomizer.getMask());
+    }
     return this;
     }
 
@@ -16,7 +18,7 @@ public {{ queryCustomizerRetTypeName }} appendBy(hu.blackbelt.judo.dao.api.DAO.Q
  * {@inheritDoc}
  */
 public {{ queryCustomizerRetTypeName }} copy() {
-    {{ queryCustomizerImplName }} newQueryCustomizer = new {{ queryCustomizerImplName }}(this.asmUtils, this.dao, this.payloadValidator);
+    {{ queryCustomizerImplTypeName }} newQueryCustomizer = new {{ queryCustomizerImplTypeName }}(this.asmUtils, this.dao, this.payloadValidator);
     newQueryCustomizer.filters.addAll(filters);
     newQueryCustomizer.orderByList.addAll(orderByList);
     newQueryCustomizer.mask = this.mask != null ? java.util.Map.copyOf(mask) : null;
