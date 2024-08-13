@@ -3,16 +3,16 @@
  */
 public {{ queryCustomizerRetTypeName }} appendBy(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<java.util.UUID> queryCustomizer) {
     if (queryCustomizer.getFilter() != null) {
-        filters.addAll(java.util.Arrays.stream(queryCustomizer.getFilter().split("\\s+(and|or)\\s+")).toList());
+        filters.add("(" + queryCustomizer.getFilter() + ")");
     }
     if (queryCustomizer.getOrderByList() != null) {
         orderByList.addAll(queryCustomizer.getOrderByList());
     }
     if (queryCustomizer.getMask() != null) {
-        mask = java.util.Map.copyOf(queryCustomizer.getMask());
+        mask = hu.blackbelt.judo.dao.api.Payload.asPayload(queryCustomizer.getMask());
     }
     return this;
-    }
+}
 
 /**
  * {@inheritDoc}
@@ -21,7 +21,7 @@ public {{ queryCustomizerRetTypeName }} copy() {
     {{ queryCustomizerImplTypeName }} newQueryCustomizer = new {{ queryCustomizerImplTypeName }}(this.asmUtils, this.dao, this.payloadValidator);
     newQueryCustomizer.filters.addAll(filters);
     newQueryCustomizer.orderByList.addAll(orderByList);
-    newQueryCustomizer.mask = this.mask != null ? java.util.Map.copyOf(mask) : null;
+    newQueryCustomizer.mask = this.mask != null ? hu.blackbelt.judo.dao.api.Payload.asPayload((mask)) : null;
     return newQueryCustomizer;
 }
 
