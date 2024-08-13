@@ -1,4 +1,31 @@
-{{# each queryCustomizer.attributes as | attribute | }}
+/**
+ * {@inheritDoc}
+ */
+public {{ queryCustomizerRetTypeName }} appendBy(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<java.util.UUID> queryCustomizer) {
+    if (queryCustomizer.getFilter() != null) {
+        filters.addAll(java.util.Arrays.stream(queryCustomizer.getFilter().split("\\s+(and|or)\\s+")).toList());
+    }
+    if (queryCustomizer.getOrderByList() != null) {
+        orderByList.addAll(queryCustomizer.getOrderByList());
+    }
+    if (queryCustomizer.getMask() != null) {
+        mask = java.util.Map.copyOf(queryCustomizer.getMask());
+    }
+    return this;
+    }
+
+/**
+ * {@inheritDoc}
+ */
+public {{ queryCustomizerRetTypeName }} copy() {
+    {{ queryCustomizerImplTypeName }} newQueryCustomizer = new {{ queryCustomizerImplTypeName }}(this.asmUtils, this.dao, this.payloadValidator);
+    newQueryCustomizer.filters.addAll(filters);
+    newQueryCustomizer.orderByList.addAll(orderByList);
+    newQueryCustomizer.mask = this.mask != null ? java.util.Map.copyOf(mask) : null;
+    return newQueryCustomizer;
+}
+
+    {{# each queryCustomizer.attributes as | attribute | }}
     {{# if attribute.hasFilterType }}
 
 /**
@@ -32,6 +59,14 @@ public {{ queryCustomizerRetTypeName }} filterByName(java.lang.String name, hu.b
 public {{ queryCustomizerRetTypeName }} filterBy(java.lang.String customFilter) {
     java.util.Objects.requireNonNull(customFilter, "Custom filter must not be null");
     filters.add(customFilter);
+    return this;
+}
+
+/**
+ * {@inheritDoc}
+ */
+public {{ queryCustomizerRetTypeName }} clearFilter() {
+    filters.clear();
     return this;
 }
 
@@ -80,6 +115,15 @@ public {{ queryCustomizerRetTypeName }} orderByDescending({{ attributeClassFqNam
 }
 
 {{/ if }}
+
+/**
+ * {@inheritDoc}
+ */
+public {{ queryCustomizerRetTypeName }} clearOrder() {
+    orderByList.clear();
+    return this;
+}
+
 /**
  * {@inheritDoc}
  */
@@ -88,4 +132,10 @@ public {{ queryCustomizerRetTypeName }} maskedBy({{ maskClassFqName queryCustomi
     return this;
 }
 
-
+/**
+ * {@inheritDoc}
+ */
+public {{ queryCustomizerRetTypeName }} clearMask() {
+    this.mask = null;
+    return this;
+}
