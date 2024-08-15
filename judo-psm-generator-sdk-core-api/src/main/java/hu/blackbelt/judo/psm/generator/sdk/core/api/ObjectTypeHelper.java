@@ -55,10 +55,6 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
         return transferObjectType.getActorType() != null;
     }
 
-    public static boolean isOptional(TransferObjectType transferObjectType) {
-        return transferObjectType.isOptional();
-    }
-
     public static boolean isQueryCustomizer(TransferObjectType transferObjectType) {
         return transferObjectType.isQueryCustomizer();
     }
@@ -89,8 +85,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isDao(TransferObjectType transferObjectType) {
-        return !isOptional(transferObjectType)
-                && !(transferObjectType instanceof AbstractActorType)
+        return !(transferObjectType instanceof AbstractActorType)
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
@@ -149,9 +144,8 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isInitializer(TransferObjectType transferObjectType) {
-        return !isOptional(transferObjectType)
+        return !(transferObjectType instanceof AbstractActorType)
                 //&& !isActorType(transferObjectType)
-                && !(transferObjectType instanceof AbstractActorType)
                 && (!(transferObjectType instanceof UnmappedTransferObjectType)
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
