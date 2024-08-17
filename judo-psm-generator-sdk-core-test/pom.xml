@@ -591,6 +591,7 @@
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/TestTransferObjectConstructor</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/ActionGroupTest</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/CRUDActionsTest</source>
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/OperationParametersTest</source>
 <!--                                <source>${basedir}/target/generated-sources/psm/sdk-core/DebateTest</source> Invalid file/directory names for Windows in JAR JNG-5891-->
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/RelationTest</source>
                             </sources>
