@@ -580,7 +580,6 @@
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/NavigationTest</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/northwind</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/Operators</source>
-                                <source>${basedir}/target/generated-sources/psm/sdk-core/Primitives</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/QueryModel</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/SalesModel</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/SalesModel2</source>
@@ -589,10 +588,11 @@
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/TaskModel</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/TernaryTest</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/Northwind-Esm</source>
-                                <source>${basedir}/target/generated-sources/psm/sdk-core/BinaryTypeTest</source>
-                                <source>${basedir}/target/generated-sources/psm/sdk-core/ParameterizedQueryTest</source>
-                                <source>${basedir}/target/generated-sources/psm/sdk-core/FormsTest</source>
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/TestTransferObjectConstructor</source>
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/ActionGroupTest</source>
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/CRUDActionsTest</source>
+<!--                                <source>${basedir}/target/generated-sources/psm/sdk-core/DebateTest</source> Invalid file/directory names for Windows in JAR JNG-5891-->
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/RelationTest</source>
                             </sources>
                         </configuration>
                     </execution>
