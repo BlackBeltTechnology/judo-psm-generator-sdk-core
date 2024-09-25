@@ -16,6 +16,7 @@ java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getECl
     .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
     .instanceIds(id != null ? java.util.Collections.singleton(id) : null)
     .parameters(parameter.toMap())
+    .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(1).build())
     .build()).stream().findAny();
     return result.map(r -> ({{{ attributeTargetBareTypeDefinition attribute }}}) r.get("{{ attribute.name }}")){{# unless isOptionalAttribute attribute }}.orElse(null){{/ unless}};
 }
