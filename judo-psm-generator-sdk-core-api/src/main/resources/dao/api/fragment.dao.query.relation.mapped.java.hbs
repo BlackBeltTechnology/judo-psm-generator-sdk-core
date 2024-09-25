@@ -1,4 +1,11 @@
 {{# if relation.hasParam }}
+/**
+ * Query derived referenced instances: {{ relation.name }}.
+ *
+ * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
+ * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
+ */
+{{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter);
 
 /**
  * Query derived referenced instances: {{ relation.name }}.
@@ -37,9 +44,23 @@
  */
 {{ else }}
 /**
+ * Query {@link {{ className self }} } instances by the reference '{{ releation.name }}'.
+ *
+ * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
+ */
+{{/ if }}
+{{ relationQueryCustomizerName relation }} query{{ relation.name.safeName.firstToUpperCase }}();
+
+{{# if relation.hasParam }}
+/**
+ * Query derived referenced instances: {{ relation.name }}.
+ *
+ * @return {@link {{ relationQueryCustomizerFqName relation }} } query filter builder instance.
+ */
+{{ else }}
+/**
  * Query {@link {{ className self }} } instances by filter defined programmatically linked to a(n) {@link {{ queryCustomizerFqName relation.target }} } instance by the reference '{{ releation.name }}'.
  *
- * @param id a {@link java.util.UUID } of the {@link {{ className self}} } instance where the return is a collection of {@link  {{ namedElementApiFqName relation.target }} } over '{{ relation.name }}' relation
  * @return {@link {{ queryCustomizerFqName relation.target }} } query filter builder instance.
  */
 {{/ if }}
