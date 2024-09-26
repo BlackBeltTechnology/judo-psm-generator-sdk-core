@@ -1,9 +1,17 @@
 {{# if relation.hasParam }}
 
+/**
+ * {@inheritDoc}
+ */
+@Override
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, (java.util.UUID) null, parameter);
+}
 
 /**
  * {@inheritDoc}
  */
+@Override
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter);
 }
@@ -11,6 +19,7 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeNa
 /**
  * {@inheritDoc}
  */
+@Override
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id, {{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter);
 }
@@ -18,51 +27,40 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeNa
 /**
  * {@inheritDoc}
  */
+@Override
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), parameter);
 }
 
+{{/ if}}
 /**
  * {@inheritDoc}
  */
+@Override
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}() {
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, (java.util.UUID) null{{# if relation.hasParam }}, null{{/ if}});
+}
+
+/**
+ * {@inheritDoc}
+ */
+@Override
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null);
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id{{# if relation.hasParam }}, null{{/ if}});
 }
 
 /**
  * {@inheritDoc}
  */
+@Override
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, null);
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id{{# if relation.hasParam }}, null{{/ if}});
 }
 
 /**
  * {@inheritDoc}
  */
+@Override
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(), null);
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier(){{# if relation.hasParam }}, null{{/ if}});
 }
-
-{{ else }}
-
-/**
- * {@inheritDoc}
- */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id);
-}
-
-/**
- * {@inheritDoc}
- */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id);
-}
-
-/**
- * {@inheritDoc}
- */
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, object.identifier());
-}
-{{/ if }}
