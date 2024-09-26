@@ -3,22 +3,22 @@
  * {@inheritDoc}
  */
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter) {
-    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) null, parameter);
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter) {
+    java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+        .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
+        .instanceIds(id != null ? java.util.Collections.singleton(id) : null)
+        .parameters(parameter.toMap())
+        .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(1).build())
+        .build()).stream().findAny();
+    return result.map(r -> ({{{ attributeTargetBareTypeDefinition attribute }}}) r.get("{{ attribute.name }}")){{# unless isOptionalAttribute attribute }}.orElse(null){{/ unless}};
 }
 
 /**
  * {@inheritDoc}
  */
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter) {
-java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
-    .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
-    .instanceIds(id != null ? java.util.Collections.singleton(id) : null)
-    .parameters(parameter.toMap())
-    .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(1).build())
-    .build()).stream().findAny();
-    return result.map(r -> ({{{ attributeTargetBareTypeDefinition attribute }}}) r.get("{{ attribute.name }}")){{# unless isOptionalAttribute attribute }}.orElse(null){{/ unless}};
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter) {
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) null, parameter);
 }
 
 /**
@@ -42,16 +42,21 @@ public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.sa
  * {@inheritDoc}
  */
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}() {
-    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) null{{# if attribute.hasParam }}, null{{/ if}});
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id) {
+    java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder()
+        .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
+        .instanceIds(id != null ? java.util.Collections.singleton(id) : null)
+        .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(1).build())
+        .build()).stream().findAny();
+    return result.map(r -> ({{{ attributeTargetBareTypeDefinition attribute }}}) r.get("{{ attribute.name }}")){{# unless isOptionalAttribute attribute }}.orElse(null){{/ unless}};
 }
 
 /**
  * {@inheritDoc}
  */
 @Override
-public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id) {
-    return query{{ attribute.name.safeName.firstToUpperCase }}(id{{# if attribute.hasParam }}, null{{/ if}});
+public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}() {
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) null);
 }
 
 /**
@@ -59,7 +64,7 @@ public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.sa
  */
 @Override
 public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierClassFqName self }} id) {
-    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier(){{# if attribute.hasParam }}, null{{/ if}});
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) id.getIdentifier());
 }
 
 /**
@@ -67,5 +72,5 @@ public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.sa
  */
 @Override
 public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object) {
-    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier(){{# if attribute.hasParam }}, null{{/ if}});
+    return query{{ attribute.name.safeName.firstToUpperCase }}((java.util.UUID) object.identifier().getIdentifier());
 }

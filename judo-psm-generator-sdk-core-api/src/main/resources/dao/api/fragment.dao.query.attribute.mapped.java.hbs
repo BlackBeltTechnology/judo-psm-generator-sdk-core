@@ -1,20 +1,20 @@
 {{# if attribute.hasParam }}
 /**
- * Query {{ attribute.name }} with given parameter. Works only if query expression is static.
- *
- * @param parameter query parameters
- * @return value
- */
- {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter);
-
-/**
  * Query {{ attribute.name }} with given instance identifier and parameter
  *
  * @param identifier identifier of instance.
  * @param parameter query parameters
  * @return value
  */
- {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter);
+
+/**
+ * Query {{ attribute.name }} with given parameter. Works only if query expression is static.
+ *
+ * @param parameter query parameters
+ * @return value
+ */
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ attributeParameterTypeFqName attribute }} parameter);
 
 /**
  * Query {{ attribute.name }} with given instance identifier and parameter
@@ -36,19 +36,19 @@
 {{/ if }}
 
 /**
- * Query {{ attribute.name }}. Works only if query expression is static.
- *
- * @return value
- */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}();
-
-/**
  * Query {{ attribute.name }} with given instance identifier
  *
  * @param id id of instance.
  * @return value
  */
 {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id);
+
+/**
+ * Query {{ attribute.name }}. Works only if query expression is static.
+ *
+ * @return value
+ */
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}();
 
 /**
  * Query {{ attribute.name }} with given instance identifier
