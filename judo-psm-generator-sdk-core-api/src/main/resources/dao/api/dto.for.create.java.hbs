@@ -9,8 +9,8 @@ package {{ namedElementApiPackageName self }};
 {{/ if  }}
 public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder {
 
-    private static final java.util.List<java.lang.String> BASE_KEYS = java.util.List.of( "__updatedById", "__updatedBy", "__updateTimestamp", "__createTimestamp", "__createdBy", "__createdById" );
-    {{# if self.isMapped }}
+    private static final java.util.List<java.lang.String> BASE_KEYS = java.util.List.of( "__updatedById", "__updatedBy", "__updateTimestamp", "__createTimestamp", "__createdBy", "__createdById", "__selected" );
+        {{# if self.isMapped }}
     private static final java.util.List<java.lang.String> IDENTIFIER_KEYS = java.util.List.of( "__identifier", "__entityType", "__version");
     {{/ if }}
 
