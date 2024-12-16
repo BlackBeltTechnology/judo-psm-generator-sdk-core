@@ -110,12 +110,10 @@ public class ModelHelper extends StaticMethodValueResolver {
     }
 
     public static boolean hasJclImplementation(TransferOperation operation) {
-        if (operation == null) {
-            return false;
-        }
-
-        return operation.getImplementation().getBody() != null &&
-                operation.getImplementation().getBody().trim().length() > 0;
+        return operation != null
+                && operation.getImplementation() != null
+                && operation.getImplementation().getBody() != null
+                && !operation.getImplementation().getBody().isBlank();
     }
 
     public static List<TransferObjectType> allInitializerTransferObjectType(Model model) {
