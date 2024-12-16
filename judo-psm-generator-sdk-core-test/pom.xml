@@ -539,6 +539,22 @@
                         </configuration>
                     </execution>
 
+                    <execution>
+                        <id>execute-psm-test-model-from-artifact-Abstract_Operation_Model</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <psm>
+                                ${basedir}/src/test/resources/model/Abstract_Operation_Model-psm.model
+                            </psm>
+                            <destination>${basedir}/target/generated-sources/psm/sdk-core/Abstract_Operation_Model</destination>
+                        </configuration>
+                    </execution>
+
+
+
                 </executions>
             </plugin>
 
@@ -599,6 +615,7 @@
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/OperationParametersTest</source>
 <!--                                <source>${basedir}/target/generated-sources/psm/sdk-core/DebateTest</source> Invalid file/directory names for Windows in JAR JNG-5891-->
                                 <source>${basedir}/target/generated-sources/psm/sdk-core/RelationTest</source>
+                                <source>${basedir}/target/generated-sources/psm/sdk-core/Abstract_Operation_Model</source>
                             </sources>
                         </configuration>
                     </execution>
