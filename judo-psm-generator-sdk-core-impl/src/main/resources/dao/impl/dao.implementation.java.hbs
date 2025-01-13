@@ -19,6 +19,20 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
     public {{ namedElementApiFqName self }} create({{ forCreateFqName self }} data, {{ maskClassFqName self }} mask) {
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(data.toMap());
+        hu.blackbelt.judo.dao.api.PayloadTraverser.builder()
+                .processor((_payload, context) -> {
+                   if (!_payload.containsKey("__identifier")) {
+                       hu.blackbelt.judo.dao.api.Payload defaultValues = dao.getDefaultsOf(eClass);
+                       for (java.util.Map.Entry<String, Object> e : defaultValues.entrySet()) {
+                           if (!_payload.containsKey(e.getKey())) {
+                               _payload.put(e.getKey(), e.getValue());
+                           }
+                       }
+                   }
+                })
+                .predicate(reference -> asmUtils.getMappedReference(reference).map(e -> !e.isDerived()).orElse(false))
+                .build()
+                .traverse(payload, eClass);
         {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
         validationContext.put("location", "");
@@ -43,6 +57,22 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         java.util.List<hu.blackbelt.judo.dao.api.Payload> payloads = new  java.util.ArrayList<>();
         data.forEach(d -> payloads.add(hu.blackbelt.judo.dao.api.Payload.asPayload(d.toMap())));
+        for (hu.blackbelt.judo.dao.api.Payload payload : payloads) {
+            hu.blackbelt.judo.dao.api.PayloadTraverser.builder()
+                   .processor((_payload, context) -> {
+                       if (!_payload.containsKey("__identifier")) {
+                           hu.blackbelt.judo.dao.api.Payload defaultValues = dao.getDefaultsOf(eClass);
+                           for (java.util.Map.Entry<String, Object> e : defaultValues.entrySet()) {
+                               if (!_payload.containsKey(e.getKey())) {
+                                   _payload.put(e.getKey(), e.getValue());
+                               }
+                           }
+                       }
+                   })
+                   .predicate(reference -> asmUtils.getMappedReference(reference).map(e -> !e.isDerived()).orElse(false))
+                   .build()
+                   .traverse(payload, eClass);
+        }
         {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
         validationContext.put("location", "");
