@@ -162,7 +162,7 @@ public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(relatedObject.toMap());
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
-    hu.blackbelt.judo.runtime.core.PayloadTraverser.builder()
+    hu.blackbelt.judo.dao.api.PayloadTraverser.builder()
            .processor((_payload, context) -> {
                if (!_payload.containsKey("__identifier")) {
                    hu.blackbelt.judo.dao.api.Payload defaultValues = dao.getDefaultsOf(eClass);
