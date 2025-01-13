@@ -21,6 +21,21 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safe
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
 
+        hu.blackbelt.judo.runtime.core.PayloadTraverser.builder()
+               .processor((_payload, context) -> {
+                   if (!_payload.containsKey("__identifier")) {
+                       hu.blackbelt.judo.dao.api.Payload defaultValues = dao.getDefaultsOf(eClass);
+                       for (java.util.Map.Entry<String, Object> e : defaultValues.entrySet()) {
+                           if (!_payload.containsKey(e.getKey())) {
+                               _payload.put(e.getKey(), e.getValue());
+                           }
+                       }
+                   }
+               })
+               .predicate(reference -> asmUtils.getMappedReference(reference).map(e -> !e.isDerived()).orElse(false))
+               .build()
+               .traverse(payload, eClass);
+
     {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
         validationContext.put("location", "{{ self.name }}" + "[" + idx + "]");
