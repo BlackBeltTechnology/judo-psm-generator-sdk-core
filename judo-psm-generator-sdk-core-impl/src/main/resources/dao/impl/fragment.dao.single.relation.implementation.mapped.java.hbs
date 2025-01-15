@@ -161,7 +161,7 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeN
 public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject, {{ maskClassFqName relation.target }} mask) {
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
-    hu.blackbelt.judo.dao.api.Payload payload = dao.populateDefaultsOf(eClass, hu.blackbelt.judo.dao.api.Payload.asPayload(relatedObject.toMap()));
+    hu.blackbelt.judo.dao.api.Payload payload = dao.applyDefaultsOf(eClass, hu.blackbelt.judo.dao.api.Payload.asPayload(relatedObject.toMap()));
     {{# if self.isGeneratePayloadValidator }}
     final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
     validationContext.put("location", "{{ self.name }}");
