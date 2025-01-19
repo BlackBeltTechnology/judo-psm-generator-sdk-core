@@ -17,9 +17,11 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safe
     {{/ if}}
 
     for ({{{ relation.relationTargetForCreateBareTypeDefinition }}} element : relatedObjects) {
-        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(element.toMap());
         org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
+
+        hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(element.toMap());
+        dao.applyDefaultsOf(eClass, payload);
 
     {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
