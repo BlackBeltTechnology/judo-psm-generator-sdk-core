@@ -86,6 +86,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
 
     public static boolean isDao(TransferObjectType transferObjectType) {
         return !(transferObjectType instanceof AbstractActorType)
+                && !hasAnnotation(transferObjectType.getAnnotations(), "ParameterObject")
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType);
@@ -146,7 +147,7 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     public static boolean isInitializer(TransferObjectType transferObjectType) {
         return !(transferObjectType instanceof AbstractActorType)
                 //&& !isActorType(transferObjectType)
-                && (!(transferObjectType instanceof UnmappedTransferObjectType)
+                && (!hasAnnotation(transferObjectType.getAnnotations(), "ParameterObject")
                 && !transferObjectType.isQueryCustomizer()
                 && !isMetadataType(transferObjectType)
                 && !isGetRangeInputType(transferObjectType));
