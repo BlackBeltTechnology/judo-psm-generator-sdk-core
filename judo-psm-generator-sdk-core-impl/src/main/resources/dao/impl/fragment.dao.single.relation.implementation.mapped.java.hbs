@@ -159,15 +159,19 @@ public {{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeN
  * {@inheritDoc}
  */
 public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{{ relationTargetForCreateBareTypeDefinition relation }}} relatedObject, {{ maskClassFqName relation.target }} mask) {
-    hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(relatedObject.toMap());
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
+
+    hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(relatedObject.toMap());
+    dao.applyDefaultsOf(eClass, payload);
+
     {{# if self.isGeneratePayloadValidator }}
     final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
     validationContext.put("location", "{{ self.name }}");
     validationContext.put("validateForCreateOrUpdate", true);
     payloadValidator.validatePayload(eReference.getEReferenceType(), payload, validationContext, true);
     {{/ if }}
+
     hu.blackbelt.judo.dao.api.Payload resultPayload = dao.createNavigationInstanceAt((java.util.UUID) object.identifier().getIdentifier(), eReference, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<java.util.UUID>builder().mask(mask).build());
     return {{{ relationTargetBareTypeDefinition relation }}}.from(resultPayload);
 }
