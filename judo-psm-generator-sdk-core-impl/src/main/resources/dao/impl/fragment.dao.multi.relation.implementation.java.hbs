@@ -18,9 +18,8 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safe
 
     org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
     org.eclipse.emf.ecore.EClass targetEClass = getEClass("{{ namedElementAsmName relation.target }}");
+    org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
     for ({{{ relation.relationTargetForCreateBareTypeDefinition }}} element : relatedObjects) {
-        org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
-
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(element.toMap());
         dao.applyDefaultsOf(targetEClass, payload);
 
