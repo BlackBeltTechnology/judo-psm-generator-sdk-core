@@ -163,7 +163,7 @@ public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.
     org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
 
     hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(relatedObject.toMap());
-    dao.applyDefaultsOf(eClass, payload);
+    dao.applyDefaultsOf(getEClass("{{ namedElementAsmName relation.target }}"), payload);
 
     {{# if self.isGeneratePayloadValidator }}
     final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
