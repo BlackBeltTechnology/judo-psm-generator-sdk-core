@@ -16,12 +16,13 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safe
     int idx = 0;
     {{/ if}}
 
+    org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
+    org.eclipse.emf.ecore.EClass targetEClass = getEClass("{{ namedElementAsmName relation.target }}");
     for ({{{ relation.relationTargetForCreateBareTypeDefinition }}} element : relatedObjects) {
-        org.eclipse.emf.ecore.EClass eClass = getEClass(FQ_NAME);
         org.eclipse.emf.ecore.EReference eReference = hu.blackbelt.judo.sdk.SdkUtil.getReference(eClass, "{{ relation.name }}");
 
         hu.blackbelt.judo.dao.api.Payload payload = hu.blackbelt.judo.dao.api.Payload.asPayload(element.toMap());
-        dao.applyDefaultsOf(getEClass("{{ namedElementAsmName relation.target }}"), payload);
+        dao.applyDefaultsOf(targetEClass, payload);
 
     {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
