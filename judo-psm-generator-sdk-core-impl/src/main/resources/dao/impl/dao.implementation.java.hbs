@@ -130,7 +130,9 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
             return;
         }
 
-        if (genericClass.equals({{ identifierType }}.class)) {
+        if (java.io.Serializable.class.isAssignableFrom(genericClass) &&
+        !genericClass.equals({{ identifierClassFqName self }}.class) &&
+        !genericClass.equals({{ namedElementApiFqName self }}.class)) {
             dao.deleteAll(getEClass(FQ_NAME), (java.lang.Iterable<{{ identifierType }}>) data);
         } else {
             java.util.List<{{ identifierType }}> ids = new java.util.ArrayList<>();
