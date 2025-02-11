@@ -16,7 +16,7 @@ public class {{ staticQueryNavigationOsgiName self }} {
 
     private volatile {{ staticQueryNavigationImplFqName self }} impl;
     private volatile hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator = null;
-    private volatile hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao = null;
+    private volatile hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao = null;
     private volatile hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel = null;
 
     private org.osgi.framework.ServiceRegistration serviceRegistration = null;
@@ -51,14 +51,14 @@ public class {{ staticQueryNavigationOsgiName self }} {
         target = "(&(judo.model.name={{ model.name }})(type=composite))",
         bind = "setDao"
     )
-    public void setDao(hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao) {
+    public void setDao(hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao) {
         this.dao = dao;
         if (impl != null) {
             impl.setDao(dao);
         }
     }
 
-    public void unsetDao(hu.blackbelt.judo.dao.api.DAO<java.util.UUID> dao) {
+    public void unsetDao(hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao) {
         this.dao = null;
         if (impl != null) {
             impl.setDao(null);
