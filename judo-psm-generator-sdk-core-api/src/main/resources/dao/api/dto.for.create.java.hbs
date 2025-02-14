@@ -122,7 +122,7 @@ public class {{ forCreateName self }} implements hu.blackbelt.judo.sdk.MapHolder
         }
         {{# if self.isMapped }}
         if (!identifierMap.isEmpty()) {
-            dto.internal.put("__identifier", new {{ identifierClassName self }}((java.util.UUID) identifierMap.get("__identifier"), (java.lang.String) identifierMap.get("__entityType"), (Integer) identifierMap.get("__version")));
+            dto.internal.put("__identifier", new {{ identifierClassName self }}(({{ identifierType }}) identifierMap.get("__identifier"), (java.lang.String) identifierMap.get("__entityType"), (Integer) identifierMap.get("__version")));
         }
         {{/ if }}
         return dto;

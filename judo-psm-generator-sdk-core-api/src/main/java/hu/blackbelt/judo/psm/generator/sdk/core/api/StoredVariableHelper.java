@@ -56,4 +56,8 @@ public class StoredVariableHelper extends StaticMethodValueResolver {
         return Boolean.parseBoolean((String) ThreadLocalContextHolder.getVariable("debugPrint"));
     }
 
+    public static synchronized String identifierType() {
+        return (String) ThreadLocalContextHolder.getVariable("identifierType");
+    }
+
 }

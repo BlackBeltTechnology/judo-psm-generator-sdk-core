@@ -3,12 +3,12 @@
 /**
  * Query derived referenced instance: {{ relation.name }}.
  *
- * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param id a {@link {{ identifierType }} } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
  * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
  * @param mask Mask of {{ className relation.target }} - which field(s) / relation(s) to be fetched
  * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
  */
-{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask);
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierType }} id, {{ relationParameterTypeFqName relation }} parameter, {{ maskClassFqName relation.target }} mask);
 
 /**
  * Query derived referenced instance: {{ relation.name }}.
@@ -33,11 +33,11 @@
 /**
  * Query derived referenced instance: {{ relation.name }}.
  *
- * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param id a {@link {{ identifierType }} } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
  * @param parameter {@link {{ relationParameterTypeFqName relation }} } query parameters
  * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
  */
-{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter);
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierType }} id, {{ relationParameterTypeFqName relation }} parameter);
 
 /**
  * Query derived referenced instance: {{ relation.name }}.
@@ -66,11 +66,11 @@
  * Query {@link {{ className self }} } instance linked to a(n) {@link {{ className relation.target }} } instance by the reference '{{ releation.name }}'.
 {{/ if }}
  *
- * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param id a {@link {{ identifierType }} } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
  * @param mask Mask of {{ className relation.target }} - which field(s) / relation(s) to be fetched
  * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
  */
-{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ maskClassFqName relation.target }} mask);
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierType }} id, {{ maskClassFqName relation.target }} mask);
 
 /**
 {{# if relation.hasParam }}
@@ -105,10 +105,10 @@
  * Query {@link {{ className self }} } instance linked to a(n) {@link {{ className relation.target }} } instance by the reference '{{ releation.name }}'.
 {{/ if }}
  *
- * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
+ * @param id a {@link {{ identifierType }} } of a(n) {@link {{ className self }} } to query {@link {{ className relation.target }} } over {{ relation.name }} relation
  * @return {@link {{{ relationTargetTypeDefinition relation }}} } instance.
  */
-{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id);
+{{{ relationTargetTypeDefinition relation }}} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierType }} id);
 
 /**
 {{# if relation.hasParam }}

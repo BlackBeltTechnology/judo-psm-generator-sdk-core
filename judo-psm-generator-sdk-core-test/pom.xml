@@ -154,6 +154,7 @@
                             <internalWrapperPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.internal</internalWrapperPrefix>
                             <osgiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.osgi</osgiPrefix>
                             <emptyCustomOperationOsgiPrefix>hu.blackbelt.judo.psm.generator.sdk.core.test.custom</emptyCustomOperationOsgiPrefix>
+                            <identifierType>java.io.Serializable</identifierType>
 
                             <generateOptionalTypes>true</generateOptionalTypes>
                             <generatePayloadValidator>true</generatePayloadValidator>
