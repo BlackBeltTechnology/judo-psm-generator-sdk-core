@@ -6,7 +6,7 @@
  * @param parameter query parameters
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ attributeParameterTypeFqName attribute }} parameter);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierType }} id, {{ attributeParameterTypeFqName attribute }} parameter);
 
 /**
  * Query {{ attribute.name }} with given parameter. Works only if query expression is static.
@@ -41,7 +41,7 @@
  * @param id id of instance.
  * @return value
  */
-{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}(java.util.UUID id);
+{{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierType }} id);
 
 /**
  * Query {{ attribute.name }}. Works only if query expression is static.

@@ -5,14 +5,14 @@
  */
 @Override
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ relationParameterTypeFqName relation }} parameter) {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, (java.util.UUID) null, parameter);
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, ({{ identifierType }}) null, parameter);
 }
 
 /**
  * {@inheritDoc}
  */
 @Override
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id, {{ relationParameterTypeFqName relation }} parameter) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierType }} id, {{ relationParameterTypeFqName relation }} parameter) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id, parameter);
 }
 
@@ -38,14 +38,14 @@ public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeNa
  */
 @Override
 public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}() {
-    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, (java.util.UUID) null{{# if relation.hasParam }}, null{{/ if}});
+    return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, ({{ identifierType }}) null{{# if relation.hasParam }}, null{{/ if}});
 }
 
 /**
  * {@inheritDoc}
  */
 @Override
-public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}(java.util.UUID id) {
+public {{ relationQueryCustomizerFqName relation }} query{{ relation.name.safeName.firstToUpperCase }}({{ identifierType }} id) {
     return new {{ relationQueryCustomizerImplName relation }}(asmUtils, dao, payloadValidator, id{{# if relation.hasParam }}, null{{/ if}});
 }
 

@@ -4,7 +4,7 @@
  * @param Query Customizer interface
  * @return query customizer (builder)
  */
-{{ queryCustomizerRetTypeName }} append(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<java.util.UUID> queryCustomizer);
+{{ queryCustomizerRetTypeName }} append(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<{{ identifierType }}> queryCustomizer);
 
 /**
  * Copy the Query Customizer instance.

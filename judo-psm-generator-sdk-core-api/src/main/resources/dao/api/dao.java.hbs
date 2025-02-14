@@ -76,7 +76,7 @@ public interface {{ daoName self }} {
     /**
      * Deletes {@link {{ className self }} } instances.
      *
-     * @param data An {@link java.lang.Iterable } of {@link {{ className self }} } or {@link {{ identifierClassName self }} } or {@link {{ java.util.UUID }} } to delete. To be able to perform the identifier(s) or instance(s) have to be presented.
+     * @param data An {@link java.lang.Iterable } of {@link {{ className self }} } or {@link {{ identifierClassName self }} } or {@link {{ identifierType }} } to delete. To be able to perform the identifier(s) or instance(s) have to be presented.
      */
     void deleteAll(java.lang.Iterable<?> data);
 
@@ -96,7 +96,7 @@ public interface {{ daoName self }} {
      * @param id2 Second identifier of {@link {{ className self }} } instance to delete. To be able to perform the identifier have to be presented.
      * @param ids  The other identifier(s) of {@link {{ className self }} } instance(s) to delete. To be able to perform the identifier(s) have to be presented.
      */
-    void deleteAll(java.util.UUID id1, java.util.UUID id2, java.util.UUID... ids);
+    void deleteAll({{ identifierType }} id1, {{ identifierType }} id2, {{ identifierType }}... ids);
 
     /**
      * Deletes {@link {{ className self }} } instances.
@@ -110,9 +110,9 @@ public interface {{ daoName self }} {
     /*
      * Deletes a(n) {@link {{ className self }} } instance.
      *
-     * @param identifier a {@link java.util.UUID } of a(n) {@link {{ className self }} } instance to delete.
+     * @param identifier a {@link {{ identifierType }} } of a(n) {@link {{ className self }} } instance to delete.
      */
-    void delete(java.util.UUID identifier);
+    void delete({{ identifierType }} identifier);
 
     /**
      * Get all {@link {{ className self }} } instances.
@@ -148,44 +148,44 @@ public interface {{ daoName self }} {
     /**
      * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
      *
-     * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } instance
+     * @param id a {@link {{ identifierType }} } of a(n) {@link {{ className self }} } instance
      * @return optional value of {@link {{ className self }} }
      */
-    java.util.Optional<{{ className self }}> getById(java.util.UUID id);
+    java.util.Optional<{{ className self }}> getById({{ identifierType }} id);
 
     /**
      * Get an instance of a(n) {@link {{ className self }} } by the given identifier.
      *
-     * @param id a {@link java.util.UUID } of a(n) {@link {{ className self }} } instance
+     * @param id a {@link {{ identifierType }} } of a(n) {@link {{ className self }} } instance
      * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
      * @return optional value of {@link {{ className self }} }
      */
-    java.util.Optional<{{ className self }}> getById(java.util.UUID id, {{ maskClassName self }} mask);
+    java.util.Optional<{{ className self }}> getById({{ identifierType }} id, {{ maskClassName self }} mask);
 
     /**
      * Checks if a(n) {@link {{ className self }} } instance with the specified unique identifier exists.
      *
-     * @param id A {@link java.util.UUID }
+     * @param id A {@link {{ identifierType }} }
      * @return {@code true} if an instance with the given identifier exists, {@code false} otherwise.
      */
-    boolean existsById(java.util.UUID id);
+    boolean existsById({{ identifierType }} id);
 
     /**
      * Get a collection of instances of {@link {{ className self }} } by the given identifiers.
      *
-     * @param ids A collection of UUIDs that implements the Iterable interface
+     * @param ids A collection of {{ identifierType }}s that implements the Iterable interface
      * @return A list of {@link {{ className self }} } instances
      */
-    java.util.List<{{ className self }}> findAllById(java.lang.Iterable<java.util.UUID> ids);
+    java.util.List<{{ className self }}> findAllById(java.lang.Iterable<{{ identifierType }}> ids);
 
     /**
      * Get a collection of instances of {@link {{ className self }} } by the given identifiers.
      *
-     * @param ids A collection of UUIDs that implements the Iterable interface
+     * @param ids A collection of {{ identifierType }}s that implements the Iterable interface
      * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
      * @return A list of {@link {{ className self }} } instances
      */
-    java.util.List<{{ className self }}> findAllById(java.lang.Iterable<java.util.UUID> ids, {{ maskClassName self }} mask);
+    java.util.List<{{ className self }}> findAllById(java.lang.Iterable<{{ identifierType }}> ids, {{ maskClassName self }} mask);
 
     /**
      * Updates a(n) {@link {{ className self }} } instance.
