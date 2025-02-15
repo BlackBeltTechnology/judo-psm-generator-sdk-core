@@ -191,7 +191,7 @@ java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ r
  * @param mask   Mask of {{ className self }} - which field(s) / relation(s) to be fetched
  * @return a list of {@link {{{ relationTargetBareTypeDefinition relation }}} } instances
  */
-java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ maskClassFqName relation.target }} mask);
+java.util.List<{{{ relationTargetBareTypeDefinition relation }}}> getRangeOf{{ relation.name.safeName.firstToUpperCase }}({{ namedElementApiFqName self }} object, {{ maskClassFqName relation.target }} mask, boolean markSelectedRangeItems);
 
 /**
  * Returns the number of the range of the '{{ relation.name }}' relation of a(n) {@link {{ className self }} } instance
