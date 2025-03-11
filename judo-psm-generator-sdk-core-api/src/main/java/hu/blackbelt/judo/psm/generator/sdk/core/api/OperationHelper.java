@@ -125,6 +125,7 @@ public class OperationHelper {
             }
             map.put("InputType", inputType);
             map.put("InputName", safeName(transferOperation.getInput().getName()));
+            map.put("InputKeyName", transferOperation.getInput().getName());
         }
         if (opHasReturn) {
             String returnTypeName = namedElementApiFqName(transferOperation.getOutput().getType());
@@ -133,7 +134,7 @@ public class OperationHelper {
                 returnTypeName = "java.util.Collection<" + returnTypeName + ">";
             }
             map.put("ReturnType", returnTypeName);
-            map.put("ReturnName", safeName(transferOperation.getOutput().getName()));
+            map.put("ReturnName", transferOperation.getOutput().getName());
         }
         map.put("ThisType", namedElementApiFqName((TransferObjectType) transferOperation.eContainer()));
 
@@ -162,9 +163,9 @@ public class OperationHelper {
         String exchangeInput;
         if (opHasParam) {
             if (opHasParamMany) {
-                exchangeInput = "exchange.getAsCollectionPayload(\"{InputName}\").stream().map(payload -> {InputTypeSingle}.from(payload)).collect(java.util.stream.Collectors.toList())";
+                exchangeInput = "exchange.getAsCollectionPayload(\"{InputKeyName}\").stream().map(payload -> {InputTypeSingle}.from(payload)).collect(java.util.stream.Collectors.toList())";
             } else {
-                exchangeInput = "{InputTypeSingle}.from((java.util.Map<String, Object>) exchange.get(\"{InputName}\"))";
+                exchangeInput = "{InputTypeSingle}.from((java.util.Map<String, Object>) exchange.get(\"{InputKeyName}\"))";
             }
         } else {
             exchangeInput = "";
@@ -176,7 +177,7 @@ public class OperationHelper {
                     "        {ThisType} _this = {ThisType}.from(thisPayload);\n";
         }
         if (opIsBound && opHasParam) {
-            String call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.identifier().getIdentifier(), \"__this\", asMap(_this), \"__entityType\", _this.identifier().getEntityType(), \"{InputName}\", asMap({InputName})));";
+            String call = "dispatcher.callOperation(fqName, asMap(\"__identifier\", _this.identifier().getIdentifier(), \"__this\", asMap(_this), \"__entityType\", _this.identifier().getEntityType(), \"{InputKeyName}\", asMap({InputName})));";
             if (!opHasReturn) {
                 extendedInterface = "java.util.function.BiConsumer<{ThisType}, {InputType}>";
                 extendedMethod = "void accept({ThisType} _this, {InputType} {InputName})";
@@ -220,7 +221,7 @@ public class OperationHelper {
             }
 
         } else if (!opIsBound && opHasParam) {
-            String call = "dispatcher.callOperation(fqName, asMap(\"{InputName}\", asMap({InputName})));";
+            String call = "dispatcher.callOperation(fqName, asMap(\"{InputKeyName}\", asMap({InputName})));";
             if (!opHasReturn) {
                 extendedInterface = "java.util.function.Consumer<{InputType}>";
                 extendedMethod = "void accept({InputType} {InputName})";
@@ -274,6 +275,7 @@ public class OperationHelper {
     private static String replacePlaceholders(String input, Map<String, String> map) {
         String result = input;
         result = result.replaceAll("\\{InputName\\}", map.get("InputName"));
+        result = result.replaceAll("\\{InputKeyName\\}", map.get("InputKeyName"));
         result = result.replaceAll("\\{ReturnType\\}", map.get("ReturnType"));
         result = result.replaceAll("\\{ReturnTypeSingle\\}", map.get("ReturnTypeSingle"));
         result = result.replaceAll("\\{ReturnName\\}", map.get("ReturnName"));
