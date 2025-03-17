@@ -25,7 +25,7 @@ public {{{ relationTargetTypeDefinition relation }}} create{{ relation.name.safe
 
     {{# if self.isGeneratePayloadValidator }}
         final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
-        validationContext.put("location", "{{ self.name }}" + "[" + idx + "]");
+        validationContext.put("location", "{{ relation.name }}" + "[" + idx + "]");
         validationContext.put("validateForCreateOrUpdate", true);
         payloadValidator.validatePayload(eReference.getEReferenceType(), payload, validationContext, true);
         idx++;
