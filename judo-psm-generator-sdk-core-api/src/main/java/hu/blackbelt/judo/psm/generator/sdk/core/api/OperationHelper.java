@@ -162,10 +162,12 @@ public class OperationHelper {
 
         String exchangeInput;
         if (opHasParam) {
+            String wrapAsOptional = transferOperation.getInput().isWrapAsOptional() ? "true" : "false";
+
             if (opHasParamMany) {
-                exchangeInput = "exchange.getAsCollectionPayload(\"{InputKeyName}\").stream().map(payload -> {InputTypeSingle}.from(payload)).collect(java.util.stream.Collectors.toList())";
+                exchangeInput = "exchange.getAsCollectionPayload(\"{InputKeyName}\").stream().map(payload -> {InputTypeSingle}.from(payload, " + wrapAsOptional + ")).collect(java.util.stream.Collectors.toList())";
             } else {
-                exchangeInput = "{InputTypeSingle}.from((java.util.Map<String, Object>) exchange.get(\"{InputKeyName}\"))";
+                exchangeInput = "{InputTypeSingle}.from((java.util.Map<String, Object>) exchange.get(\"{InputKeyName}\"), " + wrapAsOptional + ")";
             }
         } else {
             exchangeInput = "";
