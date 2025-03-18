@@ -167,7 +167,7 @@ public {{{ relationTargetBareTypeDefinition relation }}} create{{ relation.name.
 
     {{# if self.isGeneratePayloadValidator }}
     final java.util.Map<String, Object> validationContext = new java.util.TreeMap<>();
-    validationContext.put("location", "{{ self.name }}");
+    validationContext.put("location", "");
     validationContext.put("validateForCreateOrUpdate", true);
     payloadValidator.validatePayload(eReference.getEReferenceType(), payload, validationContext, true);
     {{/ if }}
