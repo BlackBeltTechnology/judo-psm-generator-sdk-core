@@ -102,8 +102,8 @@ public class {{ className self }} implements hu.blackbelt.judo.sdk.MapHolder {
                     dto.internal.put("{{ relation.name }}", {{relationTargetBareTypeDefinition relation }}.from(((hu.blackbelt.judo.sdk.MapHolder) value).toMap(), optionalForMissingFeatures));
                 }
             {{/ if }}
-            } else {
-               {{# if relation.collection }}
+            } else if (optionalForMissingFeatures) {
+                {{# if relation.collection }}
                 dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>());
                 {{ else }}
                 dto.internal.put("{{ relation.name }}", null);
