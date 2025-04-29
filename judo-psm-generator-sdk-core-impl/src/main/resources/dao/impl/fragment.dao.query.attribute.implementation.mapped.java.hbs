@@ -4,7 +4,7 @@
  */
 @Override
 public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierType }} id, {{ attributeParameterTypeFqName attribute }} parameter) {
-    java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder()
+    java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder()
         .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
         .instanceIds(id != null ? java.util.Collections.singleton(id) : null)
         .parameters(parameter.toMap())
@@ -43,7 +43,7 @@ public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.sa
  */
 @Override
 public {{{ attributeTargetTypeDefinition attribute }}} query{{ attribute.name.safeName.firstToUpperCase }}({{ identifierType }} id) {
-    java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder()
+    java.util.Optional<hu.blackbelt.judo.dao.api.Payload> result = dao.search(getEClass(FQ_NAME), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder()
         .mask(java.util.Collections.singletonMap("{{ attribute.name }}", true))
         .instanceIds(id != null ? java.util.Collections.singleton(id) : null)
         .seek(hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(1).build())
