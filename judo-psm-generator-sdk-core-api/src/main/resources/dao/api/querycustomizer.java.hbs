@@ -40,6 +40,13 @@ public interface {{ queryCustomizerName self }} {
     /**
      * Search instances defined by query customizer.
      *
+     * @return search result
+     */
+    java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, {{ classFqName self }} lastItem, java.lang.Boolean reverse);
+
+    /**
+     * Search instances defined by query customizer.
+     *
      * @return query result
      */
     java.util.Optional<{{ classFqName self }}> selectOne();
