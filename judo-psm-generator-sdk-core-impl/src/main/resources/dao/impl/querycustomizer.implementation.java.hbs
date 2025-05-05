@@ -54,13 +54,23 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
      * {@inheritDoc}
      */
     public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, {{ classFqName self }} lastItem) {
-        hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
-        if(limit != null) {
-            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
-            java.util.Optional.ofNullable(lastItem).ifPresent(l -> seekBuilder.lastItem(hu.blackbelt.judo.dao.api.Payload.asPayload(l.toMap())));
-            seek = seekBuilder.build();
-        }
-        return selectList(seek);
+        return selectList(limit, lastItem, false);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, {{ classFqName self }} lastItem, java.lang.Boolean reverse) {
+    hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
+    if(limit != null) {
+        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+        java.util.Optional.ofNullable(lastItem).ifPresent(l -> {
+            seekBuilder.lastItem(hu.blackbelt.judo.dao.api.Payload.asPayload(l.toMap()));
+            seekBuilder.reverse(reverse);
+        });
+        seek = seekBuilder.build();
+    }
+    return selectList(seek);
     }
 
     /**
