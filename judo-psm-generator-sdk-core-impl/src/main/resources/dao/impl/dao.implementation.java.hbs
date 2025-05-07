@@ -29,7 +29,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         payloadValidator.validatePayload(eClass, payload, validationContext, true);
         {{/ if }}
 
-        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder().mask(mask).build());
+        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.create(eClass, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder().mask(mask).build());
         return {{ namedElementApiFqName self }}.from(resultPayload);
     }
 
@@ -62,7 +62,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         }
         {{/ if }}
 
-        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.createAll(eClass, payloads, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder().mask(mask).build());
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.createAll(eClass, payloads, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder().mask(mask).build());
         return resultPayloads.stream().map(resultPayload -> {{ namedElementApiFqName self }}.from(resultPayload)).toList();
     }
 
@@ -267,7 +267,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
      * {@inheritDoc}
      */
     public java.util.Optional<{{ namedElementApiFqName self }}> getById({{ identifierType }} id, {{ maskClassFqName self }} mask) {
-        java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.searchByIdentifier(getEClass(FQ_NAME), id, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder().mask(mask).build());
+        java.util.Optional<hu.blackbelt.judo.dao.api.Payload> payload = dao.searchByIdentifier(getEClass(FQ_NAME), id, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder().mask(mask).build());
         if (payload.isPresent()) {
             return java.util.Optional.of({{ namedElementApiFqName self }}.from(payload.get()));
         } else {
@@ -315,7 +315,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
             return java.util.Collections.EMPTY_LIST;
         }
 
-        return dao.searchByIdentifiers(getEClass(FQ_NAME), identifiers, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder().mask(mask).build())
+        return dao.searchByIdentifiers(getEClass(FQ_NAME), identifiers, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder().mask(mask).build())
         .stream()
         .map(payload -> {{ namedElementApiFqName self }}.from(payload))
         .collect(java.util.stream.Collectors.toList());
@@ -337,7 +337,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         payloadValidator.validatePayload(eClass, payload, validationContext, true);
         {{/ if }}
 
-        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.update(eClass, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder().mask(mask).build());
+        hu.blackbelt.judo.dao.api.Payload resultPayload = dao.update(eClass, payload, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder().mask(mask).build());
         return {{ namedElementApiFqName self }}.from(resultPayload);
     }
     /**
@@ -369,7 +369,7 @@ public class {{ daoImplName self }} extends hu.blackbelt.judo.sdk.AbstractSdkDao
         }
         {{/ if }}
 
-        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.updateAll(eClass, payloads, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder().mask(mask).build());
+        java.util.List<hu.blackbelt.judo.dao.api.Payload> resultPayloads = dao.updateAll(eClass, payloads, hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder().mask(mask).build());
         return resultPayloads.stream().map(resultPayload -> {{ namedElementApiFqName self }}.from(resultPayload)).toList();
     }
 
