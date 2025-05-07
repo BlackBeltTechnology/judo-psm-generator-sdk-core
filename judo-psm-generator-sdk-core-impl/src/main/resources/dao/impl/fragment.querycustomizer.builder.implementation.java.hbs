@@ -1,7 +1,7 @@
 /**
  * {@inheritDoc}
  */
-public {{ queryCustomizerRetTypeName }} append(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer<{{ identifierType }}> queryCustomizer) {
+public {{ queryCustomizerRetTypeName }} append(hu.blackbelt.judo.dao.api.DAO.QueryCustomizer queryCustomizer) {
     if (queryCustomizer.getFilter() != null) {
         filters.add("(" + queryCustomizer.getFilter() + ")");
     }

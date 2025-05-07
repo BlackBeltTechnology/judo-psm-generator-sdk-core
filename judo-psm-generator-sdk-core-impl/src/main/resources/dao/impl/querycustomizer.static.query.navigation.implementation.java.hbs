@@ -4,7 +4,7 @@ package {{ namedElementImplPackageName self }};
 
 public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements {{ staticQueryNavigationQueryCustomizerFqName self }} {
     protected final hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils;
-    protected final hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao;
+    protected final hu.blackbelt.judo.dao.api.DAO dao;
     protected final hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator;
 
     protected java.util.List<java.lang.String> filters = new java.util.ArrayList<>();
@@ -14,11 +14,11 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
     {{# if self.hasParam }}
     private {{ staticQueryNavigationParameterTypeFqName self }} parameter = null;
 
-    public {{ staticQueryNavigationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+    public {{ staticQueryNavigationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
         this(asmUtils, dao, payloadValidator, null);
     }
 
-    public {{ staticQueryNavigationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{ staticQueryNavigationParameterTypeFqName self }} parameter) {
+    public {{ staticQueryNavigationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator, {{ staticQueryNavigationParameterTypeFqName self }} parameter) {
         this.asmUtils = asmUtils;
         this.dao = dao;
         this.payloadValidator = payloadValidator;
@@ -26,7 +26,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
     }
 
     {{ else }}
-    public {{ staticQueryNavigationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+    public {{ staticQueryNavigationQueryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
         this.asmUtils = asmUtils;
         this.dao = dao;
         this.payloadValidator = payloadValidator;
@@ -101,7 +101,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
             effectiveParams = {{ staticQueryNavigationParameterTypeFqName self }}.create();
         }
         {{/ if }}
-        return dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder()
+        return dao.searchReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
@@ -146,7 +146,7 @@ public class {{ staticQueryNavigationQueryCustomizerImplName self }} implements 
         }
         {{/ if }}
 
-        return dao.countReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder()
+        return dao.countReferencedInstancesOf(reference, reference.getEReferenceType(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .mask(mask)
             {{# if self.hasParam }}
