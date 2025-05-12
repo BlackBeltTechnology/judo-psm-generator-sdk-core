@@ -52,45 +52,73 @@ public class {{ className self }} implements hu.blackbelt.judo.sdk.MapHolder {
      * Transform a java.util.Map<java.lang.String, java.lang.Object> collection into a(n) {@link {{ className self }} } instance.
      *
      * @param map a java.util.Map<java.lang.String, java.lang.Object> collection
-     * @return a(n) {@link {{ className self }} } instance 
+     * @return a(n) {@link {{ className self }} } instance
      */
     public static {{ className self }} from(java.util.Map<java.lang.String, java.lang.Object> map) {
+        return from(map, false);
+    }
+
+    /**
+     * Transform a java.util.Map<java.lang.String, java.lang.Object> collection into a(n) {@link {{ className self }} } instance.
+     *
+     * @param map a java.util.Map<java.lang.String, java.lang.Object> collection
+     * @param optionalForMissingFeatures add optional empty for missing keys
+     * @return a(n) {@link {{ className self }} } instance
+     */
+    public static {{ className self }} from(java.util.Map<java.lang.String, java.lang.Object> map, boolean optionalForMissingFeatures) {
         {{ className self }} dto = new {{ className self }}();
         {{# if self.isMapped }}
         java.util.Map<java.lang.String, java.lang.Object> identifierMap = new java.util.HashMap<>({{ optimizedHashMapInitNumberForDto self }}, 1);
         {{/ if }}
-        for (java.util.Map.Entry<java.lang.String, java.lang.Object> entry : map.entrySet()) {
-            java.lang.String key = entry.getKey();
-            java.lang.Object value = entry.getValue();
-            if (key == null) {
-                throw new RuntimeException("Key should not be null");
-            }{{# each self.attributes as | attribute | }}{{# unless attribute.isQueryOrDefaultValueAttribute }} else if (key.equals("{{ attribute.name }}")) {
-                dto.internal.put("{{ attribute.name }}", value);
-            }{{/ unless }}{{/ each  }}{{# each self.allEmbeddedMappedOrTransientRelation as | relation | }} else if (key.equals("{{ relation.name }}")) {
+        {{# each self.attributes as | attribute | }}
+            {{# unless attribute.isQueryOrDefaultValueAttribute }}
+            if (map.containsKey("{{ attribute.name }}")) {
+                dto.internal.put("{{ attribute.name }}", map.get("{{ attribute.name }}"));
+            } else if (optionalForMissingFeatures) {
+                dto.internal.put("{{ attribute.name }}", null);
+            }
+            {{/ unless }}
+        {{/ each }}
+        {{# each self.allEmbeddedMappedOrTransientRelation as | relation | }}
+            if (map.containsKey("{{ relation.name }}")) {
+                java.lang.Object value = map.get("{{ relation.name }}");
             {{# if relation.collection }}
                 if (value instanceof java.util.Collection<?>) {
                     dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>(((java.util.Collection<Object>) value).stream().map(o -> {
                         if (o instanceof hu.blackbelt.judo.sdk.MapHolder) {
                             return {{relationTargetBareTypeDefinition relation }}.from(((hu.blackbelt.judo.sdk.MapHolder) o).toMap());
                         }
-                        return {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) o);
+                        return {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) o, optionalForMissingFeatures);
                         }).toList()));
+                } else if (optionalForMissingFeatures) {
+                    dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>());
                 }
             {{ else }}
                 if (value == null) {
                     dto.internal.put("{{ relation.name }}", null);
                 } else if (value instanceof java.util.Map<?, ?>) {
-                    dto.internal.put("{{ relation.name }}", {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) value));
+                    dto.internal.put("{{ relation.name }}", {{relationTargetBareTypeDefinition relation }}.from((java.util.Map<java.lang.String, java.lang.Object>) value, optionalForMissingFeatures));
                 } else if (value instanceof hu.blackbelt.judo.sdk.MapHolder) {
-                    dto.internal.put("{{ relation.name }}", {{relationTargetBareTypeDefinition relation }}.from(((hu.blackbelt.judo.sdk.MapHolder) value).toMap()));
+                    dto.internal.put("{{ relation.name }}", {{relationTargetBareTypeDefinition relation }}.from(((hu.blackbelt.judo.sdk.MapHolder) value).toMap(), optionalForMissingFeatures));
                 }
             {{/ if }}
-            }{{/ each }}{{# if self.isMapped }} else if (IDENTIFIER_KEYS.contains(key)) {
-                identifierMap.put(key, value);
-            }{{/ if }} else if (BASE_KEYS.contains(key)) {
-                dto.internal.put(key, value);
+            } else if (optionalForMissingFeatures) {
+                {{# if relation.collection }}
+                dto.internal.put("{{ relation.name }}", new java.util.ArrayList<>());
+                {{ else }}
+                dto.internal.put("{{ relation.name }}", null);
+                {{/ if}}
             }
-        }
+        {{/ each }}
+        {{# if self.isMapped }}
+        IDENTIFIER_KEYS.stream()
+                .filter(map::containsKey)
+                .forEach(key -> identifierMap.put(key, map.get(key)));
+        {{/ if }}
+        BASE_KEYS.stream()
+                .filter(map::containsKey)
+                .forEach(key -> dto.internal.put(key, map.get(key)));
+
         {{# if self.isMapped }}
         if (!identifierMap.isEmpty()) {
             dto.internal.put("__identifier", new {{ identifierClassName self }}(({{ identifierType }}) identifierMap.get("__identifier"), (java.lang.String) identifierMap.get("__entityType"), (Integer) identifierMap.get("__version")));

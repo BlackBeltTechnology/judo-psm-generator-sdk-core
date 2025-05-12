@@ -7,13 +7,13 @@ package {{ namedElementImplPackageName self }};
  */
 public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqName self }} {
     protected final hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils;
-    protected final hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao;
+    protected final hu.blackbelt.judo.dao.api.DAO dao;
     protected final hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator;
     protected java.util.List<java.lang.String> filters = new java.util.ArrayList<>();
     protected java.util.List<hu.blackbelt.judo.dao.api.DAO.OrderBy> orderByList = new java.util.ArrayList<>();
     protected java.util.Map<java.lang.String, java.lang.Object> mask;
 
-    public {{ queryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO<{{ identifierType }}> dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+    public {{ queryCustomizerImplName self }}(hu.blackbelt.judo.meta.asm.runtime.AsmUtils asmUtils, hu.blackbelt.judo.dao.api.DAO dao, hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
         this.asmUtils = asmUtils;
         this.dao = dao;
         this.payloadValidator = payloadValidator;
@@ -54,20 +54,30 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
      * {@inheritDoc}
      */
     public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, {{ classFqName self }} lastItem) {
-        hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
-        if(limit != null) {
-            hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
-            java.util.Optional.ofNullable(lastItem).ifPresent(l -> seekBuilder.lastItem(hu.blackbelt.judo.dao.api.Payload.asPayload(l.toMap())));
-            seek = seekBuilder.build();
-        }
-        return selectList(seek);
+        return selectList(limit, lastItem, false);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public java.util.List<{{ classFqName self }}> selectList(java.lang.Integer limit, {{ classFqName self }} lastItem, java.lang.Boolean reverse) {
+    hu.blackbelt.judo.dao.api.DAO.Seek seek = null;
+    if(limit != null) {
+        hu.blackbelt.judo.dao.api.DAO.Seek.SeekBuilder seekBuilder = hu.blackbelt.judo.dao.api.DAO.Seek.builder().limit(limit);
+        java.util.Optional.ofNullable(lastItem).ifPresent(l -> {
+            seekBuilder.lastItem(hu.blackbelt.judo.dao.api.Payload.asPayload(l.toMap()));
+            seekBuilder.reverse(reverse);
+        });
+        seek = seekBuilder.build();
+    }
+    return selectList(seek);
     }
 
     /**
      * {@inheritDoc}
      */
     private java.util.List<{{ classFqName self }}> selectList(hu.blackbelt.judo.dao.api.DAO.Seek seek) {
-        return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder()
+        return dao.search((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .orderByList(orderByList)
                 .mask(mask)
@@ -100,7 +110,7 @@ public class {{ queryCustomizerImplName self }} implements {{ queryCustomizerFqN
      * {@inheritDoc}
      */
     public long count() {
-        return dao.count((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.<{{ identifierType }}>builder()
+        return dao.count((org.eclipse.emf.ecore.EClass) asmUtils.resolve("{{namedElementAsmName self}}").get(), hu.blackbelt.judo.dao.api.DAO.QueryCustomizer.builder()
                 .filter(filters.isEmpty() ? null : java.lang.String.join(" and ", filters))
                 .mask(mask)
             {{# if self.hasParam }}
