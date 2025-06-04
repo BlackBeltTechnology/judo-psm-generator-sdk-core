@@ -10,3 +10,9 @@ templates:
     templateName: spring/spring.factories.hbs
     factoryExpression: "#model"
     actorTypeBased: false
+
+  - name: AutoConfiguration.imports
+    pathExpression: "'/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports'"
+    templateName: spring/AutoConfiguration.imports.hbs
+    factoryExpression: "#model"
+    actorTypeBased: false
