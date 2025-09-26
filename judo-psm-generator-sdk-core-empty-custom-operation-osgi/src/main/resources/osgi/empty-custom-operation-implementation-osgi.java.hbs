@@ -10,13 +10,18 @@ package {{ emptyCustomOperationOsgiPackageName self }};
  * {{{ self.jclImplementation.decorateWithAsterisks }}}
  * {{/ if }}
  * Usage:
- *  1. Rename this file from {{ emptyCustomOperationOsgiName self }}.java.default to {{ emptyCustomOperationOsgiName self }}.java
- *  2. Implement method
- *  3. To ignore the generation of {{ emptyCustomOperationOsgiName self }}.java.default file, put it to .generator-ignore file
- *  4. To inject dao, import @org.osgi.service.component.annotations.* package and use @Reference annotation
+ *  1. Rename this file from {{ emptyCustomOperationOsgiName self }}.java.default to {{ emptyCustomOperationOsgiName self }}.java.
+ *  2. Implement the required method(s) in this class.
+ *  3. To prevent regeneration of the {{ emptyCustomOperationOsgiName self }}.java.default file, add its name/path to the .generator-ignore file.
+ *  4. To inject a DAO, use the @org.osgi.service.component.annotations.Reference annotation.
  */
 @org.osgi.service.component.annotations.Component(immediate = true, service = {{ transferOperationFqName self }}.class)
 public class {{ emptyCustomOperationOsgiName self }} implements {{ transferOperationFqName self }} {
+
+    // @Slf4j annotation might not be supported so a logger is explicitly prepared here
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger({{ emptyCustomOperationOsgiName self }}.class);
+
+    // @org.osgi.service.component.annotations.Reference Dao dao; // Replace 'Dao' and 'dao' with actual DAO type and name
 
     @Override
     public {{{ extendedMethod self }}} {{ operationThrows self }} {
