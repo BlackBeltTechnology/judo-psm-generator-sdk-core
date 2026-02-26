@@ -5,3 +5,7 @@ target/
 **/*.iml
 transaction-logs/
 .flattened-pom.xml
+.claude
+.gemini
+.opencode
+.agent
