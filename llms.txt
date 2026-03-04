@@ -1,0 +1,61 @@
+# JUDO PSM Generator SDK Core
+
+> Handlebars-based Java code generator that transforms Platform Specific Model (PSM) definitions into a complete SDK core layer — DAOs, DTOs, builders, enumerations, query customizers, operation handlers, and dependency injection wiring for Guice, Spring, and OSGi.
+
+Key facts:
+- Java 21, Maven 3.9.4 multi-module project (10 modules)
+- Handlebars templates with Spring Expression Language (SpEL) for model-to-code generation
+- Reads EMF-based PSM (Platform Specific Model) metamodel via judo-meta-psm
+- Generates API interfaces, implementations, and DI wiring for Guice, Spring, and OSGi
+- `@TemplateHelper`-annotated Java classes expose static methods to templates
+- Template declarations configured via `psm-sdk-core.yaml` files per module
+- All modules produce OSGi bundles
+- License: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+
+## Docs
+
+- [README.md](README.md): Project overview, generation pipeline, module structure, usage example, and build commands
+- [AGENTS.md](AGENTS.md): Developer guide with directory structure, build commands, coding conventions, and technology stack
+- [CONTRIBUTING.md](CONTRIBUTING.md): Development setup and contribution guidelines
+
+## Modules — Template & Helper
+
+- [judo-psm-generator-sdk-core-common/pom.xml](judo-psm-generator-sdk-core-common/pom.xml): Shared Handlebars template fragments (partials) used by other modules
+- [judo-psm-generator-sdk-core-api/pom.xml](judo-psm-generator-sdk-core-api/pom.xml): API layer generator — DAOs, DTOs, builders, masks, enums, query customizers, static navigations, identifiers, initializers (19 templates)
+- [judo-psm-generator-sdk-core-impl/pom.xml](judo-psm-generator-sdk-core-impl/pom.xml): Implementation layer generator — DAO impls, query customizer impls, initializer impls (7 templates)
+- [judo-psm-generator-sdk-core-operation/pom.xml](judo-psm-generator-sdk-core-operation/pom.xml): Custom operation handler interface generator (1 template)
+- [judo-psm-generator-sdk-core-internal-wrapper/pom.xml](judo-psm-generator-sdk-core-internal-wrapper/pom.xml): Internal dispatcher wrapper classes and operation exchange functions (2 templates)
+
+## Modules — DI & Runtime Wiring
+
+- [judo-psm-generator-sdk-core-guice/pom.xml](judo-psm-generator-sdk-core-guice/pom.xml): Guice Provider bindings for DAO implementations (1 template)
+- [judo-psm-generator-sdk-core-spring/pom.xml](judo-psm-generator-sdk-core-spring/pom.xml): Spring @Configuration classes, spring.factories, and AutoConfiguration.imports (3 templates)
+- [judo-psm-generator-sdk-core-osgi/pom.xml](judo-psm-generator-sdk-core-osgi/pom.xml): OSGi Declarative Services component descriptors (7 templates)
+- [judo-psm-generator-sdk-core-empty-custom-operation-osgi/pom.xml](judo-psm-generator-sdk-core-empty-custom-operation-osgi/pom.xml): Empty/stub custom operation OSGi implementations (1 template)
+
+## Modules — Testing
+
+- [judo-psm-generator-sdk-core-test/pom.xml](judo-psm-generator-sdk-core-test/pom.xml): Integration tests generating and compiling code from 28+ PSM test models (Northwind, SalesModel, QueryModel, etc.)
+
+## Depends on
+
+- [judo-meta-psm](../../models/judo-meta-psm): models/judo-meta-psm
+- [judo-dao-api](../../runtime/judo-dao-api): runtime/judo-dao-api
+- [judo-dispatcher-api](../../runtime/judo-dispatcher-api): runtime/judo-dispatcher-api
+- [judo-generator-commons](../../runtime/judo-generator-commons): runtime/judo-generator-commons
+- [judo-sdk-common](../../runtime/judo-sdk-common): runtime/judo-sdk-common
+
+## Used by
+
+- [judo-platform](../../runtime/judo-platform): runtime/judo-platform
+- [judo-runtime-core-esm-itest](../../runtime/judo-runtime-core-esm-itest): runtime/judo-runtime-core-esm-itest
+- [judo-runtime-core-jsl](../../runtime/judo-runtime-core-jsl): runtime/judo-runtime-core-jsl
+- [judo-jsl-springboot-starter](../../spring/judo-jsl-springboot-starter): spring/judo-jsl-springboot-starter
+- [judo-spring-maven-plugin](../../spring/judo-spring-maven-plugin): spring/judo-spring-maven-plugin
+- [judo-psm-generator-report](../judo-psm-generator-report): template/judo-psm-generator-report
+
+## Optional
+
+- [.github/workflows/build.yml](.github/workflows/build.yml): Main CI build, test, and deploy pipeline
+- [.github/CIFLOW.md](.github/CIFLOW.md): CI/CD workflow documentation and branching strategy
+- [logback-test.xml](logback-test.xml): Test logging configuration
