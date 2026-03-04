@@ -37,6 +37,23 @@ Key facts:
 
 - [judo-psm-generator-sdk-core-test/pom.xml](judo-psm-generator-sdk-core-test/pom.xml): Integration tests generating and compiling code from 28+ PSM test models (Northwind, SalesModel, QueryModel, etc.)
 
+## Depends on
+
+- [judo-meta-psm](../../models/judo-meta-psm): models/judo-meta-psm
+- [judo-dao-api](../../runtime/judo-dao-api): runtime/judo-dao-api
+- [judo-dispatcher-api](../../runtime/judo-dispatcher-api): runtime/judo-dispatcher-api
+- [judo-generator-commons](../../runtime/judo-generator-commons): runtime/judo-generator-commons
+- [judo-sdk-common](../../runtime/judo-sdk-common): runtime/judo-sdk-common
+
+## Used by
+
+- [judo-platform](../../runtime/judo-platform): runtime/judo-platform
+- [judo-runtime-core-esm-itest](../../runtime/judo-runtime-core-esm-itest): runtime/judo-runtime-core-esm-itest
+- [judo-runtime-core-jsl](../../runtime/judo-runtime-core-jsl): runtime/judo-runtime-core-jsl
+- [judo-jsl-springboot-starter](../../spring/judo-jsl-springboot-starter): spring/judo-jsl-springboot-starter
+- [judo-spring-maven-plugin](../../spring/judo-spring-maven-plugin): spring/judo-spring-maven-plugin
+- [judo-psm-generator-report](../judo-psm-generator-report): template/judo-psm-generator-report
+
 ## Optional
 
 - [.github/workflows/build.yml](.github/workflows/build.yml): Main CI build, test, and deploy pipeline
