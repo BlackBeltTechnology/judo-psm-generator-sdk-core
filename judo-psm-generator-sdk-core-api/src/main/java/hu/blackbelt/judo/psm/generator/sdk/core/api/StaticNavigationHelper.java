@@ -24,10 +24,16 @@ import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
+import hu.blackbelt.judo.meta.psm.accesspoint.MappedActorType;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
+import hu.blackbelt.judo.meta.psm.namespace.Package;
+import hu.blackbelt.judo.meta.psm.service.MappedTransferObjectType;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 
 import java.util.HashSet;
+import java.util.List;
+import java.util.stream.Collectors;
+import org.eclipse.emf.ecore.EObject;
 import java.util.Map;
 import java.util.Set;
 
@@ -58,12 +64,39 @@ public class StaticNavigationHelper extends StaticMethodValueResolver {
         return new HashSet<>();
     }
 
+    /** Package holding the ESM default transfer object of each entity (esm2psm {@code CreateDefaultMappedTransferObjectTypeForEntity}). */
+    static final String DEFAULT_TRANSFER_OBJECT_TYPES_PACKAGE = "_default_transferobjecttypes";
+
+    /**
+     * The transfer object whose query customizer a static navigation returns. Independent of element order
+     * (ETL and Zeta esm2psm order the PSM differently): actor types are skipped, as no Attribute / Mask /
+     * QueryCustomizer classes are generated for them; the entity's ESM default transfer object wins; otherwise the
+     * first candidate in model order. See change: split-etl-artifacts.
+     */
     public static TransferObjectType staticNavigationTargetTransferObjectType(StaticNavigation staticNavigation) {
         Model model = getSpecifiedContainer(staticNavigation, Model.class);
-        return modelWrapper(model)
+        List<MappedTransferObjectType> candidates = modelWrapper(model)
                 .getStreamOfPsmServiceMappedTransferObjectType()
                 .filter(o -> o.getEntityType() == staticNavigation.getTarget())
-                .findAny().orElseThrow(() -> new IllegalArgumentException("Could not find TransferObjectType for " + staticNavigation.getName()));
+                .filter(o -> !(o instanceof MappedActorType))
+                .collect(Collectors.toList());
+        return candidates.stream()
+                .filter(o -> isEntityDefaultTransferObjectType(o))
+                .findFirst()
+                .or(() -> candidates.stream().findFirst())
+                .orElseThrow(() -> new IllegalArgumentException("Could not find TransferObjectType for " + staticNavigation.getName()));
+    }
+
+    static boolean isEntityDefaultTransferObjectType(MappedTransferObjectType transferObjectType) {
+        if (!transferObjectType.getName().equals(transferObjectType.getEntityType().getName())) {
+            return false;
+        }
+        for (EObject c = transferObjectType.eContainer(); c instanceof Package; c = c.eContainer()) {
+            if (DEFAULT_TRANSFER_OBJECT_TYPES_PACKAGE.equals(((Package) c).getName())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static TransferObjectType staticNavigationParameterType(StaticNavigation staticNavigation) {
