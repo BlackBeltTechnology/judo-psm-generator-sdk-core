@@ -21,9 +21,6 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
  */
 
 import com.github.jknack.handlebars.internal.lang3.StringUtils;
-import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.CacheLoader;
-import com.google.common.cache.LoadingCache;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
@@ -31,15 +28,12 @@ import hu.blackbelt.judo.meta.psm.derived.StaticData;
 import hu.blackbelt.judo.meta.psm.derived.StaticNavigation;
 import hu.blackbelt.judo.meta.psm.namespace.Package;
 import hu.blackbelt.judo.meta.psm.namespace.*;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
 
 import java.util.Arrays;
 import java.util.Optional;
-import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.cached;
 import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
 
 @TemplateHelper
@@ -61,36 +55,9 @@ public class JavaNamespaceHelper extends StaticMethodValueResolver {
         }
     }
 
-    @Builder
-    @EqualsAndHashCode
-    @Getter
-    private static final class FqNameKey {
-        private Namespace namespace;
-        private String separator;
-        @Builder.Default
-        private Boolean safeName = false;
-    }
-
-    private static CacheLoader<FqNameKey, String> fqNameKeyStringCacheLoader = new CacheLoader<>() {
-        @Override
-        public String load(FqNameKey key) {
-            return fqNameForCache(key.getNamespace(), key.getSeparator(), key.getSafeName());
-        }
-    };
-
-    private static LoadingCache<FqNameKey, String> fqNameKeyStringLoadingCache =
-            CacheBuilder.newBuilder()
-                    .build(fqNameKeyStringCacheLoader);
     public static String fqName(final Namespace namespace, String separator, boolean safeName) {
-        try {
-            return fqNameKeyStringLoadingCache.get(FqNameKey.builder()
-                    .namespace(namespace)
-                    .separator(separator)
-                    .safeName(safeName)
-                    .build());
-        } catch (ExecutionException e) {
-            throw new RuntimeException(e);
-        }
+        return cached(namespace, Arrays.asList("sdk-core.fqName", namespace, separator, safeName),
+                () -> fqNameForCache(namespace, separator, safeName));
     }
 
     private static String fqNameForCache(final Namespace namespace, String separator, boolean safeName) {
