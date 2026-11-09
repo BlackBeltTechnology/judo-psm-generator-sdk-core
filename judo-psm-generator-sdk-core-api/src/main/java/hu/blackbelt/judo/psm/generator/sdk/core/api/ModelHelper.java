@@ -20,6 +20,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
  * #L%
  */
 
+import hu.blackbelt.judo.generator.commons.ModelCache;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.derived.StaticData;
@@ -29,8 +30,10 @@ import hu.blackbelt.judo.meta.psm.service.*;
 import hu.blackbelt.judo.meta.psm.support.PsmModelResourceSupport;
 import hu.blackbelt.judo.meta.psm.type.*;
 import org.eclipse.emf.ecore.EObject;
+import org.eclipse.emf.ecore.resource.Resource;
 
 import java.util.*;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.allAssociations;
@@ -40,11 +43,29 @@ import static hu.blackbelt.judo.psm.generator.sdk.core.api.RelationHelper.isDeri
 @TemplateHelper
 public class ModelHelper extends StaticMethodValueResolver {
 
-    public synchronized static PsmModelResourceSupport modelWrapper(Model model) {
-        PsmModelResourceSupport modelWrapper = PsmModelResourceSupport.psmModelResourceSupportBuilder()
-                .resourceSet(model.eResource().getResourceSet()).uri(model.eResource().getURI())
-                .build();
-        return modelWrapper;
+    /**
+     * Returns the resource support of the model's ResourceSet. Building it mutates the ResourceSet (URI handlers,
+     * resource creation), so it is built once per generation run (see {@link ModelCache}) and always under the
+     * class lock.
+     */
+    public static PsmModelResourceSupport modelWrapper(Model model) {
+        Resource resource = model.eResource();
+        return cached(model, Arrays.asList("sdk-core.modelWrapper", resource.getURI()), () -> {
+            synchronized (ModelHelper.class) {
+                return PsmModelResourceSupport.psmModelResourceSupportBuilder()
+                        .resourceSet(resource.getResourceSet()).uri(resource.getURI())
+                        .build();
+            }
+        });
+    }
+
+    /**
+     * Memoizes {@code loader} for the current generation run of the anchor's ResourceSet (see {@link ModelCache});
+     * outside a run the loader is called directly. Package-private: not a template helper.
+     */
+    static <T> T cached(EObject anchor, Object key, Supplier<T> loader) {
+        Resource resource = anchor == null ? null : anchor.eResource();
+        return ModelCache.get(resource == null ? null : resource.getResourceSet(), key, loader);
     }
 
     @SuppressWarnings("unchecked")

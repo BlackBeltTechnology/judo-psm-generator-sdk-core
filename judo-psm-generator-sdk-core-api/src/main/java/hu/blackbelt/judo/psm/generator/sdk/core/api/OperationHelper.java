@@ -20,9 +20,6 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
  * #L%
  */
 
-import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.CacheLoader;
-import com.google.common.cache.LoadingCache;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.namespace.Model;
 import hu.blackbelt.judo.meta.psm.namespace.NamedElement;
@@ -32,12 +29,13 @@ import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 import hu.blackbelt.judo.meta.psm.service.TransferOperation;
 import hu.blackbelt.judo.meta.psm.service.UnboundOperation;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
+import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.cached;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaApiHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.fqName;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.safeName;
@@ -92,15 +90,6 @@ public class OperationHelper {
                 .filter(t -> t.getOperations().stream().filter(o -> o.getBehaviour() == null).count() > 0)
                 .collect(Collectors.toList());
     }
-
-    private static CacheLoader<TransferOperation, Map<String, String>> operationInfoCacheLoader = new CacheLoader<TransferOperation, Map<String, String>>() {
-        @Override
-        public Map<String, String> load(TransferOperation key) {
-            return calculateOperationInfo(key);
-        }
-    };
-
-    private static LoadingCache<TransferOperation, Map<String, String>> operationInfoCache = CacheBuilder.newBuilder().build(operationInfoCacheLoader);
 
     private static Map<String, String> calculateOperationInfo(TransferOperation transferOperation) {
         Map<String, String> map = new HashMap<>();
@@ -289,11 +278,8 @@ public class OperationHelper {
     }
 
     public static Map<String, String> operationInfo(TransferOperation transferOperation) {
-        try {
-            return operationInfoCache.get(transferOperation);
-        } catch (ExecutionException e) {
-            throw new RuntimeException(e);
-        }
+        return cached(transferOperation, Arrays.asList("sdk-core.operationInfo", transferOperation),
+                () -> calculateOperationInfo(transferOperation));
     }
 
 
