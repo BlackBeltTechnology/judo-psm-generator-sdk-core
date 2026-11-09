@@ -20,7 +20,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core.internal.wrapper;
  * #L%
  */
 
-import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.ThreadLocalContextHolder;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
@@ -38,7 +38,7 @@ import hu.blackbelt.judo.psm.generator.sdk.core.api.OperationHelper;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
+import static org.apache.commons.lang3.StringUtils.capitalize;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.JavaNamespaceHelper.*;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.modelWrapper;
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ObjectTypeHelper.*;
