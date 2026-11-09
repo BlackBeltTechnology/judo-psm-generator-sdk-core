@@ -20,7 +20,7 @@ package hu.blackbelt.judo.psm.generator.sdk.core.api;
  * #L%
  */
 
-import com.github.jknack.handlebars.internal.lang3.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import hu.blackbelt.judo.generator.commons.StaticMethodValueResolver;
 import hu.blackbelt.judo.generator.commons.annotations.TemplateHelper;
 import hu.blackbelt.judo.meta.psm.PsmUtils;
@@ -34,7 +34,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static hu.blackbelt.judo.psm.generator.sdk.core.api.ModelHelper.cached;
-import static com.github.jknack.handlebars.internal.lang3.StringUtils.capitalize;
+import static org.apache.commons.lang3.StringUtils.capitalize;
 
 @TemplateHelper
 public class JavaNamespaceHelper extends StaticMethodValueResolver {
