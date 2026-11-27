@@ -30,7 +30,10 @@ import hu.blackbelt.judo.meta.psm.namespace.Package;
 import hu.blackbelt.judo.meta.psm.service.MappedTransferObjectType;
 import hu.blackbelt.judo.meta.psm.service.TransferObjectType;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.eclipse.emf.ecore.EObject;
@@ -75,16 +78,28 @@ public class StaticNavigationHelper extends StaticMethodValueResolver {
      */
     public static TransferObjectType staticNavigationTargetTransferObjectType(StaticNavigation staticNavigation) {
         Model model = getSpecifiedContainer(staticNavigation, Model.class);
-        List<MappedTransferObjectType> candidates = modelWrapper(model)
-                .getStreamOfPsmServiceMappedTransferObjectType()
-                .filter(o -> o.getEntityType() == staticNavigation.getTarget())
-                .filter(o -> !(o instanceof MappedActorType))
-                .collect(Collectors.toList());
+        List<MappedTransferObjectType> candidates = mappedTransferObjectTypesByEntity(model)
+                .getOrDefault(staticNavigation.getTarget(), List.of());
         return candidates.stream()
                 .filter(o -> isEntityDefaultTransferObjectType(o))
                 .findFirst()
                 .or(() -> candidates.stream().findFirst())
                 .orElseThrow(() -> new IllegalArgumentException("Could not find TransferObjectType for " + staticNavigation.getName()));
+    }
+
+    /**
+     * Non-actor mapped transfer object types per entity type, in model order; computed once per run (was a scan of
+     * every mapped transfer object type per static navigation).
+     */
+    private static Map<Object, List<MappedTransferObjectType>> mappedTransferObjectTypesByEntity(Model model) {
+        return cached(model, Arrays.asList("sdk-core.mappedTransferObjectTypesByEntity", model), () -> {
+            Map<Object, List<MappedTransferObjectType>> result = new IdentityHashMap<>();
+            modelWrapper(model)
+                    .getStreamOfPsmServiceMappedTransferObjectType()
+                    .filter(o -> !(o instanceof MappedActorType))
+                    .forEach(o -> result.computeIfAbsent(o.getEntityType(), e -> new ArrayList<>()).add(o));
+            return result;
+        });
     }
 
     static boolean isEntityDefaultTransferObjectType(MappedTransferObjectType transferObjectType) {
