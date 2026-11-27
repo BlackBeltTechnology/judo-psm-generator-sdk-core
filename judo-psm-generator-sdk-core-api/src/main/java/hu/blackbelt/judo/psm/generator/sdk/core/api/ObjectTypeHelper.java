@@ -135,12 +135,20 @@ public class ObjectTypeHelper extends StaticMethodValueResolver {
     }
 
     public static boolean isFaultType(TransferObjectType transferObjectType) {
-        Model model = getSpecifiedContainer(transferObjectType, Model.class);
-        return modelWrapper(model)
-                .getStreamOfPsmServiceTransferOperation()
-                .anyMatch(o ->
-                        o.getFaults().stream().map(f -> f.getType()).filter(t -> t == transferObjectType).findAny().isPresent()
-                );
+        return faultTypes(getSpecifiedContainer(transferObjectType, Model.class)).contains(transferObjectType);
+    }
+
+    /**
+     * Fault types of all transfer operations; computed once per run (was a walk over every operation of the model per
+     * call, which made {@code ModelHelper.allFaultTransferObjectType} O(types × model)).
+     */
+    private static Set<TransferObjectType> faultTypes(Model model) {
+        return cached(model, Arrays.asList("sdk-core.faultTypes", model), () -> {
+            Set<TransferObjectType> types = Collections.newSetFromMap(new IdentityHashMap<>());
+            modelWrapper(model).getStreamOfPsmServiceTransferOperation()
+                    .forEach(o -> o.getFaults().forEach(f -> types.add(f.getType())));
+            return types;
+        });
     }
 
     public static boolean isMapped(TransferObjectType transferObjectType) {
