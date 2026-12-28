@@ -144,7 +144,7 @@ main build/test/deploy pipeline, `release.yml` the manual release trigger.
 - **judo-generator-commons** — Base generator framework providing `StaticMethodValueResolver` and `@TemplateHelper` annotation
 - **judo-dao-api** / **judo-sdk-common** / **judo-dispatcher-api** — Runtime API contracts that generated code implements
 - **Lombok** (1.18.34) — Annotation processing for helper classes (provided scope)
-- **Google Guava** (30.0-jre) — Collections used by the helper classes
+- **Google Guava** (33.4.8-jre) — Collections used by the helper classes
 
 ### Build & quality
 - **Maven 3.9.4** with Maven Wrapper (`./mvnw`)
