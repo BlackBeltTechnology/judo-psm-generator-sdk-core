@@ -38,6 +38,11 @@
 
         <dependency>
             <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-sdk-core-guice-operation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
             <artifactId>judo-psm-generator-sdk-core-osgi</artifactId>
         </dependency>
 
@@ -132,6 +137,7 @@
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-api:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-impl:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-guice-operation:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-spring:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-osgi:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-sdk-core-operation:${project.version}</uri>

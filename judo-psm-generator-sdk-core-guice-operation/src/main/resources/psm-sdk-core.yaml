@@ -1,0 +1,6 @@
+templates:
+- name: guice-operation-provider.java
+  pathExpression: "'/' + #guicePath() + '/' + #guiceOperationProviderModuleName(#model) + '.java'"
+  templateName: guice-operation/guice-operation-provider.java.hbs
+  factoryExpression: "#model"
+  actorTypeBased: false

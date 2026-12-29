@@ -29,6 +29,7 @@ Key facts:
 ## Modules — DI & Runtime Wiring
 
 - [judo-psm-generator-sdk-core-guice/pom.xml](judo-psm-generator-sdk-core-guice/pom.xml): Guice Provider bindings for DAO implementations (1 template)
+- [judo-psm-generator-sdk-core-guice-operation/pom.xml](judo-psm-generator-sdk-core-guice-operation/pom.xml): Guice module for operations and initializers, without OSGi (1 template)
 - [judo-psm-generator-sdk-core-spring/pom.xml](judo-psm-generator-sdk-core-spring/pom.xml): Spring @Configuration classes, spring.factories, and AutoConfiguration.imports (3 templates)
 - [judo-psm-generator-sdk-core-osgi/pom.xml](judo-psm-generator-sdk-core-osgi/pom.xml): OSGi Declarative Services component descriptors (7 templates)
 - [judo-psm-generator-sdk-core-empty-custom-operation-osgi/pom.xml](judo-psm-generator-sdk-core-empty-custom-operation-osgi/pom.xml): Empty/stub custom operation OSGi implementations (1 template)
