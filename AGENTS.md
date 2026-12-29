@@ -49,6 +49,7 @@ partials.
   <module>judo-psm-generator-sdk-core-api</module>
   <module>judo-psm-generator-sdk-core-impl</module>
   <module>judo-psm-generator-sdk-core-guice</module>
+  <module>judo-psm-generator-sdk-core-guice-operation</module>
   <module>judo-psm-generator-sdk-core-spring</module>
   <module>judo-psm-generator-sdk-core-operation</module>
   <module>judo-psm-generator-sdk-core-internal-wrapper</module>
@@ -63,6 +64,7 @@ partials.
 | `judo-psm-generator-sdk-core-api` | The public face of the generated SDK: DAO interfaces (`dao.java.hbs` — `create`/`createAll`/mask-aware overloads per mapped, non-abstract transfer object), DTOs, fluent builders, typed identifiers, field-selection masks, `*Exception` classes from fault transfer object types, Java enums from PSM enum types, per-DTO `*Attribute`/`*Reference` name enums, and the model-wide `Order` enum. Carries the largest helper set — `ModelHelper`, `JavaApiHelper`, `JavaNamespaceHelper`, `ObjectTypeHelper`, `AttributeHelper`, `RelationHelper`, `OperationHelper`, `StaticNavigationHelper`, `StaticDataHelper`, `StoredVariableHelper`. |
 | `judo-psm-generator-sdk-core-impl` | The behaviour behind those interfaces: DAO implementations, query-customizer implementations (per DAO and per queryable relation), static navigation and static data query implementations, and initializer implementations that seed transfer-object defaults. Driven by `JavaImplHelper`. |
 | `judo-psm-generator-sdk-core-guice` | One template, `guice-dao-provider.java.hbs`, fired once per model (`factoryExpression: #model`): a Guice module binding every generated DAO interface to its implementation via `Provider`s. Uses `GuiceHelper`. |
+| `judo-psm-generator-sdk-core-guice-operation` | One template per model, `<Model>OperationModules`: initializers, operation callers and map of operation functions as Guice module, without OSGi. Needs `guice`, `operation`, `internal-wrapper`. Own artifact because generator renders every template of listed artifact, and `guice` is used without `internal-wrapper`. Uses `GuiceOperationHelper`. JNG-6510. |
 | `judo-psm-generator-sdk-core-spring` | Spring Boot delivery of the same wiring: a `@Configuration` DAO-provider class plus the two discovery descriptors — `META-INF/spring.factories` and `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` — so the generated SDK auto-configures on the classpath. Uses `SpringHelper`. |
 | `judo-psm-generator-sdk-core-operation` | Emits the custom operation contract (`operation.custom.java.hbs`) for every `#allCustomizableOperations(#model)` element — the interface an application developer implements to supply business logic for a PSM operation marked customizable. |
 | `judo-psm-generator-sdk-core-internal-wrapper` | The bridge between generated DAOs and the dispatcher: operations-dispatcher wrapper classes per operation-bearing transfer object type, and operation exchange-function classes per exchange operation, marshalling typed SDK calls into `judo-dispatcher-api` payloads. Uses `InternalWrapperHelper`. |
