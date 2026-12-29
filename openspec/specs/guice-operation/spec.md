@@ -17,3 +17,8 @@ A class `<ModelName>OperationModules` SHALL be generated per model in the packag
 - **GIVEN** a build that lists `judo-psm-generator-sdk-core-guice` but not `judo-psm-generator-sdk-core-guice-operation`
 - **WHEN** the generator runs
 - **THEN** only the DAO module SHALL be generated
+
+#### Scenario: Model without operations
+- **GIVEN** a model that has no custom operation
+- **WHEN** the map of the operation functions is injected
+- **THEN** it SHALL be empty

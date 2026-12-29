@@ -9,6 +9,10 @@ package {{ guicePackageName }};
 public class {{ guiceOperationProviderModuleName self }} extends com.google.inject.AbstractModule {
 
     protected void configure() {
+        // the map also exists if the model has no operation
+        com.google.inject.multibindings.MapBinder.newMapBinder(binder(),
+                new com.google.inject.TypeLiteral<String>() { },
+                new com.google.inject.TypeLiteral<java.util.Optional<java.util.function.Function<hu.blackbelt.judo.dao.api.Payload, hu.blackbelt.judo.dao.api.Payload>>>() { });
     {{# each (allExchangeOperations self) as | operation |}}
         com.google.inject.multibindings.OptionalBinder.newOptionalBinder(binder(), {{ transferOperationFqName operation }}.class);
     {{/ each}}
