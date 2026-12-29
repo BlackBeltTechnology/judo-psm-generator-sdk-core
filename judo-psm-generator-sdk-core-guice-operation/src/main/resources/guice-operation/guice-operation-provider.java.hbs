@@ -1,0 +1,53 @@
+{{> fragment.header.hbs }}
+
+package {{ guicePackageName }};
+
+/**
+ * Initializers, operation callers and operation functions, without OSGi. The function of an operation is empty if the
+ * application does not bind an implementation, for example because the operation has a script.
+ */
+public class {{ guiceOperationProviderModuleName self }} extends com.google.inject.AbstractModule {
+
+    protected void configure() {
+    {{# each (allExchangeOperations self) as | operation |}}
+        com.google.inject.multibindings.OptionalBinder.newOptionalBinder(binder(), {{ transferOperationFqName operation }}.class);
+    {{/ each}}
+    }
+
+    {{# each (allInitializerTransferObjectType self) as | initializer |}}
+    @com.google.inject.Provides
+    {{ initializerClassFqName initializer }} {{ guiceProviderInitializerMethodName initializer }}(
+            hu.blackbelt.judo.dao.api.DAO dao,
+            hu.blackbelt.judo.meta.asm.runtime.AsmModel asmModel,
+            hu.blackbelt.judo.dao.api.PayloadValidator payloadValidator) {
+        {{ initializerImplFqName initializer }} impl = new {{ initializerImplFqName initializer }}();
+        impl.setDao(dao);
+        impl.setAsmModel(asmModel);
+        impl.setPayloadValidator(payloadValidator);
+        return impl;
+    }
+    {{/ each}}
+
+    {{# each (allOperationTransferObjectType self) as | transferObject |}}
+    @com.google.inject.Provides
+    {{ operationClassFqName transferObject }} {{ guiceProviderOperationsMethodName transferObject }}(
+            hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher) {
+        {{ operationsDispatcherWrapperFqName transferObject }} impl = new {{ operationsDispatcherWrapperFqName transferObject }}();
+        impl.bindDispatcher(dispatcher);
+        return impl;
+    }
+    {{/ each}}
+
+    {{# each (allExchangeOperations self) as | operation |}}
+    @com.google.inject.multibindings.ProvidesIntoMap
+    @com.google.inject.multibindings.StringMapKey("{{ operationAsmFqName operation }}")
+    java.util.Optional<java.util.function.Function<hu.blackbelt.judo.dao.api.Payload, hu.blackbelt.judo.dao.api.Payload>> {{ guiceProviderExchangeFunctionsMethodName operation }}(
+            java.util.Optional<{{ transferOperationFqName operation }}> operation) {
+        return operation.map(implementation -> {
+            {{ operationsExchangeFunctionsFqName operation }} impl = new {{ operationsExchangeFunctionsFqName operation }}();
+            impl.bindOperation(implementation);
+            return impl;
+        });
+    }
+    {{/ each}}
+}
