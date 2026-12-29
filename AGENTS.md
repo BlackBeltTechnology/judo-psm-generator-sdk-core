@@ -143,14 +143,14 @@ main build/test/deploy pipeline, `release.yml` the manual release trigger.
 - **judo-meta-psm** — EMF-based Platform-Specific Model metamodel
 - **judo-generator-commons** — Base generator framework providing `StaticMethodValueResolver` and `@TemplateHelper` annotation
 - **judo-dao-api** / **judo-sdk-common** / **judo-dispatcher-api** — Runtime API contracts that generated code implements
-- **Lombok** (1.18.34) — Annotation processing for helper classes (provided scope)
+- **Lombok** (1.18.48) — Annotation processing for helper classes (provided scope)
 - **Google Guava** (33.4.8-jre) — Collections used by the helper classes
 
 ### Build & quality
 - **Maven 3.9.4** with Maven Wrapper (`./mvnw`)
 - **Maven Bundle Plugin** (Felix 5.1.2) — All modules produce OSGi bundles
 - **Flatten Maven Plugin** — CI-friendly `${revision}` versioning
-- **JaCoCo** (0.8.12) — Code coverage
+- **JaCoCo** (0.8.16) — Code coverage
 - **SonarQube** — Static analysis (on `develop` branch)
 - **Surefire** (3.5.1) — Test execution with Java 21 module opens
 
