@@ -48,12 +48,12 @@
     </elements>
     <elements xsi:type="data:EntityType" xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityB)/CreateEntityType" name="_EntityB" abstract="true" defaultRepresentation="(jsl/AssociationRelationships/AssociationRelationships/EntityB)/CreateEntityDefaultTransferObjectType">
       <relations xsi:type="data:AssociationEnd" xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CreateDeclaredAssociationEnd" name="multipleAonB" target="(jsl/AssociationRelationships/AssociationRelationships/EntityA)/CreateEntityType">
-        <cardinality xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CreateDeclaredAssociationEnd/cardinality" upper="-1"/>
+        <cardinality xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CreateDeclaredAssociationEnd/cardinality" upper="3"/>
       </relations>
     </elements>
     <elements xsi:type="service:MappedTransferObjectType" xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityB)/CreateEntityDefaultTransferObjectType" name="EntityB" entityType="(jsl/AssociationRelationships/AssociationRelationships/EntityB)/CreateEntityType">
       <relations xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType" name="multipleAonB" binding="(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CreateDeclaredAssociationEnd" target="(jsl/AssociationRelationships/AssociationRelationships/EntityA)/CreateEntityDefaultTransferObjectType">
-        <cardinality xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>
+        <cardinality xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType/cardinality" upper="3"/>
       </relations>
     </elements>
     <elements xsi:type="data:EntityType" xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityC)/CreateEntityType" name="_EntityC" superEntityTypes="(jsl/AssociationRelationships/AssociationRelationships/EntityB)/CreateEntityType" defaultRepresentation="(jsl/AssociationRelationships/AssociationRelationships/EntityC)/CreateEntityDefaultTransferObjectType">
@@ -66,7 +66,7 @@
     </elements>
     <elements xsi:type="service:MappedTransferObjectType" xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityC)/CreateEntityDefaultTransferObjectType" name="EntityC" entityType="(jsl/AssociationRelationships/AssociationRelationships/EntityC)/CreateEntityType">
       <relations xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityC)/CreateEntityDefaultTransferObjectType--(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CloneTransferObjectAssociatedRelationForDefaultTransferObjectType" name="multipleAonB" binding="(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CreateDeclaredAssociationEnd" target="(jsl/AssociationRelationships/AssociationRelationships/EntityA)/CreateEntityDefaultTransferObjectType">
-        <cardinality xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityC)/CreateEntityDefaultTransferObjectType--(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CloneTransferObjectAssociatedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>
+        <cardinality xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityC)/CreateEntityDefaultTransferObjectType--(jsl/AssociationRelationships/AssociationRelationships/EntityB/multipleAonB)/CloneTransferObjectAssociatedRelationForDefaultTransferObjectType/cardinality" upper="3"/>
       </relations>
       <relations xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityC/multipleDonC)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType" name="multipleDonC" binding="(jsl/AssociationRelationships/AssociationRelationships/EntityC/multipleDonC)/CreateDeclaredAssociationEnd" target="(jsl/AssociationRelationships/AssociationRelationships/EntityD)/CreateEntityDefaultTransferObjectType" embeddedCreate="true" embeddedUpdate="true" embeddedDelete="true">
         <cardinality xmi:id="(jsl/AssociationRelationships/AssociationRelationships/EntityC/multipleDonC)/CreateTransferObjectAssociatedRelationForDefaultTransferObjectType/cardinality" upper="-1"/>

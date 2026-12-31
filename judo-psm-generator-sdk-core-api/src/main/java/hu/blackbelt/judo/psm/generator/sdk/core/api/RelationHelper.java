@@ -155,7 +155,9 @@ public class RelationHelper extends StaticMethodValueResolver {
         if (isContainment(transferObjectRelation)) {
             return false;
         }
-        return transferObjectRelation.getCardinality().getUpper() == -1;
+        // the runtime refuses to go below the lower bound, so nothing can be removed from a fixed size (n..n)
+        final int upper = transferObjectRelation.getCardinality().getUpper();
+        return upper == -1 || upper > 1 && transferObjectRelation.getCardinality().getLower() < upper;
     }
 
     public static boolean isTransient(TransferObjectRelation transferObjectRelation) {
