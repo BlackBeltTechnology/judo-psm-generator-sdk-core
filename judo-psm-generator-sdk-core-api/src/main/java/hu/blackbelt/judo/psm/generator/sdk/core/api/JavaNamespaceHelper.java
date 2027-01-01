@@ -40,6 +40,12 @@ import static org.apache.commons.lang3.StringUtils.capitalize;
 public class JavaNamespaceHelper extends StaticMethodValueResolver {
 
     public static String safeName(String str) {
+        // Replace any character that is not a valid Java identifier part with '_'
+        // (handles dashes and other separators that may appear in model names).
+        if (str != null) {
+            // Preserve '.' so this function is safe to call with dotted FQNs too.
+            str = str.replaceAll("[^A-Za-z0-9_$.]", "_");
+        }
         if (Arrays.asList(
                 "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char",
                 "continue", "default", "do", "double", "else", "enum", "exports", "extends",
